@@ -3359,13 +3359,16 @@
                 const template = document.getElementById('pdf-template');
                 const clone = template.cloneNode(true);
                 clone.id = 'pdf-clone-' + Date.now();
-                clone.style.display = 'block';
+                clone.style.display = 'flex';
+                clone.style.flexDirection = 'column';
                 clone.style.position = 'absolute';
                 clone.style.left = '0';
                 clone.style.top = '0';
                 clone.style.zIndex = '10000';
                 clone.style.background = 'white';
                 clone.style.width = '794px';
+                clone.style.minHeight = '1122px';
+                clone.style.boxSizing = 'border-box';
                 clone.style.margin = '0';
                 document.body.appendChild(clone);
                 const restaurantInfoDiv = clone.querySelector('#pdf-restaurant-info');
@@ -3391,7 +3394,7 @@
                 let totalDifference = 0;
                 let processedItems = new Set();
                 contentHTML +=
-                    `<table style="width:100%; border-collapse:collapse; font-size:9px; margin-bottom:2px; table-layout:fixed; line-height:1.1;"><thead><tr style="background:#B6D7E8; color:#123B55;">`;
+                    `<table style="width:96%; margin:0 auto 2px; border-collapse:collapse; font-size:9px; table-layout:fixed; line-height:1.1;"><thead><tr style="background:#B6D7E8; color:#123B55;">`;
                 contentHTML +=
                     `<th style="border: 1px solid #ddd; padding: 2px; text-align: center; width: 5%; font-size: 9px; font-weight: bold;">${dict['index'] || 'م'}</th>`;
                 contentHTML +=
@@ -3431,7 +3434,7 @@
                             const outerTop = isFirstGroupRow ? 'border-top:1px solid #123B75;' : '';
                             const outerBottom = isLastGroupRow ? 'border-bottom:1px solid #123B75;' : '';
                             const regularCellBorder = `border:1px solid #D5DEE5; ${outerTop} ${outerBottom}`;
-                            contentHTML += `<tr style="height:14px; line-height:1.1;">`;
+                            contentHTML += `<tr style="height:18px; line-height:1.15;">`;
                             contentHTML +=
                                 `<td style="${regularCellBorder} border-right:1px solid #123B75; padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${rowIndex+1}</td>`;
                             contentHTML +=
@@ -3472,7 +3475,7 @@
                         const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
                         const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
                         const lightBg = !itemHasActual ? 'transparent' : diff < 0 ? '#F3BFC3' : diff > 0 ? '#BFE2C9' : 'transparent';
-                        contentHTML += `<tr style="height:14px; line-height:1.1;">`;
+                        contentHTML += `<tr style="height:18px; line-height:1.15;">`;
                         contentHTML +=
                             `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${rowIndex+1}</td>`;
                         contentHTML +=
@@ -3508,6 +3511,30 @@
                     : '';
                 contentHTML += `<div style="display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:nowrap; white-space:nowrap; font-size:10px; line-height:1.2;"><span>${dict['total diff'] || 'الإجمالي الكلي'}: ${totalResultHTML}</span><span style="font-size:9px; color:#334155;">${dict['items count'] || 'عدد الأصناف'}: ${items.length} صنف</span></div></div>`;
                 pdfContent.innerHTML = contentHTML;
+
+                // اجعل جسم التقرير مرنًا ليملأ المساحة الرأسية المتاحة في صفحة PDF.
+                const pdfHeaderForLayout = clone.querySelector('.pdf-header');
+                const pdfFooterForLayout = clone.querySelector('#pdf-footer');
+                const pdfTableForLayout = pdfContent.querySelector('table');
+                const pdfTotalsForLayout = pdfContent.lastElementChild;
+                if (pdfHeaderForLayout) pdfHeaderForLayout.style.flex = '0 0 auto';
+                if (restaurantInfoDiv) restaurantInfoDiv.style.flex = '0 0 auto';
+                pdfContent.style.flex = '1 1 auto';
+                pdfContent.style.display = 'flex';
+                pdfContent.style.flexDirection = 'column';
+                pdfContent.style.minHeight = '0';
+                if (pdfTableForLayout) {
+                    pdfTableForLayout.style.flex = '1 1 auto';
+                    pdfTableForLayout.style.height = '100%';
+                    pdfTableForLayout.style.width = '96%';
+                    pdfTableForLayout.style.margin = '0 auto 2px';
+                }
+                if (pdfTotalsForLayout) pdfTotalsForLayout.style.flex = '0 0 auto';
+                if (pdfFooterForLayout) {
+                    pdfFooterForLayout.style.flex = '0 0 auto';
+                    pdfFooterForLayout.style.marginTop = 'auto';
+                }
+
                 const now = new Date();
                 clone.querySelector('#pdf-print-date').textContent =
                     `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
