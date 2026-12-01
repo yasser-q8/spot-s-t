@@ -988,6 +988,171 @@
             background-color: #D7E0E5 !important;
             color: #263746 !important;
         }
+    
+
+        /* أدوات التصدير بجوار عنوان كل تقرير */
+        .report-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .report-title {
+            color: #173F59 !important;
+            margin: 0 !important;
+            font-size: 22px;
+            line-height: 1.35;
+        }
+        .report-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+        .quick-export-btn {
+            min-height: 40px;
+            padding: 7px 13px;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+        .quick-export-btn span {
+            margin-inline-start: 5px;
+            font-size: 16px;
+        }
+
+        /* أزرار تحميل الملفات في صف واحد */
+        .upload-actions {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            flex-wrap: nowrap;
+        }
+        .upload-action {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+        }
+        .upload-action label,
+        #load-default-items {
+            width: 100%;
+            min-height: 52px;
+            margin: 0 !important;
+            padding: 9px 12px !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-align: center;
+            line-height: 1.35;
+            font-size: 15px !important;
+            border-radius: 13px;
+            white-space: normal;
+        }
+        .file-upload label[for="excel-file"]::before { content: "📊"; font-size: 20px; }
+        .file-upload label[for="excel-file-spot"]::before { content: "🧾"; font-size: 20px; }
+        #load-default-items::before { content: "📦"; font-size: 20px; }
+
+        /* تحسين العرض على الهاتف واللوحيات */
+        .inventory-table-container,
+        .inventory-category {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            header { padding: 12px 0; }
+            .header-content { gap: 10px; padding: 0 12px; }
+            .logo { justify-content: center; }
+            .logo img { height: 48px; margin-left: 9px; }
+            .logo h1 { font-size: 19px; }
+            .company-name h2 { font-size: 15px; }
+            .header-actions { width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px; }
+            .lang-toggle-btn, .scroll-down-btn { min-height: 40px; padding: 7px 12px; font-size: 13px; }
+
+            /* تبويبات أفقية قابلة للسحب بدلاً من قائمة طويلة */
+            .nav-tabs {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                padding: 5px;
+                gap: 5px;
+            }
+            .nav-tab {
+                flex: 0 0 auto;
+                min-width: 116px;
+                padding: 10px 12px;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+            .weight-tab { min-width: 90px; }
+            .weight-tab-icon { font-size: 25px; }
+
+            .section { padding: 12px; border-radius: 12px; }
+            .report-heading-row { align-items: flex-start; gap: 9px; margin-bottom: 13px; }
+            .report-title { font-size: 19px; }
+            .report-top-actions { margin-inline-start: auto; gap: 6px; }
+            .quick-export-btn { min-height: 38px; padding: 6px 9px; font-size: 12px; }
+            .quick-export-btn span { font-size: 14px; }
+            .restaurant-info { padding: 11px; }
+            .info-row-compact { flex-direction: column; gap: 10px; }
+            .info-item { min-width: 0; width: 100%; }
+            .manager-info { flex-wrap: wrap; gap: 8px; }
+            .manager-box { min-width: calc(50% - 4px); }
+
+            /* الجداول تبقى كاملة ويمكن تمريرها أفقياً باللمس */
+            .inventory-table { min-width: 760px; font-size: 11px; }
+            .inventory-table th, .inventory-table td { padding: 6px 4px; }
+            .actual-count-input { width: 66px; min-height: 38px; font-size: 16px !important; }
+
+            .upload-actions { gap: 6px; }
+            .upload-action, .upload-actions > #load-default-items { flex: 1 1 0; min-width: 0; }
+            .upload-action label, #load-default-items {
+                min-height: 58px;
+                padding: 7px 4px !important;
+                gap: 3px;
+                font-size: 11px !important;
+                border-radius: 10px;
+                flex-direction: column;
+            }
+            .file-upload label[for="excel-file"]::before,
+            .file-upload label[for="excel-file-spot"]::before,
+            #load-default-items::before { font-size: 18px; }
+            .file-upload { padding: 12px !important; }
+
+            .action-buttons {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .action-buttons .btn { width: 100%; min-width: 0; padding: 10px 7px; font-size: 12px; }
+            .action-buttons .btn:last-child { grid-column: 1 / -1; }
+            .search-box, .restaurant-search-input, .info-value input, .info-value select {
+                min-height: 42px;
+                font-size: 16px;
+            }
+            .modal-content { width: 96%; max-height: 88vh; padding: 13px; }
+        }
+        @media (max-width: 380px) {
+            .logo h1 { font-size: 17px; }
+            .company-name h2 { font-size: 13px; }
+            .nav-tab { min-width: 105px; font-size: 12px; }
+            .report-title { font-size: 17px; }
+            .quick-export-btn { padding: 5px 7px; font-size: 11px; }
+            .upload-actions { gap: 4px; }
+            .upload-action label, #load-default-items { font-size: 10px !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -1028,12 +1193,12 @@
         <section id="upload-section" class="section active">
             <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="uploadTitle">تحميل بيانات الأصناف من ملف Excel</h2>
             <div class="file-upload" style="padding: 25px; width: 800px; max-width: 100%; margin: 0 auto;">
-                <div style="display: flex; gap: 20px; align-items: center; justify-content: center; width: 100%; flex-wrap: wrap;">
-                    <div>
+                <div class="upload-actions">
+                    <div class="upload-action">
                         <input type="file" id="excel-file" accept=".xlsx, .xls">
                         <label for="excel-file" style="margin: 0; padding: 12px 25px; font-size: 18px;" data-translate="uploadExcel">اختر ملف Excel (Spot)</label>
                     </div>
-                    <div>
+                    <div class="upload-action">
                         <input type="file" id="excel-file-spot" accept=".xlsx, .xls">
                         <label for="excel-file-spot" class="green-label" style="margin: 0; padding: 12px 25px; font-size: 18px;" data-translate="uploadSpot">ملف SPOT (مطاعم 24 ساعة)</label>
                     </div>
@@ -1086,8 +1251,8 @@
         </section>
 
         <section id="meat-section" class="section">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
-                <h2 style="color: var(--primary); margin: 0;" data-translate="meatTitle">جرد أصناف اللحوم</h2>
+            <div class="report-heading-row">
+                <h2 class="report-title" data-translate="meatTitle">جرد أصناف اللحوم</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-meat-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-meat-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div>
             </div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
@@ -1118,7 +1283,7 @@
         </section>
 
         <section id="weights-section" class="section">
-            <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="weightsTitle">جرد الأوزان</h2>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="weightsTitle">جرد الأوزان</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-weights-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-weights-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1148,7 +1313,7 @@
         </section>
 
         <section id="store-section" class="section">
-            <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="storeTitle">جرد أصناف المخازن</h2>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="storeTitle">جرد أصناف المخازن</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-store-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-store-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1178,7 +1343,7 @@
         </section>
 
         <section id="appetizers-section" class="section">
-            <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="appetizersTitle">جرد أصناف المقبلات</h2>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="appetizersTitle">جرد أصناف المقبلات</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-appetizers-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-appetizers-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1209,7 +1374,7 @@
 
         <!-- قسم جرد الخبز -->
         <section id="bread-section" class="section">
-            <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="breadTitle">جرد أصناف الخبز</h2>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="breadTitle">جرد أصناف الخبز</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-bread-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-bread-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1240,7 +1405,7 @@
 
         <!-- قسم جرد الخضار الجديد -->
         <section id="vegetables-section" class="section">
-            <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="vegetablesTitle">جرد أصناف الخضار</h2>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="vegetablesTitle">جرد أصناف الخضار</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-vegetables-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-vegetables-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1270,7 +1435,7 @@
         </section>
 
         <section id="misc-section" class="section">
-            <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="miscTitle">جرد أصناف أخرى متنوعة</h2>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="miscTitle">جرد أصناف أخرى متنوعة</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-misc-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-misc-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -3390,6 +3555,20 @@
         document.getElementById('generate-bread-excel').addEventListener('click', () => generateExcel('bread'));
         document.getElementById('generate-vegetables-excel').addEventListener('click', () => generateExcel('vegetables'));
         document.getElementById('generate-misc-excel').addEventListener('click', () => generateExcel('misc'));
+        document.getElementById('generate-meat-pdf-top').addEventListener('click', () => generatePDF('meat'));
+        document.getElementById('generate-meat-excel-top').addEventListener('click', () => generateExcel('meat'));
+        document.getElementById('generate-weights-pdf-top').addEventListener('click', () => generatePDF('weights'));
+        document.getElementById('generate-weights-excel-top').addEventListener('click', () => generateExcel('weights'));
+        document.getElementById('generate-store-pdf-top').addEventListener('click', () => generatePDF('store'));
+        document.getElementById('generate-store-excel-top').addEventListener('click', () => generateExcel('store'));
+        document.getElementById('generate-appetizers-pdf-top').addEventListener('click', () => generatePDF('appetizers'));
+        document.getElementById('generate-appetizers-excel-top').addEventListener('click', () => generateExcel('appetizers'));
+        document.getElementById('generate-bread-pdf-top').addEventListener('click', () => generatePDF('bread'));
+        document.getElementById('generate-bread-excel-top').addEventListener('click', () => generateExcel('bread'));
+        document.getElementById('generate-vegetables-pdf-top').addEventListener('click', () => generatePDF('vegetables'));
+        document.getElementById('generate-vegetables-excel-top').addEventListener('click', () => generateExcel('vegetables'));
+        document.getElementById('generate-misc-pdf-top').addEventListener('click', () => generatePDF('misc'));
+        document.getElementById('generate-misc-excel-top').addEventListener('click', () => generateExcel('misc'));
         document.getElementById('send-meat-whatsapp').addEventListener('click', () => sendWhatsapp('meat'));
         document.getElementById('send-weights-whatsapp').addEventListener('click', () => sendWhatsapp('weights'));
         document.getElementById('send-store-whatsapp').addEventListener('click', () => sendWhatsapp('store'));
