@@ -11,22 +11,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
-            --primary: #1E3A8A;
-            --secondary: #1E3A8A;
-            --background: #EFF6FF;
-            --text: #1F2937;
+            --primary: #173F59;
+            --secondary: #286447;
+            --background: #F4FAFD;
+            --text: #20313D;
             --card-bg: #FFFFFF;
-            --shadow: rgba(30, 58, 138, 0.1);
-            --accent-red: #DC2626;
-            --accent-green: #10B981;
-            --accent-orange: #F59E0B;
-            --dark-red: #FF0000;
-            --dark-green: #4CC552;
-            --light-red: #FFE5E5;
-            --light-green: #E5FFE5;
-            --table-header-bg-start: #13F1FC;
-            --table-header-bg-end: #0470DC;
-            --royal-blue: #1E3A8A;
+            --shadow: rgba(38, 75, 96, 0.12);
+            --accent-red: #C45B63;
+            --accent-green: #34815A;
+            --accent-orange: #B87521;
+            --dark-red: #A93F49;
+            --dark-green: #276B48;
+            /* ألوان أوضح لتمييز صفوف العجز والزيادة */
+            --light-red: #F3BFC3;
+            --light-green: #BFE2C9;
+            --table-header-bg-start: #DCEFFC;
+            --table-header-bg-end: #DCEFFC;
+            --royal-blue: #DCEFFC;
         }
         * {
             margin: 0;
@@ -46,7 +47,7 @@
             position: relative;
         }
         header {
-            background: #DC2626;
+            background: #5F9FC7;
             color: white;
             padding: 15px 0;
             border-radius: 10px;
@@ -258,7 +259,7 @@
             margin-bottom: 20px;
         }
         .stat-card {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: #DCEFFC;
             color: white;
             padding: 20px;
             border-radius: 8px;
@@ -292,7 +293,7 @@
         .inventory-table th,
         .inventory-table thead th,
         .category-title {
-            background: linear-gradient(135deg, var(--table-header-bg-start), var(--table-header-bg-end));
+            background: #DCEFFC;
             color: white !important;
             font-weight: bold;
             border: 1px solid #0a5a9c;
@@ -732,6 +733,228 @@
                 display: none !important;
             }
         }
+
+        /* تحسين التباين: خلفيات فاتحة مع نصوص داكنة وواضحة */
+        body {
+            color: #20313D;
+        }
+        h1, h2, h3, h4, .info-label, .manager-name,
+        .category-title, .inventory-table th, .inventory-table thead th,
+        .pdf-header h1, .pdf-header h2 {
+            color: #173F59 !important;
+        }
+        header h1, header h2 {
+            color: #FFFFFF !important;
+        }
+        .category-title {
+            background: #DCEFFC;
+            color: #173F59 !important;
+            border-color: #B9D9EA;
+            text-shadow: none;
+        }
+        .inventory-table th,
+        .inventory-table thead th {
+            background: #DCEFFC;
+            color: #173F59 !important;
+            border-color: #B9D9EA;
+            text-shadow: none;
+        }
+        .file-upload label[for="excel-file"] {
+            background: #4B86A9 !important;
+            color: #FFFFFF !important;
+            border: 1px solid #3B7395;
+        }
+        .file-upload label[for="excel-file"]:hover {
+            background: #3C7393 !important;
+        }
+        .file-upload label[for="excel-file-spot"] {
+            background: #47865F !important;
+            color: #FFFFFF !important;
+            border: 1px solid #36734E;
+        }
+        .file-upload label[for="excel-file-spot"]:hover {
+            background: #386F4E !important;
+        }
+        #load-default-items {
+            background: #B95760 !important;
+            color: #FFFFFF !important;
+            border: 1px solid #A6454E !important;
+        }
+        #load-default-items:hover {
+            background: #A74750 !important;
+        }
+        .btn-primary { color: #173F59; }
+        .btn-secondary { color: #244B61; }
+        .btn-green { color: #205B3D; }
+        .btn-red { color: #8F303A; }
+        .group-total, .inventory-table td { color: #20313D; }
+        .pdf-header h1, .pdf-header h2 { color: #173F59 !important; }
+
+        /* لوحة ألوان فاتحة موحدة: أزرق سماوي + أخضر فاتح + أحمر فاتح */
+        body {
+            background: var(--background);
+        }
+        header {
+            background: #5F9FC7;
+            color: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 7px 20px rgba(69, 133, 170, 0.16);
+        }
+        .nav-tabs {
+            gap: 5px;
+            padding: 6px;
+            background: #FFFFFF;
+            border: 1px solid #E0EDF4;
+            border-radius: 16px;
+        }
+        .nav-tab {
+            border-radius: 12px;
+            color: #526675;
+            padding: 11px 13px;
+            margin: 1px;
+            transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+        }
+        .nav-tab.active {
+            background: #D9EFFB;
+            color: #245B78;
+            box-shadow: inset 0 0 0 1px #B9DDED;
+        }
+        .nav-tab:hover:not(.active) {
+            background: #EEF7FC;
+            color: #245B78;
+        }
+        .section {
+            border: 1px solid #E3EDF2;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(65, 105, 128, 0.08);
+        }
+        .restaurant-info {
+            border: 1px solid #E5EEF2;
+            border-radius: 13px;
+        }
+        .btn {
+            border-radius: 12px;
+            padding: 10px 19px;
+            box-shadow: 0 3px 8px rgba(65, 105, 128, 0.10);
+            transform: translateY(0);
+            transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 13px rgba(65, 105, 128, 0.14);
+        }
+        .btn-primary {
+            background: #D9EFFB;
+            color: #245B78;
+            border: 1px solid #B9DDED;
+        }
+        .btn-primary:hover { background: #CBE7F6; }
+        .btn-secondary {
+            background: #E5F2F8;
+            color: #3D647B;
+            border: 1px solid #D0E4EF;
+        }
+        .btn-secondary:hover { background: #D8EAF4; }
+        .btn-green {
+            background: #DDF3E6;
+            color: #286B49;
+            border: 1px solid #BFE4CC;
+        }
+        .btn-green:hover { background: #CDEBD9; }
+        .btn-red {
+            background: #FCE8E8;
+            color: #A7444D;
+            border: 1px solid #F2CACA;
+        }
+        .btn-red:hover { background: #F8DADA; }
+        .stat-card {
+            background: #DCEFFC;
+            color: #245B78;
+            border: 1px solid #C6E3F2;
+            border-radius: 15px;
+            box-shadow: 0 6px 16px rgba(69, 133, 170, 0.10);
+            animation: none;
+        }
+        .stat-card:nth-child(2) {
+            background: #E4F5EA;
+            color: #2F704D;
+            border-color: #CDE9D7;
+        }
+        .stat-card:nth-child(3) {
+            background: #FCEAEA;
+            color: #A84C53;
+            border-color: #F2D0D0;
+        }
+        .category-title {
+            background: #DCEFFC;
+            color: #245B78 !important;
+            text-shadow: none;
+            border: 1px solid #C6E3F2;
+            border-radius: 11px;
+        }
+        .inventory-table { border-radius: 10px; overflow: hidden; }
+        .inventory-table th,
+        .inventory-table thead th {
+            background: #DCEFFC;
+            color: #245B78 !important;
+            border-color: #C6E3F2;
+            text-shadow: none;
+        }
+        .inventory-table tr:nth-child(even) { background-color: #F7FBFD; }
+        .inventory-table tr:hover { background-color: #EFF7FB; }
+        .combined-difference-negative {
+            background-color: #FCE8E8 !important;
+            color: #A7444D !important;
+        }
+        .combined-difference-positive {
+            background-color: #E4F5EA !important;
+            color: #286B49 !important;
+        }
+        .combined-difference-matched {
+            background-color: #DCEFFC !important;
+            color: #245B78 !important;
+            box-shadow: inset 0 0 0 1px #B9DDED;
+        }
+        .combined-difference-no-count {
+            background-color: #EEF2F4 !important;
+            color: #52616B !important;
+        }
+        .search-box, .restaurant-search-input, .info-value input, .info-value select {
+            border-radius: 10px;
+            border-color: #C9DFEA;
+        }
+        .search-box:focus, .restaurant-search-input:focus, .info-value input:focus {
+            outline: none;
+            border-color: #79B9DB;
+            box-shadow: 0 0 0 3px rgba(121, 185, 219, 0.18);
+        }
+        #stats-cards {
+            display: none;
+        }
+        #stats-cards.is-visible {
+            display: grid;
+        }
+        #toggle-stats-cards {
+            min-width: 210px;
+        }
+        .weight-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+        }
+        .weight-tab-icon {
+            display: block;
+            font-size: 32px;
+            line-height: 1.05;
+            margin-bottom: 2px;
+        }
+        @media (max-width: 768px) {
+            .weight-tab-icon { font-size: 29px; }
+            .nav-tabs { gap: 4px; }
+            .nav-tab { border-radius: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -760,6 +983,7 @@
         <div class="nav-tabs">
             <div class="nav-tab active" data-target="upload-section" data-translate="tabUpload">تحميل البيانات ✨</div>
             <div class="nav-tab" data-target="meat-section" data-translate="tabMeat">جرد اللحوم 👍</div>
+            <div class="nav-tab weight-tab" data-target="weights-section"><span class="weight-tab-icon">⚖️</span><span data-translate="tabWeights">جرد الأوزان</span></div>
             <div class="nav-tab" data-target="store-section" data-translate="tabStore">جرد أصناف المخازن 🧺</div>
             <div class="nav-tab" data-target="appetizers-section" data-translate="tabAppetizers">جرد المقبلات</div>
             <div class="nav-tab" data-target="bread-section" data-translate="tabBread">جرد الخبز 🍞</div>
@@ -786,7 +1010,10 @@
             </div>
 
 
-            <div class="stats-cards">
+            <div style="display:flex; justify-content:flex-start; margin: 0 0 10px;">
+                <button type="button" class="btn btn-secondary" id="toggle-stats-cards" aria-expanded="false">إظهار بطاقات الإحصائيات</button>
+            </div>
+            <div class="stats-cards" id="stats-cards">
                 <div class="stat-card">
                     <h3 data-translate="totalItems">إجمالي الأصناف</h3>
                     <div class="value" id="total-items">0</div>
@@ -828,7 +1055,6 @@
         <section id="meat-section" class="section">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
                 <h2 style="color: var(--primary); margin: 0;" data-translate="meatTitle">جرد أصناف اللحوم</h2>
-                <button class="btn btn-primary" id="toggle-extra-meat-items" style="font-size: 14px;">➕ إضافة أصناف إضافية</button>
             </div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
@@ -855,6 +1081,36 @@
                 <button class="btn btn-primary" id="generate-meat-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
                 <button class="btn btn-primary" id="generate-meat-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-meat-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
+            </div>
+        </section>
+
+        <section id="weights-section" class="section">
+            <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="weightsTitle">جرد الأوزان</h2>
+            <div class="restaurant-info">
+                <div class="info-row-compact">
+                    <div class="info-item">
+                        <div class="info-label" data-translate="restaurantName">اسم المطعم:</div>
+                        <div class="info-value">
+                            <div class="restaurant-autocomplete">
+                                <input type="text" class="restaurant-search-input" id="weights-restaurant-search" placeholder="🔍اكتب اسم المطعم..." data-translate="restaurantSearchPlaceholder">
+                                <div class="restaurant-suggestions" id="weights-restaurant-suggestions"></div>
+                            </div>
+                            <input type="hidden" id="weights-restaurant-name">
+                        </div>
+                    </div>
+                    <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="weights-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="weights-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
+                </div>
+                <div class="manager-info">
+                    <div class="manager-box"><div class="manager-label" data-translate="areaManager">مدير المنطقة</div><div class="manager-name" id="weights-area-manager">-</div></div>
+                    <div class="manager-box"><div class="manager-label" data-translate="opsManager">مدير التشغيل</div><div class="manager-name" id="weights-operations-manager">-</div></div>
+                </div>
+            </div>
+            <div id="weights-inventory-container"></div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="generate-weights-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-primary" id="generate-weights-excel" data-translate="exportExcel">تصدير إلى Excel</button>
+                <button class="btn btn-secondary" id="send-weights-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
         </section>
 
@@ -1304,85 +1560,54 @@
         let whatsappAttachmentFile = null;
         let currentLang = 'ar';
 
-        // ------------------- الأصناف الإضافية لجرد اللحوم -------------------
-        const extraMeatItems = [
-            { code: "K1044", name: "Grill Chicken Pc -Multi Taste ( قطع دجاج جرل صغير)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K1039", name: "Drumstic whole Fried  ( وصلة دجاج عادي)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K1040", name: "Drumstick whole Fried spicy  ( وصلة دجاج فلفل)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K1002", name: "Chicken Kabab ( كباب دجاج)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K1070", name: "Fresh Burger Chickens برجر دجاج طازج", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K1055", name: "Grilled charcoal chicken pcs (قطع دجاج على الفحم)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K1042", name: "Happy Chicken Pc ( قطع دجاج فرايد صغير عادي)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K1043", name: "Happy Chicken Pc-Spicy ( قطع دجاج فرايد صغير فلفل)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K120199", name: "Half Boneless Chicken - نصف دجاجة مسحب", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0, _originalGroup: "meat" },
-            { code: "K2036", name: "Vegitable Salad Big  ( سلطة خضراء كبيرة)", group: "meat", vendorUOM: "علبة", stockQty: 0, uuom: "علبة", smallestUnitQty: 0, _originalGroup: "appetizers" },
-            { code: "K2009", name: "Laban Naif Small (لبن نايف صغير )", group: "meat", vendorUOM: "علبة", stockQty: 0, uuom: "علبة", smallestUnitQty: 0, _originalGroup: "appetizers" }
+        // ------------------- أصناف جرد الأوزان -------------------
+        const weightInventoryItems = [
+            { code: "K1044", name: "Grill Chicken Pc -Multi Taste ( قطع دجاج جرل صغير)", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0 },
+            { code: "K1039", name: "Drumstic whole Fried  ( وصلة دجاج عادي)", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
+            { code: "K1040", name: "Drumstick whole Fried spicy  ( وصلة دجاج فلفل)", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
+            { code: "K1002", name: "Chicken Kabab ( كباب دجاج)", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0 },
+            { code: "K1070", name: "Fresh Burger Chickens برجر دجاج طازج", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0 },
+            { code: "K1055", name: "Grilled charcoal chicken pcs (قطع دجاج على الفحم)", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
+            { code: "K1042", name: "Happy Chicken Pc ( قطع دجاج فرايد صغير عادي)", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0 },
+            { code: "K1043", name: "Happy Chicken Pc-Spicy ( قطع دجاج فرايد صغير فلفل)", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "كيلو", smallestUnitQty: 0 },
+            { code: "K120199", name: "Half Boneless Chicken - نصف دجاجة مسحب", group: "weights", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
+            { code: "K2036", name: "Vegitable Salad Big  ( سلطة خضراء كبيرة)", group: "weights", vendorUOM: "علبة", stockQty: 0, uuom: "علبة", smallestUnitQty: 0 },
+            { code: "K2009", name: "Laban Naif Small (لبن نايف صغير )", group: "weights", vendorUOM: "علبة", stockQty: 0, uuom: "علبة", smallestUnitQty: 0 }
         ];
 
-        let extraMeatItemsVisible = false;
-        let extraMeatItemsOriginalGroups = {};
-        let extraMeatItemsNewlyAdded = [];
-
-        function toggleExtraMeatItems() {
-            extraMeatItemsVisible = !extraMeatItemsVisible;
-            const btn = document.getElementById('toggle-extra-meat-items');
-
-            if (extraMeatItemsVisible) {
-                extraMeatItemsNewlyAdded = [];
-                extraMeatItemsOriginalGroups = {};
-                extraMeatItems.forEach(extraItem => {
-                    const idx = inventoryData.findIndex(item => item.code === extraItem.code);
-                    if (idx === -1) {
-                        let smallest = convertToSmallestUnitGeneral(extraItem, extraItem.stockQty);
-                        const newItem = {
-                            code: extraItem.code,
-                            name: extraItem.name,
-                            group: 'meat',
-                            vendorUOM: extraItem.vendorUOM,
-                            stockQty: extraItem.stockQty,
-                            uuom: extraItem.uuom,
-                            smallestUnitQty: parseFloat(smallest.toFixed(3)),
-                            startQty: 0, receivedQty: 0, transferInQty: 0, transferOutQty: 0,
-                            wastageQty: 0, usageQty: 0, notConOrders: 0,
-                            selected: true, actualCount: 0, difference: 0
-                        };
-                        inventoryData.push(newItem);
-                        extraMeatItemsNewlyAdded.push(extraItem.code);
-                        extraMeatItemsOriginalGroups[extraItem.code] = extraItem._originalGroup;
-                    } else {
-                        extraMeatItemsOriginalGroups[extraItem.code] = inventoryData[idx].group;
-                        inventoryData[idx].group = 'meat';
-                        inventoryData[idx].selected = true;
-                    }
-                });
-                btn.innerHTML = '➖ إخفاء الأصناف الإضافية';
-                btn.style.backgroundColor = 'var(--accent-red)';
-            } else {
-                extraMeatItemsNewlyAdded.forEach(code => {
-                    const idx = inventoryData.findIndex(item => item.code === code);
-                    if (idx !== -1) inventoryData.splice(idx, 1);
-                });
-                extraMeatItems.forEach(extraItem => {
-                    const idx = inventoryData.findIndex(item => item.code === extraItem.code);
-                    if (idx !== -1) {
-                        const origGroup = extraMeatItemsOriginalGroups[extraItem.code];
-                        if (origGroup && origGroup !== 'meat') {
-                            inventoryData[idx].group = origGroup;
-                        }
-                        inventoryData[idx].selected = false;
-                    }
-                });
-                extraMeatItemsNewlyAdded = [];
-                extraMeatItemsOriginalGroups = {};
-                btn.innerHTML = '➕ إضافة أصناف إضافية';
-                btn.style.backgroundColor = '';
-            }
-
-            selectedItems = inventoryData.filter(item => item.selected);
-            updateInventoryTable();
-            updateStats();
-            updateMeatInventory();
-            showNotification(extraMeatItemsVisible ? 'تمت إضافة الأصناف الإضافية' : 'تم إخفاء الأصناف الإضافية');
+        // ضمان وجود أصناف الأوزان ضمن البيانات الرئيسية وعرضها في تبويب مستقل.
+        // تُستخدم معادلات التحويل الأصلية في البرنامج كما هي دون تعديل أي معامل تحويل آخر.
+        function ensureWeightItemsPresent() {
+            weightInventoryItems.forEach(template => {
+                let item = inventoryData.find(existing => existing.code === template.code);
+                if (!item) {
+                    const { _originalGroup, ...baseItem } = template;
+                    const convertedQty = convertToSmallestUnitGeneral(baseItem, Number(baseItem.stockQty) || 0);
+                    item = {
+                        ...baseItem,
+                        group: 'weights',
+                        smallestUnitQty: parseFloat(convertedQty.toFixed(3)),
+                        startQty: 0,
+                        receivedQty: 0,
+                        transferInQty: 0,
+                        transferOutQty: 0,
+                        wastageQty: 0,
+                        usageQty: 0,
+                        notConOrders: 0,
+                        selected: true,
+                        actualCount: 0,
+                        difference: 0
+                    };
+                    inventoryData.push(item);
+                } else {
+                    item.group = 'weights';
+                    const convertedQty = convertToSmallestUnitGeneral(item, Number(item.stockQty) || 0);
+                    item.smallestUnitQty = parseFloat(convertedQty.toFixed(3));
+                    ['startQty', 'receivedQty', 'transferInQty', 'transferOutQty', 'wastageQty', 'usageQty', 'notConOrders']
+                        .forEach(field => { if (item[field] === undefined || item[field] === null) item[field] = 0; });
+                    item.selected = true;
+                }
+            });
         }
 
         // ------------------- كائن الترجمة -------------------
@@ -1392,6 +1617,7 @@
                 companyName: 'شركة نايف للأغذية',
                 tabUpload: 'تحميل البيانات ✨',
                 tabMeat: 'جرد اللحوم 👍',
+                tabWeights: 'جرد الأوزان',
                 tabStore: 'جرد أصناف المخازن 🧺',
                 tabAppetizers: 'جرد المقبلات',
                 tabBread: 'جرد الخبز 🍞',
@@ -1407,6 +1633,8 @@
                 lowStock: 'الأصناف التي تحتاج طلب',
                 lowStockHint: '(الرصيد الحالي أقل من 5 وحدات)',
                 selectedItems: 'الأصناف المختارة للجرد',
+                showStatsCards: 'إظهار بطاقات الإحصائيات',
+                hideStatsCards: 'إخفاء بطاقات الإحصائيات',
                 searchPlaceholder: '🔍ابحث عن صنف...',
                 colCode: 'RM Code',
                 colName: 'اسم الصنف',
@@ -1417,6 +1645,7 @@
                 colSelect: 'اختيار للجرد',
                 colMovement: 'الحركة',
                 meatTitle: 'جرد أصناف اللحوم',
+                weightsTitle: 'جرد الأوزان',
                 storeTitle: 'جرد أصناف المخازن',
                 appetizersTitle: 'جرد أصناف المقبلات',
                 breadTitle: 'جرد أصناف الخبز',
@@ -1499,6 +1728,7 @@
                 companyName: 'Naif Food Company',
                 tabUpload: 'Upload Data ✨',
                 tabMeat: 'Meat Inventory 👍',
+                tabWeights: 'Weight Inventory',
                 tabStore: 'Store Items Inventory 🧺',
                 tabAppetizers: 'Appetizers Inventory',
                 tabBread: 'Bread Inventory 🍞',
@@ -1514,6 +1744,8 @@
                 lowStock: 'Low Stock Items',
                 lowStockHint: '(Current stock less than 5 units)',
                 selectedItems: 'Selected for Inventory',
+                showStatsCards: 'Show Statistics Cards',
+                hideStatsCards: 'Hide Statistics Cards',
                 searchPlaceholder: '🔍Search for item...',
                 colCode: 'RM Code',
                 colName: 'Item Name',
@@ -1524,6 +1756,7 @@
                 colSelect: 'Select for Inventory',
                 colMovement: 'Movement',
                 meatTitle: 'Meat Inventory',
+                weightsTitle: 'Weight Inventory',
                 storeTitle: 'Store Items Inventory',
                 appetizersTitle: 'Appetizers Inventory',
                 breadTitle: 'Bread Items Inventory',
@@ -1697,10 +1930,21 @@
             return rest.name;
         }
 
+        function updateStatsCardsToggleLabel() {
+            const cards = document.getElementById('stats-cards');
+            const button = document.getElementById('toggle-stats-cards');
+            if (!cards || !button) return;
+            const isVisible = cards.classList.contains('is-visible');
+            const dict = translations[currentLang] || translations.ar;
+            button.textContent = isVisible ? dict.hideStatsCards : dict.showStatsCards;
+            button.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
+        }
+
         function toggleLanguage() {
             currentLang = (currentLang === 'ar') ? 'en' : 'ar';
             document.getElementById('langToggleBtn').textContent = (currentLang === 'ar') ? '🇬🇧 English' : '🇸🇦 العربية';
             applyTranslation();
+            updateStatsCardsToggleLabel();
             refreshActiveInventory();
             updateInventoryTable();
             updateRestaurantSearchFields();
@@ -1708,7 +1952,7 @@
 
         function updateRestaurantSearchFields() {
             const fields = ['meat-restaurant-search', 'store-restaurant-search', 'appetizers-restaurant-search',
-                'bread-restaurant-search', 'vegetables-restaurant-search', 'misc-restaurant-search'
+                'bread-restaurant-search', 'vegetables-restaurant-search', 'misc-restaurant-search', 'weights-restaurant-search'
             ];
             fields.forEach(id => {
                 const input = document.getElementById(id);
@@ -1750,6 +1994,7 @@
                 }
             });
             updateRestaurantSearchFields();
+            updateStatsCardsToggleLabel();
         }
 
         function generateSideArrows() {
@@ -1983,6 +2228,7 @@
                 }
             });
             inventoryData = Array.from(combinedMap.values());
+            ensureWeightItemsPresent();
             selectedItems = inventoryData.filter(item => item.selected);
             updateInventoryTable();
             updateStats();
@@ -2000,8 +2246,9 @@
                 const jsonData = XLSX.utils.sheet_to_json(worksheet);
                 inventoryDataMain = processExcelData(jsonData);
                 if (inventoryDataSpot.length > 0) combineInventoryData();
-                else { inventoryData = [...inventoryDataMain];
-                    updateAfterLoad(); }
+                else inventoryData = [...inventoryDataMain];
+                addDefaultItemsToInventory();
+                updateAfterLoad();
                 showNotification(translations[currentLang]['file loaded'] || 'تم تحميل الملف بنجاح!');
             };
             reader.readAsArrayBuffer(file);
@@ -2018,21 +2265,23 @@
                 const jsonData = XLSX.utils.sheet_to_json(worksheet);
                 inventoryDataSpot = processExcelData(jsonData);
                 if (inventoryDataMain.length > 0) combineInventoryData();
-                else { inventoryData = [...inventoryDataSpot];
-                    updateAfterLoad(); }
+                else inventoryData = [...inventoryDataSpot];
+                addDefaultItemsToInventory();
+                updateAfterLoad();
                 showNotification(translations[currentLang]['file loaded'] || 'تم تحميل الملف بنجاح!');
             };
             reader.readAsArrayBuffer(file);
         });
 
         function updateAfterLoad() {
+            ensureWeightItemsPresent();
             selectedItems = inventoryData.filter(item => item.selected);
             updateInventoryTable();
             updateStats();
             refreshActiveInventory();
         }
 
-        document.getElementById('load-default-items').addEventListener('click', function() {
+        function addDefaultItemsToInventory() {
             defaultItems.forEach(defaultItem => {
                 const idx = inventoryData.findIndex(item => item.code === defaultItem.code);
                 if (idx === -1) {
@@ -2050,6 +2299,11 @@
                     inventoryData[idx].group = defaultItem.group;
                 }
             });
+            ensureWeightItemsPresent();
+        }
+
+        document.getElementById('load-default-items').addEventListener('click', function() {
+            addDefaultItemsToInventory();
             updateAfterLoad();
             showNotification(translations[currentLang]['default loaded'] || 'تم تحميل الأصناف الأساسية بنجاح!');
         });
@@ -2092,6 +2346,7 @@
 
         function refreshActiveInventory() {
             if (document.getElementById('meat-section').classList.contains('active')) updateMeatInventory();
+            else if (document.getElementById('weights-section').classList.contains('active')) updateWeightsInventory();
             else if (document.getElementById('store-section').classList.contains('active')) updateStoreInventory();
             else if (document.getElementById('appetizers-section').classList.contains('active')) updateAppetizersInventory();
             else if (document.getElementById('bread-section').classList.contains('active')) updateBreadInventory();
@@ -2105,6 +2360,12 @@
             document.getElementById('selected-items').textContent = selectedItems.length;
         }
         document.getElementById('search-items').addEventListener('input', updateInventoryTable);
+
+        document.getElementById('toggle-stats-cards').addEventListener('click', function() {
+            const cards = document.getElementById('stats-cards');
+            cards.classList.toggle('is-visible');
+            updateStatsCardsToggleLabel();
+        });
 
         function showMovementModal(code) {
             const item = inventoryData.find(i => i.code === code);
@@ -2122,11 +2383,25 @@
         function findSimilarItems(items) {
             const similarGroups = {};
             const specialGroupCodes = ['K1035', 'K1036', 'K1059', 'K1060'];
+            // تجميعات محددة حسب طلب المستخدم فقط؛ بقية قواعد التجميع الأصلية دون تغيير.
+            const requestedGroupsByCode = {
+                K2035: '__USER_APPETIZERS_SALADS__',
+                K2012: '__USER_APPETIZERS_SALADS__',
+                K2033: '__USER_APPETIZERS_SALADS__',
+                K2034: '__USER_APPETIZERS_SALADS__',
+                K2020: '__USER_HUMMUS_MUTABBAL__',
+                K2022: '__USER_HUMMUS_MUTABBAL__',
+                K1071: '__USER_SMALL_WINGS__',
+                K1072: '__USER_SMALL_WINGS__'
+            };
             
             items.forEach(item => {
                 let baseName = item.name.replace(/\(.*?\)/g, '').trim();
-                
-                if (specialGroupCodes.includes(item.code)) {
+                if (item.code === 'K1010') {
+                    baseName = '__USER_KEEP_K1010_SEPARATE__';
+                } else if (requestedGroupsByCode[item.code]) {
+                    baseName = requestedGroupsByCode[item.code];
+                } else if (specialGroupCodes.includes(item.code)) {
                     baseName = 'مجموعة البيج والديلوكس فيليه';
                 } else if (item.code === 'K1042' || item.code === 'K1043') {
                     baseName = "Happy Chicken Pc Group";
@@ -2429,6 +2704,20 @@
             renderGroupedItems(container, orderedGroups, similarGroups);
         }
 
+        function updateWeightsInventory() {
+            const container = document.getElementById('weights-inventory-container');
+            container.innerHTML = '';
+            const weightItems = selectedItems.filter(item => item.group === 'weights');
+            if (weightItems.length === 0) {
+                container.innerHTML = `<p style="text-align:center;padding:20px;color:var(--primary);font-weight:bold;">${translations[currentLang]['no items selected'] || 'لا توجد أصناف أوزان محددة للجرد'}</p>`;
+                return;
+            }
+            weightItems.sort((a, b) => a.name.localeCompare(b.name));
+            const groupTitle = currentLang === 'en' ? 'Weight Items' : 'أصناف الأوزان';
+            // لا تُضاف أي تجميعات جديدة هنا؛ كل صنف يحتفظ بفرق مستقل.
+            renderGroupedItems(container, { [groupTitle]: weightItems }, findSimilarItems(weightItems));
+        }
+
         function updateStoreInventory() {
             const container = document.getElementById('store-inventory-container');
             container.innerHTML = '';
@@ -2596,6 +2885,7 @@
         async function generatePDF(sectionType) {
             let restaurantInput = '';
             if (sectionType === 'meat') restaurantInput = document.getElementById('meat-restaurant-search').value;
+            else if (sectionType === 'weights') restaurantInput = document.getElementById('weights-restaurant-search').value;
             else if (sectionType === 'store') restaurantInput = document.getElementById('store-restaurant-search').value;
             else if (sectionType === 'appetizers') restaurantInput = document.getElementById('appetizers-restaurant-search').value;
             else if (sectionType === 'bread') restaurantInput = document.getElementById('bread-restaurant-search').value;
@@ -2618,7 +2908,14 @@
                 if (matchedRest) {
                     restaurantName = getRestaurantDisplayName(matchedRest, currentLang);
                 }
-                if (sectionType === 'meat') {
+                if (sectionType === 'weights') {
+                    items = selectedItems.filter(item => item.group === 'weights');
+                    responsibleName = document.getElementById('weights-responsible').value;
+                    areaManager = document.getElementById('weights-area-manager').textContent;
+                    operationsManager = document.getElementById('weights-operations-manager').textContent;
+                    dateTimeValue = document.getElementById('weights-datetime').value;
+                    title = translations[currentLang]['weightsTitle'] || 'جرد الأوزان';
+                } else if (sectionType === 'meat') {
                     items = selectedItems.filter(item => item.group === 'meat');
                     responsibleName = document.getElementById('meat-responsible').value;
                     areaManager = document.getElementById('meat-area-manager').textContent;
@@ -2744,8 +3041,8 @@
                                 if (!hasActual) cText = dict['not inventoried'] || 'لم يتم جرد الصنف';
                                 else if (combinedDiff === 0) cText = dict['matched'] || 'الجرد مطابق';
                                 else cText = combinedDiff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
-                                const darkBg = (!hasActual) ? '#cbd5e1' : (combinedDiff < 0 ? '#FF0000' : (combinedDiff > 0 ? '#4CC552' : '#1E3A8A'));
-                                const textColor = (combinedDiff !== 0 && hasActual) ? 'white' : (combinedDiff === 0 && hasActual) ? 'white' : '#1e293b';
+                                const darkBg = (!hasActual) ? '#EEF2F4' : (combinedDiff < 0 ? '#FCE8E8' : (combinedDiff > 0 ? '#E4F5EA' : '#DCEFFC'));
+                                const textColor = '#263746';
                                 contentHTML +=
                                     `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:12px; font-weight:900; vertical-align:middle; background-color:${darkBg}; color:${textColor};" rowspan="${similarItems.length}">`;
                                 contentHTML +=
@@ -2782,8 +3079,8 @@
                         if (!hasActual) cText = dict['not inventoried'] || 'لم يتم جرد الصنف';
                         else if (diff === 0) cText = dict['matched'] || 'الجرد مطابق';
                         else cText = diff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
-                        const darkBg = (!hasActual) ? '#cbd5e1' : (diff < 0 ? '#FF0000' : (diff > 0 ? '#4CC552' : '#1E3A8A'));
-                        const textColor = (diff !== 0 && hasActual) ? 'white' : (diff === 0 && hasActual) ? 'white' : '#1e293b';
+                        const darkBg = (!hasActual) ? '#EEF2F4' : (diff < 0 ? '#FCE8E8' : (diff > 0 ? '#E4F5EA' : '#DCEFFC'));
+                        const textColor = '#263746';
                         contentHTML +=
                             `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:10px; font-weight:900; background-color:${darkBg}; color:${textColor}; vertical-align:middle;">`;
                         contentHTML +=
@@ -2821,7 +3118,7 @@
                 const height = imgHeight * ratio;
                 pdf.addImage(imgData, 'JPEG', (pdfWidth - width) / 2, 0, width, height);
                 const fileName =
-                    `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'store' ? 'المخازن' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.pdf`;
+                    `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'weights' ? 'الأوزان' : sectionType === 'store' ? 'المخازن' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.pdf`;
                 pdf.save(fileName);
                 showNotification(dict['pdf created'] || 'تم إنشاء PDF بنجاح');
                 if (clone && clone.parentNode) clone.parentNode.removeChild(clone);
@@ -2839,7 +3136,15 @@
                 sectionTitle = '';
             const dict = translations[currentLang];
             let inputRestaurant = '';
-            if (sectionType === 'meat') {
+            if (sectionType === 'weights') {
+                inputRestaurant = document.getElementById('weights-restaurant-search').value;
+                responsibleName = document.getElementById('weights-responsible').value;
+                areaManager = document.getElementById('weights-area-manager').textContent;
+                operationsManager = document.getElementById('weights-operations-manager').textContent;
+                dateTimeValue = document.getElementById('weights-datetime').value;
+                items = selectedItems.filter(item => item.group === 'weights');
+                sectionTitle = dict['weightsTitle'] || 'جرد الأوزان';
+            } else if (sectionType === 'meat') {
                 inputRestaurant = document.getElementById('meat-restaurant-search').value;
                 responsibleName = document.getElementById('meat-responsible').value;
                 areaManager = document.getElementById('meat-area-manager').textContent;
@@ -2987,7 +3292,7 @@
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, sectionTitle);
             const fileName =
-                `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'store' ? 'المخازن' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.xlsx`;
+                `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'weights' ? 'الأوزان' : sectionType === 'store' ? 'المخازن' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.xlsx`;
             XLSX.writeFile(wb, fileName);
             showNotification(dict['excel created'] || 'تم تصدير Excel بنجاح');
         }
@@ -2995,6 +3300,7 @@
         function sendWhatsapp(type) {
             let restaurantInput = '';
             if (type === 'meat') restaurantInput = document.getElementById('meat-restaurant-search').value;
+            else if (type === 'weights') restaurantInput = document.getElementById('weights-restaurant-search').value;
             else if (type === 'store') restaurantInput = document.getElementById('store-restaurant-search').value;
             else if (type === 'appetizers') restaurantInput = document.getElementById('appetizers-restaurant-search').value;
             else if (type === 'bread') restaurantInput = document.getElementById('bread-restaurant-search').value;
@@ -3013,18 +3319,21 @@
         }
 
         document.getElementById('generate-meat-pdf').addEventListener('click', () => generatePDF('meat'));
+        document.getElementById('generate-weights-pdf').addEventListener('click', () => generatePDF('weights'));
         document.getElementById('generate-store-pdf').addEventListener('click', () => generatePDF('store'));
         document.getElementById('generate-appetizers-pdf').addEventListener('click', () => generatePDF('appetizers'));
         document.getElementById('generate-bread-pdf').addEventListener('click', () => generatePDF('bread'));
         document.getElementById('generate-vegetables-pdf').addEventListener('click', () => generatePDF('vegetables'));
         document.getElementById('generate-misc-pdf').addEventListener('click', () => generatePDF('misc'));
         document.getElementById('generate-meat-excel').addEventListener('click', () => generateExcel('meat'));
+        document.getElementById('generate-weights-excel').addEventListener('click', () => generateExcel('weights'));
         document.getElementById('generate-store-excel').addEventListener('click', () => generateExcel('store'));
         document.getElementById('generate-appetizers-excel').addEventListener('click', () => generateExcel('appetizers'));
         document.getElementById('generate-bread-excel').addEventListener('click', () => generateExcel('bread'));
         document.getElementById('generate-vegetables-excel').addEventListener('click', () => generateExcel('vegetables'));
         document.getElementById('generate-misc-excel').addEventListener('click', () => generateExcel('misc'));
         document.getElementById('send-meat-whatsapp').addEventListener('click', () => sendWhatsapp('meat'));
+        document.getElementById('send-weights-whatsapp').addEventListener('click', () => sendWhatsapp('weights'));
         document.getElementById('send-store-whatsapp').addEventListener('click', () => sendWhatsapp('store'));
         document.getElementById('send-appetizers-whatsapp').addEventListener('click', () => sendWhatsapp('appetizers'));
         document.getElementById('send-bread-whatsapp').addEventListener('click', () => sendWhatsapp('bread'));
@@ -3041,7 +3350,6 @@
         document.getElementById('scroll-top-btn').addEventListener('click', () => window.scrollTo({ top: 0,
                 behavior: 'smooth' }));
 
-        document.getElementById('toggle-extra-meat-items').addEventListener('click', toggleExtraMeatItems);
 
         document.getElementById('add-restaurant').addEventListener('click', () => { const name = prompt(
                 translations[currentLang]['addRestaurant'] || 'أدخل اسم المطعم الجديد:'); if (name) { const am =
@@ -3070,7 +3378,14 @@
                 responsibleName = '',
                 dateTimeValue = '',
                 domSectionType = '';
-            if (activeSection.id === 'meat-section') {
+            if (activeSection.id === 'weights-section') {
+                sectionType = dict['weightsTitle'] || 'الأوزان';
+                domSectionType = 'weights';
+                items = selectedItems.filter(item => item.group === 'weights');
+                restaurantName = document.getElementById('weights-restaurant-search').value;
+                responsibleName = document.getElementById('weights-responsible').value;
+                dateTimeValue = document.getElementById('weights-datetime').value;
+            } else if (activeSection.id === 'meat-section') {
                 sectionType = dict['meatTitle'] || 'اللحوم';
                 domSectionType = 'meat';
                 items = selectedItems.filter(item => item.group === 'meat');
@@ -3152,6 +3467,7 @@
             const defaultValue =
                 `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}T${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
             document.getElementById('meat-datetime').value = defaultValue;
+            document.getElementById('weights-datetime').value = defaultValue;
             document.getElementById('store-datetime').value = defaultValue;
             document.getElementById('appetizers-datetime').value = defaultValue;
             document.getElementById('bread-datetime').value = defaultValue;
@@ -3215,6 +3531,8 @@
             let restaurantInput = null;
             if (activeSection.id === 'meat-section') restaurantInput = document.getElementById(
                 'meat-restaurant-search');
+            else if (activeSection.id === 'weights-section') restaurantInput = document.getElementById(
+                'weights-restaurant-search');
             else if (activeSection.id === 'store-section') restaurantInput = document.getElementById(
                 'store-restaurant-search');
             else if (activeSection.id === 'appetizers-section') restaurantInput = document.getElementById(
@@ -3252,6 +3570,7 @@
                     const targetSection = document.getElementById(targetId);
                     if (targetSection) targetSection.classList.add('active');
                     if (targetId === 'meat-section') updateMeatInventory();
+                    else if (targetId === 'weights-section') updateWeightsInventory();
                     else if (targetId === 'store-section') updateStoreInventory();
                     else if (targetId === 'appetizers-section') updateAppetizersInventory();
                     else if (targetId === 'bread-section') updateBreadInventory();
@@ -3264,6 +3583,8 @@
             updateRestaurantsTable();
             setupRestaurantAutocomplete('meat-restaurant-search', 'meat-restaurant-suggestions', { restaurantName: 'meat-restaurant-name',
                 areaManager: 'meat-area-manager', operationsManager: 'meat-operations-manager' });
+            setupRestaurantAutocomplete('weights-restaurant-search', 'weights-restaurant-suggestions', { restaurantName: 'weights-restaurant-name',
+                areaManager: 'weights-area-manager', operationsManager: 'weights-operations-manager' });
             setupRestaurantAutocomplete('store-restaurant-search', 'store-restaurant-suggestions', { restaurantName: 'store-restaurant-name',
                 areaManager: 'store-area-manager', operationsManager: 'store-operations-manager' });
             setupRestaurantAutocomplete('appetizers-restaurant-search', 'appetizers-restaurant-suggestions', { restaurantName: 'appetizers-restaurant-name',
