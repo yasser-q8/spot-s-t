@@ -36,15 +36,31 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
+            position: relative;
+            isolation: isolate;
             background-color: var(--background);
             color: var(--text);
             line-height: 1.6;
+        }
+        /* شعار الشركة كعلامة مائية خفيفة ومتكررة خلف واجهة البرنامج */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.055;
+            background-image: url("https://i.postimg.cc/NM2zJWZD/NAIF-LOGO.jpg");
+            background-repeat: repeat;
+            background-size: 138px 138px;
+            background-position: 18px 18px;
         }
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
             position: relative;
+            z-index: 1;
         }
         header {
             background: #5F9FC7;
@@ -956,6 +972,29 @@
             .nav-tab { border-radius: 10px; }
         }
 
+        .inventory-taker-item .info-label {
+            color: #173F59;
+        }
+        .inventory-taker-input {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 10px;
+            border: 2px solid #8FB8CE !important;
+            border-radius: 9px;
+            background: #F0F8FC;
+            color: #173F59;
+            font-weight: 600;
+        }
+        .inventory-taker-input::placeholder {
+            color: #617D8E;
+            font-weight: 400;
+        }
+        .inventory-taker-input:focus {
+            outline: none;
+            border-color: #3F789B !important;
+            box-shadow: 0 0 0 3px rgba(63, 120, 155, 0.16);
+        }
+
         /* تحسين التباين: شريط علوي أغمق ورؤوس جداول داكنة النص */
         header {
             background: #3F789B !important;
@@ -1349,6 +1388,7 @@
                         </div>
                     </div>
                     <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="meat-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item inventory-taker-item"><div class="info-label" data-translate="inventoryTaker">القائم بعملية الجرد:</div><div class="info-value"><input type="text" class="inventory-taker-input" id="meat-inventory-taker" placeholder="اكتب اسم القائم بالجرد" data-translate="inventoryTakerPlaceholder" autocomplete="name"></div></div>
                     <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="meat-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
                 </div>
                 <div class="manager-info">
@@ -1379,6 +1419,7 @@
                         </div>
                     </div>
                     <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="weights-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item inventory-taker-item"><div class="info-label" data-translate="inventoryTaker">القائم بعملية الجرد:</div><div class="info-value"><input type="text" class="inventory-taker-input" id="weights-inventory-taker" placeholder="اكتب اسم القائم بالجرد" data-translate="inventoryTakerPlaceholder" autocomplete="name"></div></div>
                     <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="weights-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
                 </div>
                 <div class="manager-info">
@@ -1409,6 +1450,7 @@
                         </div>
                     </div>
                     <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="store-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item inventory-taker-item"><div class="info-label" data-translate="inventoryTaker">القائم بعملية الجرد:</div><div class="info-value"><input type="text" class="inventory-taker-input" id="store-inventory-taker" placeholder="اكتب اسم القائم بالجرد" data-translate="inventoryTakerPlaceholder" autocomplete="name"></div></div>
                     <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="store-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
                 </div>
                 <div class="manager-info">
@@ -1439,6 +1481,7 @@
                         </div>
                     </div>
                     <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="appetizers-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item inventory-taker-item"><div class="info-label" data-translate="inventoryTaker">القائم بعملية الجرد:</div><div class="info-value"><input type="text" class="inventory-taker-input" id="appetizers-inventory-taker" placeholder="اكتب اسم القائم بالجرد" data-translate="inventoryTakerPlaceholder" autocomplete="name"></div></div>
                     <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="appetizers-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
                 </div>
                 <div class="manager-info">
@@ -1470,6 +1513,7 @@
                         </div>
                     </div>
                     <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="bread-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item inventory-taker-item"><div class="info-label" data-translate="inventoryTaker">القائم بعملية الجرد:</div><div class="info-value"><input type="text" class="inventory-taker-input" id="bread-inventory-taker" placeholder="اكتب اسم القائم بالجرد" data-translate="inventoryTakerPlaceholder" autocomplete="name"></div></div>
                     <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="bread-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
                 </div>
                 <div class="manager-info">
@@ -1501,6 +1545,7 @@
                         </div>
                     </div>
                     <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="vegetables-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item inventory-taker-item"><div class="info-label" data-translate="inventoryTaker">القائم بعملية الجرد:</div><div class="info-value"><input type="text" class="inventory-taker-input" id="vegetables-inventory-taker" placeholder="اكتب اسم القائم بالجرد" data-translate="inventoryTakerPlaceholder" autocomplete="name"></div></div>
                     <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="vegetables-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
                 </div>
                 <div class="manager-info">
@@ -1531,6 +1576,7 @@
                         </div>
                     </div>
                     <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="misc-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item inventory-taker-item"><div class="info-label" data-translate="inventoryTaker">القائم بعملية الجرد:</div><div class="info-value"><input type="text" class="inventory-taker-input" id="misc-inventory-taker" placeholder="اكتب اسم القائم بالجرد" data-translate="inventoryTakerPlaceholder" autocomplete="name"></div></div>
                     <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="misc-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
                 </div>
                 <div class="manager-info">
@@ -1616,30 +1662,27 @@
     </div>
 
     <div id="pdf-template" style="display: none;">
-        <div class="pdf-header" style="text-align: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--primary);">
-            <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-                <img src="https://i.postimg.cc/NM2zJWZD/NAIF-LOGO.jpg" alt="شعار شركة نايف للأغذية" style="width: 60px; height: 60px; margin-left: 15px; border-radius: 50%;">
+        <div class="pdf-header" style="text-align: center; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid var(--primary);">
+            <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 4px;">
+                <img src="https://i.postimg.cc/NM2zJWZD/NAIF-LOGO.jpg" alt="شعار شركة نايف للأغذية" style="width: 48px; height: 48px; margin-left: 10px; border-radius: 50%;">
                 <div>
-                    <h1 style="color: var(--primary); margin: 0; font-size: 22px; font-weight: bold;">شركة نايف للأغذية</h1>
-                    <h2 style="color: #333; margin: 5px 0 0 0; font-size: 18px;">نظام جرد أصناف المطاعم</h2>
+                    <h1 style="color: var(--primary); margin: 0; font-size: 20px; font-weight: bold;">شركة نايف للأغذية</h1>
+                    <h2 style="color: #333; margin: 2px 0 0 0; font-size: 15px;">نظام جرد أصناف المطاعم</h2>
                 </div>
             </div>
         </div>
-        <div id="pdf-restaurant-info" style="margin-bottom: 15px; padding: 10px; background: #EFF6FF; border-radius: 4px; font-size: 16px; border: 1px solid var(--primary);"></div>
-        <div id="pdf-content" style="font-size: 11px;"></div>
-        <div id="pdf-signature-area" style="margin-top: 24px; padding: 10px 4px 6px; display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; color: #173F59; font-size: 13px; font-weight: bold; direction: rtl;">
-            <div style="width: 58%; display: flex; align-items: flex-end; gap: 8px;">
-                <span data-translate="inventorySupervisor">اسم المشرف القائم بالجرد:</span>
-                <span style="display: inline-block; flex: 1; min-width: 150px; height: 25px; border-bottom: 1px solid #263746;"></span>
+        <div id="pdf-restaurant-info" style="margin-bottom: 6px; padding: 6px; background: #EFF6FF; border-radius: 4px; font-size: 12px; line-height: 1.35; border: 1px solid var(--primary);"></div>
+        <div id="pdf-content" style="font-size: 10px;"></div>
+        <div id="pdf-footer" style="margin-top: 5px; padding-top: 4px; border-top: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; gap: 8px; direction: rtl; white-space: nowrap; font-size: 9px; color: #555; line-height: 1.2;">
+            <div id="pdf-footer-taker" style="display: none; flex: 0 1 28%; min-width: 0; overflow: hidden; text-overflow: ellipsis;">
+                <span data-translate="inventoryTaker">القائم بعملية الجرد:</span>
+                <strong id="pdf-footer-taker-name" style="margin-inline-start: 3px;"></strong>
             </div>
-            <div style="width: 30%; display: flex; align-items: flex-end; gap: 8px;">
-                <span data-translate="signature">التوقيع:</span>
-                <span style="display: inline-block; flex: 1; min-width: 100px; height: 25px; border-bottom: 1px solid #263746;"></span>
+            <div data-translate="pdfFooter" style="flex: 1 1 auto; text-align: center;">تم إنشاء هذا التقرير بواسطة نظام جرد أصناف المطاعم</div>
+            <div style="flex: 0 0 auto; text-align: left;">
+                <span data-translate="printDate">تاريخ الطباعة:</span>
+                <span id="pdf-print-date"></span>
             </div>
-        </div>
-        <div id="pdf-footer" style="margin-top: 16px; padding-top: 10px; border-top: 1px solid #ddd; text-align: center; font-size: 10px; color: #666;">
-            <div style="margin-bottom: 5px;" data-translate="pdfFooter">تم إنشاء هذا التقرير بواسطة نظام جرد أصناف المطاعم</div>
-            <div data-translate="printDate">تاريخ الطباعة: <span id="pdf-print-date"></span></div>
         </div>
     </div>
 
@@ -1948,7 +1991,9 @@
                 deleteRestaurant: 'حذف مطعم',
                 restaurantName: 'اسم المطعم:',
                 responsible: 'مسئول المطعم:',
-                inventorySupervisor: 'اسم المشرف القائم بالجرد:',
+                inventorySupervisor: 'القائم بعملية الجرد:',
+                inventoryTaker: 'القائم بعملية الجرد:',
+                inventoryTakerPlaceholder: 'اكتب اسم القائم بالجرد',
                 signature: 'التوقيع:',
                 datetime: 'تاريخ ووقت الجرد:',
                 areaManager: 'مدير المنطقة',
@@ -2061,7 +2106,9 @@
                 deleteRestaurant: 'Delete Restaurant',
                 restaurantName: 'Restaurant Name:',
                 responsible: 'Responsible:',
-                inventorySupervisor: 'Inventory Supervisor Name:',
+                inventorySupervisor: 'Person Performing Inventory:',
+                inventoryTaker: 'Person Performing Inventory:',
+                inventoryTakerPlaceholder: 'Enter inventory operator name',
                 signature: 'Signature:',
                 datetime: 'Inventory Date & Time:',
                 areaManager: 'Area Manager',
@@ -2751,31 +2798,55 @@
             return filteredGroups;
         }
 
+        // الصفر الذي يكتبه المستخدم بنفسه يُعد جردًا فعليًا، أما مسح الحقل فيعيده إلى حالة غير مدخلة.
+        function hasActualInventoryEntry(item) {
+            if (!item) return false;
+            if (typeof item.actualCountEntered === 'boolean') return item.actualCountEntered;
+            return item.actualCount !== undefined && item.actualCount !== null && item.actualCount !== '' &&
+                Number.isFinite(Number(item.actualCount)) && Number(item.actualCount) !== 0;
+        }
+
+        function getEnteredDifference(item) {
+            return hasActualInventoryEntry(item) ? (Number(item.difference) || 0) : 0;
+        }
+
+        function sumEnteredDifferences(items) {
+            const total = items.filter(hasActualInventoryEntry)
+                .reduce((sum, item) => sum + getEnteredDifference(item), 0);
+            return parseFloat(total.toFixed(3));
+        }
+
+        function isZeroInventoryDifference(value) {
+            return Math.abs(Number(value) || 0) < 0.0005;
+        }
+
         function updateGroupTotal(groupKey, items) {
-            const total = items.reduce((sum, item) => sum + (item.difference || 0), 0);
+            const enteredItems = items.filter(hasActualInventoryEntry);
+            const total = sumEnteredDifferences(enteredItems);
             const totalCell = document.querySelector(`.group-total-cell[data-group="${groupKey}"]`);
             if (totalCell) {
+                if (!enteredItems.length) {
+                    totalCell.innerHTML = '';
+                    totalCell.className = 'group-total-cell';
+                    return;
+                }
                 const totalText = total < 0 ? (translations[currentLang]['shortage'] || 'عجز') : total > 0 ? (
-                    translations[currentLang]['surplus'] || 'زيادة') : '';
+                    translations[currentLang]['surplus'] || 'زيادة') : (translations[currentLang]['matched'] || 'الجرد مطابق');
                 totalCell.innerHTML =
-                    `${formatNumberSmart(total)} ${totalText ? `<span class="difference-text" style="color: ${total < 0 ? 'var(--accent-red)' : total > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${totalText})</span>` : ''}`;
+                    `${formatNumberSmart(total)} <span class="difference-text">(${totalText})</span>`;
                 totalCell.className =
-                    `group-total-cell ${total < 0 ? 'difference-negative' : total > 0 ? 'difference-positive' : ''}`;
+                    `group-total-cell ${total < 0 ? 'difference-negative' : total > 0 ? 'difference-positive' : 'combined-difference-matched'}`;
             }
         }
 
         function getCombinedCellTextAndClass(similarItems, combinedDifference) {
-            const hasAnyActualCount = similarItems.some(item => {
-                let val = item.actualCount;
-                return val !== undefined && val !== null && val !== 0 && val !== '';
-            });
-            if (!hasAnyActualCount) return { text: translations[currentLang]['not inventoried'] ||
-                    'لم يتم جرد الصنف', statusClass: 'combined-difference-no-count' };
-            if (combinedDifference === 0) return { text: translations[currentLang]['matched'] ||
+            const hasAnyActualCount = similarItems.some(hasActualInventoryEntry);
+            if (!hasAnyActualCount) return { text: '', statusClass: 'combined-difference-no-count' };
+            if (isZeroInventoryDifference(combinedDifference)) return { text: translations[currentLang]['matched'] ||
                     'الجرد مطابق', statusClass: 'combined-difference-matched' };
             if (combinedDifference < 0) return { text: translations[currentLang]['shortage'] || 'عجز',
                 statusClass: 'combined-difference-negative' };
-            else return { text: translations[currentLang]['surplus'] || 'زيادة',
+            return { text: translations[currentLang]['surplus'] || 'زيادة',
                 statusClass: 'combined-difference-positive' };
         }
 
@@ -2787,31 +2858,32 @@
         }
 
         function updateCombinedDifferenceCell(similarItems) {
-            const combinedDifference = similarItems.reduce((sum, item) => sum + (item.difference || 0), 0);
+            const enteredItems = similarItems.filter(hasActualInventoryEntry);
+            const combinedDifference = sumEnteredDifferences(enteredItems);
             const { text, statusClass } = getCombinedCellTextAndClass(similarItems, combinedDifference);
             const combinedCell = document.querySelector(
                 `.combined-difference-cell[data-similar-group="${similarItems.map(i => i.code).join(',')}"]`);
             if (combinedCell) {
                 combinedCell.className = `combined-difference-cell ${statusClass}`;
-                combinedCell.innerHTML = `${formatNumberSmart(combinedDifference)}<br><span style="font-size: 14px;">(${text})</span>`;
+                combinedCell.innerHTML = enteredItems.length
+                    ? `${formatNumberSmart(combinedDifference)}<br><span style="font-size: 14px;">(${text})</span>`
+                    : '';
             }
         }
 
         function updateSingleCombinedCell(item, combinedCell) {
-            const diff = item.difference || 0;
-            const hasActual = (item.actualCount !== undefined && item.actualCount !== null && item.actualCount !== 0 &&
-                item.actualCount !== '');
-            let text = '',
-                statusClass = '';
-            if (!hasActual) { text = translations[currentLang]['not inventoried'] || 'لم يتم جرد الصنف';
-                statusClass = 'combined-difference-no-count'; } else if (diff === 0) { text = translations[currentLang][
-                    'matched'
-                ] || 'الجرد مطابق';
-                statusClass = 'combined-difference-matched'; } else if (diff < 0) { text = translations[currentLang][
-                    'shortage'
-                ] || 'عجز';
-                statusClass = 'combined-difference-negative'; } else { text = translations[currentLang]['surplus'] ||
-                    'زيادة';
+            if (!hasActualInventoryEntry(item)) {
+                combinedCell.className = 'combined-difference-cell combined-difference-no-count';
+                combinedCell.innerHTML = '';
+                return;
+            }
+            const diff = Number(item.difference) || 0;
+            let text = '', statusClass = '';
+            if (isZeroInventoryDifference(diff)) { text = translations[currentLang]['matched'] || 'الجرد مطابق';
+                statusClass = 'combined-difference-matched'; }
+            else if (diff < 0) { text = translations[currentLang]['shortage'] || 'عجز';
+                statusClass = 'combined-difference-negative'; }
+            else { text = translations[currentLang]['surplus'] || 'زيادة';
                 statusClass = 'combined-difference-positive'; }
             combinedCell.className = `combined-difference-cell ${statusClass}`;
             combinedCell.innerHTML = `${formatNumberSmart(diff)}<br><span style="font-size: 14px;">(${text})</span>`;
@@ -2859,22 +2931,25 @@
                             const sim = similarItems[si];
                             if (processedItems.has(sim.code)) continue;
                             const row = document.createElement('tr');
-                            const diff = sim.difference || 0;
-                            const diffClass = diff < 0 ? 'difference-negative' : diff > 0 ?
+                            const simHasActual = hasActualInventoryEntry(sim);
+                            const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
+                            const diffClass = !simHasActual ? '' : diff < 0 ? 'difference-negative' : diff > 0 ?
                                 'difference-positive' : '';
                             const diffText = diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict[
                                 'surplus'] || 'زيادة') : '';
                             row.innerHTML =
-                                `<td>${rowIndex + 1}</td><td style="text-align:right;">${sim.name}</td><td>${sim.vendorUOM}</td><td>${sim.stockQty}</td><td class="count-cell">${formatNumberSmart(sim.smallestUnitQty)}</td><td><input type="number" class="actual-count-input" data-code="${sim.code}" value="${sim.actualCount || ''}" placeholder="0"></td><td class="difference-cell ${diffClass}" data-code="${sim.code}" style="font-size: 18px; font-weight: bold;">${formatNumberSmart(diff)} ${diffText ? `<span class="difference-text" style="color: ${diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${diffText})</span>` : ''}</td>`;
-                            applyRowColoring(row, diff);
+                                `<td>${rowIndex + 1}</td><td style="text-align:right;">${sim.name}</td><td>${sim.vendorUOM}</td><td>${sim.stockQty}</td><td class="count-cell">${formatNumberSmart(sim.smallestUnitQty)}</td><td><input type="number" class="actual-count-input" data-code="${sim.code}" value="${simHasActual ? sim.actualCount : ''}" placeholder="0"></td><td class="difference-cell ${diffClass}" data-code="${sim.code}" style="font-size: 18px; font-weight: bold;">${simHasActual ? `${formatNumberSmart(diff)} ${diffText ? `<span class="difference-text" style="color: ${diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${diffText})</span>` : ''}` : ''}</td>`;
+                            if (simHasActual) applyRowColoring(row, diff);
                             if (si === 0) {
-                                const combinedDiff = similarItems.reduce((s, i) => s + (i.difference || 0), 0);
+                                const combinedDiff = sumEnteredDifferences(similarItems);
+                                const enteredGroupCount = similarItems.filter(hasActualInventoryEntry).length;
                                 const { text, statusClass } = getCombinedCellTextAndClass(similarItems, combinedDiff);
                                 const combinedCell = document.createElement('td');
                                 combinedCell.className = `combined-difference-cell ${statusClass}`;
                                 combinedCell.rowSpan = similarItems.length;
-                                combinedCell.innerHTML =
-                                    `${formatNumberSmart(combinedDiff)}<br><span style="font-size: 14px;">(${text})</span>`;
+                                combinedCell.innerHTML = enteredGroupCount
+                                    ? `${formatNumberSmart(combinedDiff)}<br><span style="font-size: 14px;">(${text})</span>`
+                                    : '';
                                 combinedCell.setAttribute('data-similar-group', similarItems.map(i => i.code).join(','));
                                 row.appendChild(combinedCell);
                             }
@@ -2883,34 +2958,42 @@
                             rowIndex++;
                             const input = row.querySelector('.actual-count-input');
                             input.addEventListener('input', (function(sItem, sItems, r) { return function() {
-                                    const actual = parseFloat(this.value) || 0;
-                                    const newDiff = actual - sItem.smallestUnitQty;
-                                    const newDiffText = newDiff < 0 ? (dict['shortage'] ||
-                                        'عجز') : newDiff > 0 ? (dict['surplus'] ||
-                                        'زيادة') : '';
-                                    const diffCell = document.querySelector(
-                                        `.difference-cell[data-code="${sItem.code}"]`);
-                                    diffCell.innerHTML =
-                                        `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${newDiffText})</span>` : ''}`;
-                                    diffCell.className =
-                                        `difference-cell ${newDiff < 0 ? 'difference-negative' : newDiff > 0 ? 'difference-positive' : ''}`;
-                                    sItem.actualCount = actual;
-                                    sItem.difference = parseFloat(newDiff.toFixed(3));
-                                    applyRowColoring(r, newDiff);
+                                    const rawValue = this.value.trim();
+                                    const diffCell = document.querySelector(`.difference-cell[data-code="${sItem.code}"]`);
+                                    if (rawValue === '') {
+                                        sItem.actualCount = null;
+                                        sItem.actualCountEntered = false;
+                                        sItem.difference = null;
+                                        diffCell.innerHTML = '';
+                                        diffCell.className = 'difference-cell';
+                                        r.classList.remove('row-difference-negative', 'row-difference-positive');
+                                    } else {
+                                        const actual = Number(rawValue);
+                                        if (!Number.isFinite(actual)) return;
+                                        const newDiff = actual - sItem.smallestUnitQty;
+                                        const newDiffText = newDiff < 0 ? (dict['shortage'] || 'عجز') : newDiff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                                        diffCell.innerHTML = `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${newDiffText})</span>` : ''}`;
+                                        diffCell.className = `difference-cell ${newDiff < 0 ? 'difference-negative' : newDiff > 0 ? 'difference-positive' : ''}`;
+                                        sItem.actualCount = actual;
+                                        sItem.actualCountEntered = true;
+                                        sItem.difference = parseFloat(newDiff.toFixed(3));
+                                        applyRowColoring(r, newDiff);
+                                    }
                                     updateCombinedDifferenceCell(sItems);
                                     updateGroupTotal(group, groupedItems[group]);
                                 }; })(sim, similarItems, row));
                         }
                     } else {
                         const row = document.createElement('tr');
-                        const diff = item.difference || 0;
-                        const diffClass = diff < 0 ? 'difference-negative' : diff > 0 ? 'difference-positive' :
+                        const itemHasActual = hasActualInventoryEntry(item);
+                        const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
+                        const diffClass = !itemHasActual ? '' : diff < 0 ? 'difference-negative' : diff > 0 ? 'difference-positive' :
                             '';
                         const diffText = diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict[
                             'surplus'] || 'زيادة') : '';
                         row.innerHTML =
-                            `<td>${rowIndex + 1}</td><td style="text-align:right;">${item.name}</td><td>${item.vendorUOM}</td><td>${item.stockQty}</td><td class="count-cell">${formatNumberSmart(item.smallestUnitQty)}</td><td><input type="number" class="actual-count-input" data-code="${item.code}" value="${item.actualCount || ''}" placeholder="0"></td><td class="difference-cell ${diffClass}" data-code="${item.code}" style="font-size: 18px; font-weight: bold;">${formatNumberSmart(diff)} ${diffText ? `<span class="difference-text" style="color: ${diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${diffText})</span>` : ''}</td><td class="combined-difference-cell" data-code="${item.code}"></td>`;
-                        applyRowColoring(row, diff);
+                            `<td>${rowIndex + 1}</td><td style="text-align:right;">${item.name}</td><td>${item.vendorUOM}</td><td>${item.stockQty}</td><td class="count-cell">${formatNumberSmart(item.smallestUnitQty)}</td><td><input type="number" class="actual-count-input" data-code="${item.code}" value="${itemHasActual ? item.actualCount : ''}" placeholder="0"></td><td class="difference-cell ${diffClass}" data-code="${item.code}" style="font-size: 18px; font-weight: bold;">${itemHasActual ? `${formatNumberSmart(diff)} ${diffText ? `<span class="difference-text" style="color: ${diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${diffText})</span>` : ''}` : ''}</td><td class="combined-difference-cell" data-code="${item.code}"></td>`;
+                        if (itemHasActual) applyRowColoring(row, diff);
                         tbody.appendChild(row);
                         processedItems.add(item.code);
                         rowIndex++;
@@ -2918,20 +3001,27 @@
                         const combinedCell = row.querySelector('.combined-difference-cell');
                         updateSingleCombinedCell(item, combinedCell);
                         input.addEventListener('input', (function(it, rw, combCell) { return function() {
-                                const actual = parseFloat(this.value) || 0;
-                                const newDiff = actual - it.smallestUnitQty;
-                                const newDiffText = newDiff < 0 ? (dict['shortage'] ||
-                                    'عجز') : newDiff > 0 ? (dict['surplus'] ||
-                                    'زيادة') : '';
-                                const diffCell = document.querySelector(
-                                    `.difference-cell[data-code="${it.code}"]`);
-                                diffCell.innerHTML =
-                                    `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${newDiffText})</span>` : ''}`;
-                                diffCell.className =
-                                    `difference-cell ${newDiff < 0 ? 'difference-negative' : newDiff > 0 ? 'difference-positive' : ''}`;
-                                it.actualCount = actual;
-                                it.difference = parseFloat(newDiff.toFixed(3));
-                                applyRowColoring(rw, newDiff);
+                                const rawValue = this.value.trim();
+                                const diffCell = document.querySelector(`.difference-cell[data-code="${it.code}"]`);
+                                if (rawValue === '') {
+                                    it.actualCount = null;
+                                    it.actualCountEntered = false;
+                                    it.difference = null;
+                                    diffCell.innerHTML = '';
+                                    diffCell.className = 'difference-cell';
+                                    rw.classList.remove('row-difference-negative', 'row-difference-positive');
+                                } else {
+                                    const actual = Number(rawValue);
+                                    if (!Number.isFinite(actual)) return;
+                                    const newDiff = actual - it.smallestUnitQty;
+                                    const newDiffText = newDiff < 0 ? (dict['shortage'] || 'عجز') : newDiff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                                    diffCell.innerHTML = `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${newDiffText})</span>` : ''}`;
+                                    diffCell.className = `difference-cell ${newDiff < 0 ? 'difference-negative' : newDiff > 0 ? 'difference-positive' : ''}`;
+                                    it.actualCount = actual;
+                                    it.actualCountEntered = true;
+                                    it.difference = parseFloat(newDiff.toFixed(3));
+                                    applyRowColoring(rw, newDiff);
+                                }
                                 updateSingleCombinedCell(it, combCell);
                                 updateGroupTotal(group, groupedItems[group]);
                             }; })(item, row, combinedCell));
@@ -2940,13 +3030,14 @@
                 table.appendChild(tbody);
                 const totalRow = document.createElement('tr');
                 totalRow.className = 'group-total';
-                const groupTotalValue = groupedItems[group].reduce((s, i) => s + (i.difference || 0), 0);
+                const groupEnteredItems = groupedItems[group].filter(hasActualInventoryEntry);
+                const groupTotalValue = sumEnteredDifferences(groupEnteredItems);
                 const groupTotalClass = groupTotalValue < 0 ? 'difference-negative' : groupTotalValue > 0 ?
-                    'difference-positive' : '';
+                    'difference-positive' : groupEnteredItems.length ? 'combined-difference-matched' : '';
                 const groupTotalText = groupTotalValue < 0 ? (dict['shortage'] || 'عجز') : groupTotalValue >
-                    0 ? (dict['surplus'] || 'زيادة') : '';
+                    0 ? (dict['surplus'] || 'زيادة') : (groupEnteredItems.length ? (dict['matched'] || 'الجرد مطابق') : '');
                 totalRow.innerHTML =
-                    `<td colspan="7">${dict['total diff'] || 'إجمالي'} ${group}</td><td class="group-total-cell ${groupTotalClass}" data-group="${group}" style="font-size: 18px; font-weight: bold;">${formatNumberSmart(groupTotalValue)} ${groupTotalText ? `<span class="difference-text" style="color: ${groupTotalClass.includes('negative') ? 'var(--accent-red)' : 'var(--accent-green)'};">(${groupTotalText})</span>` : ''}</td>`;
+                    `<td colspan="7">${dict['total diff'] || 'إجمالي'} ${group}</td><td class="group-total-cell ${groupTotalClass}" data-group="${group}" style="font-size: 18px; font-weight: bold;">${groupEnteredItems.length ? `${formatNumberSmart(groupTotalValue)} <span class="difference-text">(${groupTotalText})</span>` : ''}</td>`;
                 table.appendChild(totalRow);
                 categoryDiv.appendChild(table);
                 container.appendChild(categoryDiv);
@@ -3201,6 +3292,7 @@
                 let items = [],
                     restaurantName = restaurantInput,
                     responsibleName = '',
+                    inventoryTakerName = '',
                     areaManager = '',
                     operationsManager = '',
                     title = '',
@@ -3259,6 +3351,8 @@
                     dateTimeValue = document.getElementById('misc-datetime').value;
                     title = translations[currentLang]['miscTitle'] || 'جرد أصناف أخرى';
                 }
+                const inventoryTakerInput = document.getElementById(`${sectionType}-inventory-taker`);
+                inventoryTakerName = inventoryTakerInput ? inventoryTakerInput.value.trim() : '';
                 items = getOrderedItemsFromDOM(sectionType, items);
                 if (items.length === 0) { showNotification(translations[currentLang]['no items'] || 'لا توجد بيانات'); return; }
                 const formattedDateTime = formatDateTimeEn(dateTimeValue);
@@ -3277,7 +3371,18 @@
                 const restaurantInfoDiv = clone.querySelector('#pdf-restaurant-info');
                 const dict = translations[currentLang];
                 restaurantInfoDiv.innerHTML =
-                    `<div style="display: flex; justify-content: space-between; margin-bottom: 10px;"><div><strong>${dict['restaurantName'] || 'المطعم:'}</strong> ${restaurantName || 'غير محدد'}</div><div><strong>${dict['responsible'] || 'مسئول المطعم:'}</strong> ${responsibleName || 'غير محدد'}</div></div><div style="display: flex; justify-content: space-between; margin-bottom: 10px;"><div><strong>${dict['areaManager'] || 'مدير المنطقة:'}</strong> ${areaManager}</div><div><strong>${dict['opsManager'] || 'مدير التشغيل:'}</strong> ${operationsManager}</div></div><div style="display: flex; justify-content: center;"><div><strong>${dict['datetime'] || 'تاريخ ووقت الجرد:'}</strong> ${formattedDateTime}</div></div>`;
+                    `<div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:4px;"><div><strong>${dict['restaurantName'] || 'المطعم:'}</strong> ${restaurantName || 'غير محدد'}</div><div><strong>${dict['responsible'] || 'مسئول المطعم:'}</strong> ${responsibleName || 'غير محدد'}</div></div><div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:4px;"><div><strong>${dict['areaManager'] || 'مدير المنطقة:'}</strong> ${areaManager}</div><div><strong>${dict['opsManager'] || 'مدير التشغيل:'}</strong> ${operationsManager}</div></div><div style="display:flex;justify-content:center;"><div><strong>${dict['datetime'] || 'تاريخ ووقت الجرد:'}</strong> ${formattedDateTime}</div></div>`;
+                const pdfFooterTaker = clone.querySelector('#pdf-footer-taker');
+                const pdfFooterTakerName = clone.querySelector('#pdf-footer-taker-name');
+                if (pdfFooterTaker && pdfFooterTakerName) {
+                    if (inventoryTakerName) {
+                        pdfFooterTakerName.textContent = inventoryTakerName;
+                        pdfFooterTaker.style.display = 'block';
+                    } else {
+                        pdfFooterTakerName.textContent = '';
+                        pdfFooterTaker.style.display = 'none';
+                    }
+                }
                 const pdfHeader = clone.querySelector('.pdf-header');
                 const existingTitle = pdfHeader.querySelector('h2');
                 if (existingTitle) existingTitle.textContent = title;
@@ -3286,7 +3391,7 @@
                 let totalDifference = 0;
                 let processedItems = new Set();
                 contentHTML +=
-                    `<table style="width: 100%; border-collapse: collapse; font-size: 9px; margin-bottom: 5px; table-layout: fixed;"><thead><tr style="background: #B6D7E8; color: #123B55;">`;
+                    `<table style="width:100%; border-collapse:collapse; font-size:9px; margin-bottom:2px; table-layout:fixed; line-height:1.1;"><thead><tr style="background:#B6D7E8; color:#123B55;">`;
                 contentHTML +=
                     `<th style="border: 1px solid #ddd; padding: 2px; text-align: center; width: 5%; font-size: 9px; font-weight: bold;">${dict['index'] || 'م'}</th>`;
                 contentHTML +=
@@ -3317,51 +3422,57 @@
                         for (let si = 0; si < similarItems.length; si++) {
                             const sim = similarItems[si];
                             if (processedItems.has(sim.code)) continue;
-                            const diff = sim.difference || 0;
-                            const diffText = diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
-                            const lightBg = diff < 0 ? '#FFE5E5' : diff > 0 ? '#E5FFE5' : 'transparent';
-                            contentHTML += `<tr style="height:18px;">`;
+                            const simHasActual = hasActualInventoryEntry(sim);
+                            const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
+                            const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                            const lightBg = !simHasActual ? 'transparent' : diff < 0 ? '#F3BFC3' : diff > 0 ? '#BFE2C9' : 'transparent';
+                            const isFirstGroupRow = si === 0;
+                            const isLastGroupRow = si === similarItems.length - 1;
+                            const outerTop = isFirstGroupRow ? 'border-top:1px solid #123B75;' : '';
+                            const outerBottom = isLastGroupRow ? 'border-bottom:1px solid #123B75;' : '';
+                            const regularCellBorder = `border:1px solid #D5DEE5; ${outerTop} ${outerBottom}`;
+                            contentHTML += `<tr style="height:14px; line-height:1.1;">`;
                             contentHTML +=
-                                `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${rowIndex+1}</td>`;
+                                `<td style="${regularCellBorder} border-right:1px solid #123B75; padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${rowIndex+1}</td>`;
                             contentHTML +=
-                                `<td style="border:1px solid #ddd; padding:1px; text-align:right; font-size:9px; vertical-align:middle; background-color:${lightBg};">${sim.name}</td>`;
+                                `<td style="${regularCellBorder} padding:1px; text-align:right; font-size:9px; vertical-align:middle; background-color:${lightBg};">${sim.name}</td>`;
                             contentHTML +=
-                                `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${sim.vendorUOM}</td>`;
+                                `<td style="${regularCellBorder} padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${sim.vendorUOM}</td>`;
                             contentHTML +=
-                                `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${sim.stockQty}</td>`;
+                                `<td style="${regularCellBorder} padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${sim.stockQty}</td>`;
                             contentHTML +=
-                                `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; font-weight:bold; vertical-align:middle; background-color:${lightBg};">${formatNumberSmart(sim.smallestUnitQty)}</td>`;
+                                `<td style="${regularCellBorder} padding:1px; text-align:center; font-size:9px; font-weight:bold; vertical-align:middle; background-color:${lightBg};">${formatNumberSmart(sim.smallestUnitQty)}</td>`;
                             contentHTML +=
-                                `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9.9px; font-weight:bold; vertical-align:middle; background-color:${lightBg};">${sim.actualCount || 0}</td>`;
+                                `<td style="${regularCellBorder} padding:1px; text-align:center; font-size:9.9px; font-weight:bold; vertical-align:middle; background-color:${lightBg};">${simHasActual ? formatNumberSmart(sim.actualCount) : ''}</td>`;
                             contentHTML +=
-                                `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; font-weight:bold; color:${diff<0?'red':diff>0?'green':'#333'}; vertical-align:middle; background-color:${lightBg};"><span style="display:block; margin-bottom:1px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:8px; opacity:0.9;">${diffText||''}</span></td>`;
+                                `<td style="${regularCellBorder} padding:1px; text-align:center; font-size:9px; font-weight:bold; color:${!simHasActual ? '#333' : diff<0?'red':diff>0?'green':'#333'}; vertical-align:middle; background-color:${lightBg};">${simHasActual ? `<span style="display:block; margin-bottom:1px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:8px; opacity:0.9;">${diffText}</span>` : ''}</td>`;
                             if (si === 0) {
-                                const combinedDiff = similarItems.reduce((s, i) => s + (i.difference || 0), 0);
-                                const hasActual = similarItems.some(i => i.actualCount && i.actualCount !== 0);
+                                const enteredGroupItems = similarItems.filter(hasActualInventoryEntry);
+                                const combinedDiff = sumEnteredDifferences(enteredGroupItems);
+                                const hasActual = enteredGroupItems.length > 0;
                                 let cText = '';
-                                if (!hasActual) cText = dict['not inventoried'] || 'لم يتم جرد الصنف';
-                                else if (combinedDiff === 0) cText = dict['matched'] || 'الجرد مطابق';
-                                else cText = combinedDiff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
+                                if (hasActual && isZeroInventoryDifference(combinedDiff)) cText = dict['matched'] || 'الجرد مطابق';
+                                else if (hasActual && combinedDiff < 0) cText = dict['shortage'] || 'عجز';
+                                else if (hasActual) cText = dict['surplus'] || 'زيادة';
                                 const resultPalette = getCombinedResultPalette(hasActual, combinedDiff);
-                                const darkBg = resultPalette.background;
-                                const textColor = resultPalette.color;
                                 contentHTML +=
-                                    `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:12px; font-weight:900; vertical-align:middle; background-color:${darkBg}; color:${textColor};" rowspan="${similarItems.length}">`;
-                                contentHTML +=
-                                    `<span style="display:block; margin-bottom:1px; font-size: 22px;">${formatNumberSmart(combinedDiff)}</span>`;
-                                contentHTML +=
-                                    `<span style="display:block; font-size:10px; opacity:0.9;">${cText}</span></td>`;
+                                    `<td style="border-top:1px solid #123B75; border-bottom:1px solid #123B75; border-left:1px solid #123B75; border-right:1px solid #D5DEE5; padding:1px; text-align:center; font-size:10px; font-weight:900; vertical-align:middle; background-color:${hasActual ? resultPalette.background : 'transparent'}; color:${resultPalette.color};" rowspan="${similarItems.length}">`;
+                                contentHTML += hasActual
+                                    ? `<span style="display:block; margin-bottom:1px; font-size:14px;">${formatNumberSmart(combinedDiff)}</span><span style="display:block; font-size:8px; opacity:0.9;">${cText}</span>`
+                                    : '';
+                                contentHTML += `</td>`;
                             }
                             contentHTML += `</tr>`;
                             processedItems.add(sim.code);
-                            totalDifference += diff;
+                            if (simHasActual) totalDifference += diff;
                             rowIndex++;
                         }
                     } else {
-                        const diff = item.difference || 0;
-                        const diffText = diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
-                        const lightBg = diff < 0 ? '#FFE5E5' : diff > 0 ? '#E5FFE5' : 'transparent';
-                        contentHTML += `<tr style="height:18px;">`;
+                        const itemHasActual = hasActualInventoryEntry(item);
+                        const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
+                        const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                        const lightBg = !itemHasActual ? 'transparent' : diff < 0 ? '#F3BFC3' : diff > 0 ? '#BFE2C9' : 'transparent';
+                        contentHTML += `<tr style="height:14px; line-height:1.1;">`;
                         contentHTML +=
                             `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; vertical-align:middle; background-color:${lightBg};">${rowIndex+1}</td>`;
                         contentHTML +=
@@ -3373,38 +3484,29 @@
                         contentHTML +=
                             `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; font-weight:bold; vertical-align:middle; background-color:${lightBg};">${formatNumberSmart(item.smallestUnitQty)}</td>`;
                         contentHTML +=
-                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9.9px; font-weight:bold; vertical-align:middle; background-color:${lightBg};">${item.actualCount || 0}</td>`;
+                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9.9px; font-weight:bold; vertical-align:middle; background-color:${lightBg};">${itemHasActual ? formatNumberSmart(item.actualCount) : ''}</td>`;
                         contentHTML +=
-                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; font-weight:bold; color:${diff<0?'red':diff>0?'green':'#333'}; vertical-align:middle; background-color:${lightBg};"><span style="display:block; margin-bottom:1px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:8px; opacity:0.9;">${diffText||''}</span></td>`;
-                        const hasActual = (item.actualCount && item.actualCount !== 0);
-                        let cText = '';
-                        if (!hasActual) cText = dict['not inventoried'] || 'لم يتم جرد الصنف';
-                        else if (diff === 0) cText = dict['matched'] || 'الجرد مطابق';
-                        else cText = diff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
-                        const resultPalette = getCombinedResultPalette(hasActual, diff);
-                        const darkBg = resultPalette.background;
-                        const textColor = resultPalette.color;
+                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:9px; font-weight:bold; color:${!itemHasActual ? '#333' : diff<0?'red':diff>0?'green':'#333'}; vertical-align:middle; background-color:${lightBg};">${itemHasActual ? `<span style="display:block; margin-bottom:1px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:8px; opacity:0.9;">${diffText}</span>` : ''}</td>`;
+                        const cText = !itemHasActual ? '' : isZeroInventoryDifference(diff) ? (dict['matched'] || 'الجرد مطابق') : diff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
+                        const resultPalette = getCombinedResultPalette(itemHasActual, diff);
                         contentHTML +=
-                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:10px; font-weight:900; background-color:${darkBg}; color:${textColor}; vertical-align:middle;">`;
-                        contentHTML +=
-                            `<span style="display:block; margin-bottom:1px; font-size: 22px;">${formatNumberSmart(diff)}</span>`;
-                        contentHTML +=
-                            `<span style="display:block; font-size:10px; opacity:0.9;">${cText}</span></td>`;
+                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:10px; font-weight:900; background-color:${itemHasActual ? resultPalette.background : 'transparent'}; color:${resultPalette.color}; vertical-align:middle;">${itemHasActual ? `<span style="display:block; margin-bottom:1px; font-size:14px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:8px; opacity:0.9;">${cText}</span>` : ''}</td>`;
                         contentHTML += `</tr>`;
                         processedItems.add(item.code);
-                        totalDifference += diff;
+                        if (itemHasActual) totalDifference += diff;
                         rowIndex++;
                     }
                 }
                 contentHTML += `</tbody></table>`;
                 contentHTML +=
-                    `<div style="margin-top:10px; padding:8px; background:#EFF6FF; border-radius:4px; text-align:center; font-weight:bold; border:1px solid var(--primary);">`;
-                const anyItemInventoried = items.some(item => item.actualCount !== undefined && item.actualCount !== null && item.actualCount !== '' && item.actualCount !== 0);
+                    `<div style="margin-top:4px; padding:4px 6px; background:#EFF6FF; border-radius:4px; text-align:center; font-weight:bold; border:1px solid var(--primary);">`;
+                totalDifference = parseFloat(totalDifference.toFixed(3));
+                const anyItemInventoried = items.some(hasActualInventoryEntry);
                 const totalPalette = getCombinedResultPalette(anyItemInventoried, totalDifference);
-                contentHTML +=
-                    `<div style="font-size:10px;">${dict['total diff'] || 'الإجمالي الكلي'}: <span style="color:${totalPalette.color}; background:${totalPalette.background}; display:inline-block; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:bold;">${formatNumberSmart(totalDifference)} ${totalDifference<0?'('+(dict['shortage'] || 'عجز')+')':totalDifference>0?'('+(dict['surplus'] || 'زيادة')+')':anyItemInventoried?'('+(dict['matched'] || 'الجرد مطابق')+')':''}</span></div>`;
-                contentHTML +=
-                    `<div style="font-size:9px; margin-top:3px; color:#666;">(${dict['items count'] || 'عدد الأصناف'}: ${items.length} صنف)</div></div>`;
+                const totalResultHTML = anyItemInventoried
+                    ? `<span style="color:${totalPalette.color}; background:${totalPalette.background}; display:inline-block; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:bold;">${formatNumberSmart(totalDifference)} ${totalDifference<0?'('+(dict['shortage'] || 'عجز')+')':totalDifference>0?'('+(dict['surplus'] || 'زيادة')+')':'('+(dict['matched'] || 'الجرد مطابق')+')'}</span>`
+                    : '';
+                contentHTML += `<div style="display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:nowrap; white-space:nowrap; font-size:10px; line-height:1.2;"><span>${dict['total diff'] || 'الإجمالي الكلي'}: ${totalResultHTML}</span><span style="font-size:9px; color:#334155;">${dict['items count'] || 'عدد الأصناف'}: ${items.length} صنف</span></div></div>`;
                 pdfContent.innerHTML = contentHTML;
                 const now = new Date();
                 clone.querySelector('#pdf-print-date').textContent =
@@ -3434,6 +3536,7 @@
         function generateExcel(sectionType) {
             let restaurantName = '',
                 responsibleName = '',
+                inventoryTakerName = '',
                 areaManager = '',
                 operationsManager = '',
                 dateTimeValue = '',
@@ -3505,6 +3608,8 @@
             }
             const matchedRest = restaurants.find(r => r.name === inputRestaurant || r.nameEn === inputRestaurant);
             restaurantName = matchedRest ? getRestaurantDisplayName(matchedRest, currentLang) : inputRestaurant;
+            const inventoryTakerInput = document.getElementById(`${sectionType}-inventory-taker`);
+            inventoryTakerName = inventoryTakerInput ? inventoryTakerInput.value.trim() : '';
 
             items = getOrderedItemsFromDOM(sectionType, items);
             if (items.length === 0) {
@@ -3519,6 +3624,7 @@
             excelRows.push([dict['restaurantName'] || 'المطعم:', restaurantName, dict['responsible'] ||
                 'مسئول المطعم:', responsibleName, '', '', '', ''
             ]);
+            excelRows.push([dict['inventoryTaker'] || 'القائم بعملية الجرد:', inventoryTakerName, '', '', '', '', '', '']);
             excelRows.push([dict['areaManager'] || 'مدير المنطقة:', areaManager, dict['opsManager'] ||
                 'مدير التشغيل:', operationsManager, '', '', '', ''
             ]);
@@ -3541,52 +3647,67 @@
                     if (grp.find(i => i.code === item.code)) { similarItems = grp; break; }
                 }
                 if (similarItems.length > 1) {
-                    for (let si = 0; si < similarItems.length; si++) {
-                        const sim = similarItems[si];
+                    const enteredGroupItems = similarItems.filter(hasActualInventoryEntry);
+                    const combinedDiff = sumEnteredDifferences(enteredGroupItems);
+                    const groupHasEntry = enteredGroupItems.length > 0;
+                    const combinedText = !groupHasEntry ? '' : isZeroInventoryDifference(combinedDiff)
+                        ? (dict['matched'] || 'الجرد مطابق')
+                        : combinedDiff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
+                    for (const sim of similarItems) {
                         if (processedItems.has(sim.code)) continue;
-                        const diff = sim.difference || 0;
-                        const diffText = diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict[
-                            'surplus'] || 'زيادة') : '';
-                        const combinedRow = [];
-                        combinedRow.push(rowIndex, sim.name, sim.vendorUOM, sim.stockQty, formatNumberSmart(sim
-                            .smallestUnitQty), sim.actualCount || 0,
-                            `${formatNumberSmart(diff)} ${diffText}`);
-                        if (si === 0) {
-                            const combinedDiff = similarItems.reduce((s, i) => s + (i.difference || 0), 0);
-                            const hasActual = similarItems.some(i => i.actualCount && i.actualCount !== 0);
-                            let cText = '';
-                            if (!hasActual) cText = dict['not inventoried'] || 'لم يتم جرد الصنف';
-                            else if (combinedDiff === 0) cText = dict['matched'] || 'الجرد مطابق';
-                            else cText = combinedDiff < 0 ? (dict['shortage'] || 'عجز') : (dict[
-                                'surplus'] || 'زيادة');
-                            combinedRow.push(`${formatNumberSmart(combinedDiff)} (${cText})`);
-                        } else { combinedRow.push(''); }
+                        const simHasActual = hasActualInventoryEntry(sim);
+                        const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
+                        const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                        const combinedRow = [
+                            rowIndex,
+                            sim.name,
+                            sim.vendorUOM,
+                            sim.stockQty,
+                            formatNumberSmart(sim.smallestUnitQty),
+                            simHasActual ? formatNumberSmart(sim.actualCount) : '',
+                            simHasActual ? `${formatNumberSmart(diff)} ${diffText}`.trim() : ''
+                        ];
+                        if (sim.code === enteredGroupItems[0]?.code) {
+                            combinedRow.push(`${formatNumberSmart(combinedDiff)} (${combinedText})`);
+                        } else {
+                            combinedRow.push('');
+                        }
                         excelRows.push(combinedRow);
                         processedItems.add(sim.code);
-                        totalDifference += diff;
+                        if (simHasActual) totalDifference += diff;
                         rowIndex++;
                     }
                 } else {
-                    const diff = item.difference || 0;
-                    const diffText = diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict[
-                        'surplus'] || 'زيادة') : '';
-                    const hasActual = (item.actualCount && item.actualCount !== 0);
-                    let cText = '';
-                    if (!hasActual) cText = dict['not inventoried'] || 'لم يتم جرد الصنف';
-                    else if (diff === 0) cText = dict['matched'] || 'الجرد مطابق';
-                    else cText = diff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
-                    excelRows.push([rowIndex, item.name, item.vendorUOM, item.stockQty, formatNumberSmart(item
-                        .smallestUnitQty), item.actualCount || 0,
-                        `${formatNumberSmart(diff)} ${diffText}`, `${formatNumberSmart(diff)} (${cText})`
+                    const itemHasActual = hasActualInventoryEntry(item);
+                    const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
+                    const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                    let combinedText = '';
+                    if (itemHasActual) {
+                        if (isZeroInventoryDifference(diff)) combinedText = dict['matched'] || 'الجرد مطابق';
+                        else combinedText = diff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
+                    }
+                    excelRows.push([
+                        rowIndex,
+                        item.name,
+                        item.vendorUOM,
+                        item.stockQty,
+                        formatNumberSmart(item.smallestUnitQty),
+                        itemHasActual ? formatNumberSmart(item.actualCount) : '',
+                        itemHasActual ? `${formatNumberSmart(diff)} ${diffText}`.trim() : '',
+                        itemHasActual ? `${formatNumberSmart(diff)} (${combinedText})` : ''
                     ]);
                     processedItems.add(item.code);
-                    totalDifference += diff;
+                    if (itemHasActual) totalDifference += diff;
                     rowIndex++;
                 }
             }
+            totalDifference = parseFloat(totalDifference.toFixed(3));
+            const anyExcelItemInventoried = items.some(hasActualInventoryEntry);
             excelRows.push([]);
             excelRows.push([dict['total diff'] || 'الإجمالي الكلي:', '', '', '', '', '',
-                `${formatNumberSmart(totalDifference)} ${totalDifference<0?'('+(dict['shortage'] || 'عجز')+')':totalDifference>0?'('+(dict['surplus'] || 'زيادة')+')':''}`,
+                anyExcelItemInventoried
+                    ? `${formatNumberSmart(totalDifference)} ${totalDifference < 0 ? '(' + (dict['shortage'] || 'عجز') + ')' : totalDifference > 0 ? '(' + (dict['surplus'] || 'زيادة') + ')' : '(' + (dict['matched'] || 'الجرد مطابق') + ')'}`
+                    : '',
                 ''
             ]);
             excelRows.push([`${dict['items count'] || 'عدد الأصناف'}: ${items.length}`, '', '', '', '', '', '', '']);
@@ -3753,6 +3874,8 @@
             const matchedRest = restaurants.find(r => r.name === restaurantName || r.nameEn === restaurantName);
             const displayRestName = matchedRest ? getRestaurantDisplayName(matchedRest, currentLang) :
             restaurantName;
+            const inventoryTakerInput = document.getElementById(`${domSectionType}-inventory-taker`);
+            const inventoryTakerName = inventoryTakerInput ? inventoryTakerInput.value.trim() : '';
 
             items = getOrderedItemsFromDOM(domSectionType, items);
             if (items.length === 0) {
@@ -3760,13 +3883,15 @@
                     'لا توجد أصناف محددة للجرد في هذا القسم');
                 return;
             }
-            let totalDiff = items.reduce((sum, item) => sum + (item.difference || 0), 0);
-            let diffText = totalDiff === 0 ? (dict['matched'] || 'مطابق') : (totalDiff < 0 ?
-                `${dict['shortage'] || 'عجز'} ${formatNumberSmart(Math.abs(totalDiff))}` :
-                `${dict['surplus'] || 'زيادة'} ${formatNumberSmart(totalDiff)}`);
+            const whatsappEnteredItems = items.filter(hasActualInventoryEntry);
+            let totalDiff = sumEnteredDifferences(whatsappEnteredItems);
+            let diffText = !whatsappEnteredItems.length ? 'لم تُدخل كميات الجرد بعد' : isZeroInventoryDifference(totalDiff)
+                ? (dict['matched'] || 'مطابق') : (totalDiff < 0 ?
+                    `${dict['shortage'] || 'عجز'} ${formatNumberSmart(Math.abs(totalDiff))}` :
+                    `${dict['surplus'] || 'زيادة'} ${formatNumberSmart(totalDiff)}`);
             const formattedDate = formatDateTimeEn(dateTimeValue);
             let message =
-                `📊 *تقرير جرد ${sectionType}* 📊\n\n🏢 ${dict['restaurantName'] || 'المطعم'}: ${displayRestName || 'غير محدد'}\n👤 ${dict['responsible'] || 'المسؤول'}: ${responsibleName || 'غير محدد'}\n📅 ${dict['datetime'] || 'التاريخ'}: ${formattedDate}\n📦 ${dict['items count'] || 'عدد الأصناف'}: ${items.length}\n⚖️ ${dict['total diff'] || 'إجمالي الفروقات'}: ${diffText}\n\n🔹 ${dict['by system'] || 'تم إنشاء هذا التقرير بواسطة نظام جرد شركة نايف للأغذية.'}\n📎 ${dict['attachFile'] || 'يمكنك إرفاق ملف PDF الخاص بالتقرير (من زر تصدير PDF) بشكل منفصل.'}`;
+                `📊 *تقرير جرد ${sectionType}* 📊\n\n🏢 ${dict['restaurantName'] || 'المطعم'}: ${displayRestName || 'غير محدد'}\n👤 ${dict['responsible'] || 'المسؤول'}: ${responsibleName || 'غير محدد'}\n🧾 ${dict['inventoryTaker'] || 'القائم بعملية الجرد'}: ${inventoryTakerName || 'غير محدد'}\n📅 ${dict['datetime'] || 'التاريخ'}: ${formattedDate}\n📦 ${dict['items count'] || 'عدد الأصناف'}: ${items.length}\n⚖️ ${dict['total diff'] || 'إجمالي الفروقات'}: ${diffText}\n\n🔹 ${dict['by system'] || 'تم إنشاء هذا التقرير بواسطة نظام جرد شركة نايف للأغذية.'}\n📎 ${dict['attachFile'] || 'يمكنك إرفاق ملف PDF الخاص بالتقرير (من زر تصدير PDF) بشكل منفصل.'}`;
             const encodedMessage = encodeURIComponent(message);
             const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
             window.open(whatsappUrl, '_blank');
