@@ -1814,13 +1814,13 @@
             if (code === 'E1014') return Math.round(stockQty * 5);
             if (code === 'E1008') return Math.round(stockQty * 5);
             // ---- الخضار (Vegetables) ----
-            if (code === 'K3002') return Math.round(stockQty * 1000);
-            if (code === 'K3003') return Math.round(stockQty * 1000);
-            if (code === 'K3005') return Math.round(stockQty * 1000);
-            if (code === 'K3009') return Math.round(stockQty * 1000);
-            if (code === 'K3011') return Math.round(stockQty * 1000);
-            if (code === 'K3012') return Math.round(stockQty * 1000);
-            if (code === 'K3017') return Math.round(stockQty * 1000);
+            if (code === 'K3002') return Math.round(stockQty * 1000)/1000;
+            if (code === 'K3003') return Math.round(stockQty * 1000)/1000;
+            if (code === 'K3005') return Math.round(stockQty * 1000)/1000;
+            if (code === 'K3009') return Math.round(stockQty * 1000)/1000;
+            if (code === 'K3011') return Math.round(stockQty * 1000)/1000;
+            if (code === 'K3012') return Math.round(stockQty * 1000)/1000;
+            if (code === 'K3017') return Math.round(stockQty * 1000)/1000;
             // ---- متابعة الأكواد القديمة ----
             if (code === 'E1003') return Math.round(stockQty * 20);
             if (code === 'E1002') return Math.round(stockQty * 24);
