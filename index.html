@@ -1303,7 +1303,7 @@
             <div class="nav-tab active" data-target="upload-section" data-translate="tabUpload">تحميل البيانات ✨</div>
             <div class="nav-tab" data-target="meat-section" data-translate="tabMeat">جرد اللحوم 👍</div>
             <div class="nav-tab weight-tab" data-target="weights-section"><span class="weight-tab-icon">⚖️</span><span data-translate="tabWeights">جرد الأوزان</span></div>
-            <div class="nav-tab" data-target="store-section" data-translate="tabStore">جرد أصناف المخازن 🧺</div>
+            <div class="nav-tab" data-target="store-section" data-translate="tabStore">جرد أصناف المرطبات و cheesecake 🧺</div>
             <div class="nav-tab" data-target="appetizers-section" data-translate="tabAppetizers">جرد المقبلات</div>
             <div class="nav-tab" data-target="bread-section" data-translate="tabBread">جرد الخبز 🍞</div>
             <div class="nav-tab" data-target="vegetables-section" data-translate="tabVegetables">جرد الخضار 🥬</div>
@@ -1436,7 +1436,7 @@
         </section>
 
         <section id="store-section" class="section">
-            <div class="report-heading-row"><h2 class="report-title" data-translate="storeTitle">جرد أصناف المخازن</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-store-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-store-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="storeTitle">جرد أصناف المرطبات و cheesecake</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-store-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-store-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1938,7 +1938,7 @@
                 tabUpload: 'تحميل البيانات ✨',
                 tabMeat: 'جرد اللحوم 👍',
                 tabWeights: 'جرد الأوزان',
-                tabStore: 'جرد أصناف المخازن 🧺',
+                tabStore: 'جرد أصناف المرطبات و cheesecake 🧺',
                 tabAppetizers: 'جرد المقبلات',
                 tabBread: 'جرد الخبز 🍞',
                 tabVegetables: 'جرد الخضار 🥬',
@@ -1966,7 +1966,7 @@
                 colMovement: 'الحركة',
                 meatTitle: 'جرد أصناف اللحوم',
                 weightsTitle: 'جرد الأوزان',
-                storeTitle: 'جرد أصناف المخازن',
+                storeTitle: 'جرد أصناف المرطبات و cheesecake',
                 appetizersTitle: 'جرد أصناف المقبلات',
                 breadTitle: 'جرد أصناف الخبز',
                 vegetablesTitle: 'جرد أصناف الخضار',
@@ -3308,7 +3308,7 @@
                     areaManager = document.getElementById('store-area-manager').textContent;
                     operationsManager = document.getElementById('store-operations-manager').textContent;
                     dateTimeValue = document.getElementById('store-datetime').value;
-                    title = translations[currentLang]['storeTitle'] || 'جرد أصناف المخازن';
+                    title = translations[currentLang]['storeTitle'] || 'جرد أصناف المرطبات و cheesecake';
                 } else if (sectionType === 'appetizers') {
                     items = selectedItems.filter(item => item.group === 'appetizers');
                     responsibleName = document.getElementById('appetizers-responsible').value;
@@ -3581,7 +3581,7 @@
                 operationsManager = document.getElementById('store-operations-manager').textContent;
                 dateTimeValue = document.getElementById('store-datetime').value;
                 items = selectedItems.filter(item => item.group === 'store');
-                sectionTitle = dict['storeTitle'] || 'جرد أصناف المخازن';
+                sectionTitle = dict['storeTitle'] || 'جرد أصناف المرطبات و cheesecake';
             } else if (sectionType === 'appetizers') {
                 inputRestaurant = document.getElementById('appetizers-restaurant-search').value;
                 responsibleName = document.getElementById('appetizers-responsible').value;
