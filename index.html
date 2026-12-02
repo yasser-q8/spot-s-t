@@ -1834,6 +1834,9 @@
             if (code === 'K1002') return Math.round(stockQty * 2 * 100) / 100;
             if (code === 'A1009') return Math.round(stockQty * 40);
             if (code === 'A1014') return Math.round(stockQty * 10);
+            if (code === 'B1008') return Math.round(stockQty * 1.5*6);
+
+            
             if (!vendorUOM || !stockQty) return Math.round(stockQty);
             let multiplier = 1;
             const kgItems = ['K1070', 'K1044', 'K1042', 'K1043', 'K1001', 'K2017', 'A1001', 'A1014', 'B1007',
