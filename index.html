@@ -1274,6 +1274,74 @@
             }
         }
 
+        /* شارة رقم الفروقات المجمعة: دائرة أكبر دون تغيير ارتفاع الصفوف في PDF */
+        .combined-difference-cell {
+            padding: 2px 3px !important;
+            vertical-align: middle !important;
+        }
+        .combined-result-display {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+            direction: rtl;
+            gap: 5px;
+            white-space: nowrap;
+            max-width: 100%;
+            min-height: 36px;
+            line-height: 1;
+        }
+        .combined-result-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 36px;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            box-sizing: border-box;
+            padding: 0;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            font-family: 'Times New Roman', Times, serif !important;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: -0.7px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .combined-result-status {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+        .combined-difference-positive {
+            background-color: #169B45 !important;
+            color: #FFFFFF !important;
+            box-shadow: inset 0 0 0 1px #0D7432 !important;
+        }
+        .combined-difference-matched {
+            background-color: #0B6A31 !important;
+            color: #FFFFFF !important;
+            box-shadow: inset 0 0 0 1px #064B21 !important;
+        }
+        .combined-difference-no-count {
+            background-color: #D7E0E5 !important;
+            color: #263746 !important;
+        }
+        @media (max-width: 768px) {
+            .combined-result-number {
+                flex-basis: 34px;
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+                font-size: 14px;
+            }
+            .combined-result-status { font-size: 11px; }
+        }
+
     </style>
 </head>
 <body>
@@ -2882,7 +2950,7 @@
 
         function getCombinedCellTextAndClass(similarItems, combinedDifference) {
             const hasAnyActualCount = similarItems.some(hasActualInventoryEntry);
-            if (!hasAnyActualCount) return { text: '', statusClass: 'combined-difference-no-count' };
+            if (!hasAnyActualCount) return { text: translations[currentLang]['not inventoried'] || 'لم يتم جرد الصنف', statusClass: 'combined-difference-no-count' };
             if (isZeroInventoryDifference(combinedDifference)) return { text: translations[currentLang]['matched'] ||
                     'الجرد مطابق', statusClass: 'combined-difference-matched' };
             if (combinedDifference < 0) return { text: translations[currentLang]['shortage'] || 'عجز',
@@ -2891,11 +2959,21 @@
                 statusClass: 'combined-difference-positive' };
         }
 
+        // يعرض الرقم داخل دائرة والحالة بجواره في شاشة الجرد وكذلك في PDF.
+        function buildCombinedResultMarkup(value, status, hasNumber = true) {
+            const statusMarkup = `<span class="combined-result-status">${status || ''}</span>`;
+            if (!hasNumber) {
+                return `<span class="combined-result-display combined-result-not-counted">${statusMarkup}</span>`;
+            }
+            return `<span class="combined-result-display"><span class="combined-result-number">${formatNumberSmart(value)}</span>${statusMarkup}</span>`;
+        }
+
         function getCombinedResultPalette(hasActualCount, difference) {
             if (!hasActualCount) return { background: '#D7E0E5', color: '#263746' };
-            if (difference === 0) return { background: '#246B45', color: '#FFFFFF' };
+            // الأخضر للزيادة، والمطابق درجتان أغمق من نفس عائلة اللون.
+            if (isZeroInventoryDifference(difference)) return { background: '#0B6A31', color: '#FFFFFF' };
             if (difference < 0) return { background: '#A8323D', color: '#FFFFFF' };
-            return { background: '#1E4F91', color: '#FFFFFF' };
+            return { background: '#169B45', color: '#FFFFFF' };
         }
 
         function updateCombinedDifferenceCell(similarItems) {
@@ -2906,16 +2984,20 @@
                 `.combined-difference-cell[data-similar-group="${similarItems.map(i => i.code).join(',')}"]`);
             if (combinedCell) {
                 combinedCell.className = `combined-difference-cell ${statusClass}`;
-                combinedCell.innerHTML = enteredItems.length
-                    ? `${formatNumberSmart(combinedDifference)}<br><span style="font-size: 14px;">(${text})</span>`
-                    : '';
+                combinedCell.innerHTML = buildCombinedResultMarkup(
+                    combinedDifference,
+                    enteredItems.length ? text : (translations[currentLang]['not inventoried'] || 'لم يتم جرد الصنف'),
+                    enteredItems.length > 0
+                );
             }
         }
 
         function updateSingleCombinedCell(item, combinedCell) {
             if (!hasActualInventoryEntry(item)) {
                 combinedCell.className = 'combined-difference-cell combined-difference-no-count';
-                combinedCell.innerHTML = '';
+                combinedCell.innerHTML = buildCombinedResultMarkup(
+                    '', translations[currentLang]['not inventoried'] || 'لم يتم جرد الصنف', false
+                );
                 return;
             }
             const diff = Number(item.difference) || 0;
@@ -2927,7 +3009,7 @@
             else { text = translations[currentLang]['surplus'] || 'زيادة';
                 statusClass = 'combined-difference-positive'; }
             combinedCell.className = `combined-difference-cell ${statusClass}`;
-            combinedCell.innerHTML = `${formatNumberSmart(diff)}<br><span style="font-size: 14px;">(${text})</span>`;
+            combinedCell.innerHTML = buildCombinedResultMarkup(diff, text, true);
         }
 
         function applyRowColoring(row, diff) {
@@ -2988,9 +3070,11 @@
                                 const combinedCell = document.createElement('td');
                                 combinedCell.className = `combined-difference-cell ${statusClass}`;
                                 combinedCell.rowSpan = similarItems.length;
-                                combinedCell.innerHTML = enteredGroupCount
-                                    ? `${formatNumberSmart(combinedDiff)}<br><span style="font-size: 14px;">(${text})</span>`
-                                    : '';
+                                combinedCell.innerHTML = buildCombinedResultMarkup(
+                                    combinedDiff,
+                                    enteredGroupCount ? text : (dict['not inventoried'] || 'لم يتم جرد الصنف'),
+                                    enteredGroupCount > 0
+                                );
                                 combinedCell.setAttribute('data-similar-group', similarItems.map(i => i.code).join(','));
                                 row.appendChild(combinedCell);
                             }
@@ -3502,7 +3586,7 @@
                                 const combinedStatus = hasActual ? cText : (dict['not inventoried'] || 'لم يتم جرد الصنف');
                                 contentHTML +=
                                     `<td style="border-top:1.5px solid #E6A0A0; border-bottom:1.5px solid #E6A0A0; border-left:1.5px solid #E6A0A0; border-right:1px solid #D5DEE5; padding:1px; text-align:center; font-weight:900; vertical-align:middle; background-color:${hasActual ? resultPalette.background : '#F8FAFC'}; color:${resultPalette.color};" rowspan="${similarItems.length}">`;
-                                contentHTML += `<span class="pdf-combined-result" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:5px; direction:rtl; white-space:nowrap;">${hasActual ? `<span class="pdf-combined-number" style="display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; min-width:24px; border:1.5px solid ${resultPalette.color}; border-radius:50%; font-family:'Times New Roman', Times, serif; font-size:15px; line-height:1; font-weight:900;">${formatNumberSmart(combinedDiff)}</span>` : ''}<span class="pdf-combined-status" style="display:inline-block; font-size:11px; font-weight:800; opacity:1;">${combinedStatus}</span></span>`;
+                                contentHTML += `<span class="pdf-combined-result" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:5px; direction:rtl; white-space:nowrap;">${hasActual ? `<span class="pdf-combined-number" style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; min-width:34px; box-sizing:border-box; padding:0; border:2px solid ${resultPalette.color}; border-radius:50%; font-family:'Times New Roman', Times, serif; font-size:14px; letter-spacing:-0.7px; line-height:1; font-weight:900;">${formatNumberSmart(combinedDiff)}</span>` : ''}<span class="pdf-combined-status" style="display:inline-block; font-size:11px; font-weight:800; opacity:1;">${combinedStatus}</span></span>`;
                                 contentHTML += `</td>`;
                             }
                             contentHTML += `</tr>`;
@@ -3534,7 +3618,7 @@
                         const resultPalette = getCombinedResultPalette(itemHasActual, diff);
                         const combinedStatus = itemHasActual ? cText : (dict['not inventoried'] || 'لم يتم جرد الصنف');
                         contentHTML +=
-                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-weight:900; background-color:${itemHasActual ? resultPalette.background : '#F8FAFC'}; color:${resultPalette.color}; vertical-align:middle;"><span class="pdf-combined-result" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:5px; direction:rtl; white-space:nowrap;">${itemHasActual ? `<span class="pdf-combined-number" style="display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; min-width:24px; border:1.5px solid ${resultPalette.color}; border-radius:50%; font-family:'Times New Roman', Times, serif; font-size:15px; line-height:1; font-weight:900;">${formatNumberSmart(diff)}</span>` : ''}<span class="pdf-combined-status" style="display:inline-block; font-size:11px; font-weight:800; opacity:1;">${combinedStatus}</span></span></td>`;
+                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-weight:900; background-color:${itemHasActual ? resultPalette.background : '#F8FAFC'}; color:${resultPalette.color}; vertical-align:middle;"><span class="pdf-combined-result" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:5px; direction:rtl; white-space:nowrap;">${itemHasActual ? `<span class="pdf-combined-number" style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; min-width:34px; box-sizing:border-box; padding:0; border:2px solid ${resultPalette.color}; border-radius:50%; font-family:'Times New Roman', Times, serif; font-size:14px; letter-spacing:-0.7px; line-height:1; font-weight:900;">${formatNumberSmart(diff)}</span>` : ''}<span class="pdf-combined-status" style="display:inline-block; font-size:11px; font-weight:800; opacity:1;">${combinedStatus}</span></span></td>`;
                         contentHTML += `</tr>`;
                         processedItems.add(item.code);
                         if (itemHasActual) totalDifference += diff;
@@ -3638,8 +3722,9 @@
                         const resultCell = result.closest('td');
                         const resultSpan = resultCell ? Math.max(1, Number(resultCell.rowSpan) || 1) : 1;
                         const resultHeight = heightPx * resultSpan;
-                        const circleSize = Math.max(8, Math.min(24, resultHeight * 0.72));
-                        const numberFont = Math.max(6, Math.min(15, resultHeight * 0.42));
+                        // دائرة أوسع لتسع أرقاماً مثل -125، مع إبقائها داخل ارتفاع الصف المتاح.
+                        const circleSize = Math.max(7, Math.min(34, resultHeight * 0.90));
+                        const numberFont = Math.max(4.5, Math.min(14.5, circleSize * 0.40));
                         const statusFont = Math.max(5, Math.min(11, resultHeight * 0.30));
                         const number = result.querySelector('.pdf-combined-number');
                         const status = result.querySelector('.pdf-combined-status');
@@ -3648,7 +3733,11 @@
                             number.style.height = `${circleSize}px`;
                             number.style.minWidth = `${circleSize}px`;
                             number.style.fontSize = `${numberFont}px`;
-                            number.style.borderWidth = resultHeight < 18 ? '1px' : '1.5px';
+                            number.style.borderWidth = resultHeight < 18 ? '1px' : '2px';
+                            number.style.boxSizing = 'border-box';
+                            number.style.padding = '0';
+                            number.style.letterSpacing = '-0.7px';
+                            number.style.flexShrink = '0';
                         }
                         if (status) status.style.fontSize = `${statusFont}px`;
                         result.style.gap = `${Math.max(1, Math.min(5, resultHeight * 0.12))}px`;
