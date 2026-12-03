@@ -1325,10 +1325,11 @@
             box-shadow: inset 0 0 0 1px #0D7432 !important;
         }
         .combined-difference-matched {
-            background-color: #0B6A31 !important;
+            background-color: #123B75 !important;
             color: #FFFFFF !important;
-            box-shadow: inset 0 0 0 1px #064B21 !important;
+            box-shadow: inset 0 0 0 1px #0B2852 !important;
         }
+        .difference-text.difference-matched { color: #169B45 !important; font-weight: 800; }
         .combined-difference-no-count {
             background-color: #D7E0E5 !important;
             color: #263746 !important;
@@ -1871,8 +1872,6 @@
             if (code === 'K120199') return Math.round(stockQty * 5);
             if (code === 'K1035') return Math.round(stockQty * 10);
             if (code === 'K1036') return Math.round(stockQty * 10);
-            if (code === 'K1059') return Math.round(stockQty * 15);
-            if (code === 'K1060') return Math.round(stockQty * 15);
             if (code === 'K1049') return Math.round(stockQty * 5);
             if (code === 'K1004') return Math.round(stockQty * 8);
             if (code === 'K1005') return Math.round(stockQty * 8);
@@ -2018,6 +2017,27 @@
             } catch (error) {
                 console.warn('تعذر حفظ أسماء القائمين بالجرد على هذا المتصفح:', error);
             }
+        }
+
+        // توحيد اسم مسئول المطعم والقائم بالجرد بين صفحات الجرد السبع.
+        function setupSharedInventoryFields() {
+            const sharedFieldGroups = [
+                '.inventory-taker-input',
+                'input[id$="-responsible"]'
+            ];
+            sharedFieldGroups.forEach(selector => {
+                const fields = Array.from(document.querySelectorAll(selector));
+                fields.forEach(source => {
+                    const syncValue = () => {
+                        const value = source.value;
+                        fields.forEach(target => {
+                            if (target !== source && target.value !== value) target.value = value;
+                        });
+                    };
+                    source.addEventListener('input', syncValue);
+                    source.addEventListener('change', syncValue);
+                });
+            });
         }
 
         function setupInventoryTakerInputs() {
@@ -2513,13 +2533,17 @@
             leftContainer.appendChild(downLeft);
         }
 
+        // استبعاد أصناف لم تعد ضمن الأصناف الرئيسية أو صفحات الجرد.
+        const excludedInventoryItemCodes = new Set(['K1059', 'K1060']);
+        function isExcludedInventoryItemCode(code) {
+            return excludedInventoryItemCodes.has(String(code || '').trim().toUpperCase());
+        }
+
         // ------------------- الأصناف الأساسية -------------------
         const defaultItems = [
             // ===== اللحوم =====
             { code: "K1035", name: "Chicken Big Fillet  ( بيج فيلية)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1036", name: "Chicken Big Fillet Spicy  ( بيج فيلية فلفل)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
-            { code: "K1059", name: "Deluxe Chi Fillet /ديلوكس فيلية عادي", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
-            { code: "K1060", name: "Deluxe Chi Fillet Spicy /ديلوكس فيلية فلفل", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1008", name: "Chicken Fillet  ( فيليه عادي)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1009", name: "Chicken Fillet Spicy  ( فيليه فلفل)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1016", name: "Ch.Finger Fillet Spicy  ( اصابع فيليه فلفل)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
@@ -2631,7 +2655,9 @@
         }
 
         function processExcelData(jsonData) {
-            return jsonData.map(item => {
+            return jsonData
+                .filter(item => !isExcludedInventoryItemCode(item['RM Code']))
+                .map(item => {
                 const code = item['RM Code'] || '';
                 let stockQty = item.StockQty || 0;
                 stockQty = Math.round(stockQty * 1000) / 1000;
@@ -2676,6 +2702,8 @@
 
         function combineInventoryData() {
             const combinedMap = new Map();
+            inventoryDataMain = inventoryDataMain.filter(item => !isExcludedInventoryItemCode(item.code));
+            inventoryDataSpot = inventoryDataSpot.filter(item => !isExcludedInventoryItemCode(item.code));
             inventoryDataMain.forEach(item => combinedMap.set(item.code, { ...item }));
             inventoryDataSpot.forEach(item => {
                 if (combinedMap.has(item.code)) {
@@ -2702,7 +2730,7 @@
                     combinedMap.set(item.code, { ...item });
                 }
             });
-            inventoryData = Array.from(combinedMap.values());
+            inventoryData = Array.from(combinedMap.values()).filter(item => !isExcludedInventoryItemCode(item.code));
             ensureWeightItemsPresent();
             selectedItems = inventoryData.filter(item => item.selected);
             updateInventoryTable();
@@ -2757,6 +2785,8 @@
         }
 
         function addDefaultItemsToInventory() {
+            inventoryData = inventoryData.filter(item => !isExcludedInventoryItemCode(item.code));
+            selectedItems = selectedItems.filter(item => !isExcludedInventoryItemCode(item.code));
             defaultItems.forEach(defaultItem => {
                 const idx = inventoryData.findIndex(item => item.code === defaultItem.code);
                 if (idx === -1) {
@@ -2857,7 +2887,7 @@
 
         function findSimilarItems(items) {
             const similarGroups = {};
-            const specialGroupCodes = ['K1035', 'K1036', 'K1059', 'K1060'];
+            const specialGroupCodes = ['K1035', 'K1036'];
             // تجميعات محددة حسب طلب المستخدم فقط؛ بقية قواعد التجميع الأصلية دون تغيير.
             const requestedGroupsByCode = {
                 K2035: '__USER_APPETIZERS_SALADS__',
@@ -2921,6 +2951,10 @@
                     }
                 }
                 
+                // مجموعة الفروقات المطلوبة فقط: K1008 + K1009، مع فصل K1049.
+                if (item.code === 'K1049') baseName = '__USER_KEEP_K1049_SEPARATE__';
+                else if (item.code === 'K1008' || item.code === 'K1009') baseName = '__USER_K1008_K1009_ONLY__';
+
                 if (!similarGroups[baseName]) similarGroups[baseName] = [];
                 similarGroups[baseName].push(item);
             });
@@ -2996,7 +3030,7 @@
         function getCombinedResultPalette(hasActualCount, difference) {
             if (!hasActualCount) return { background: '#D7E0E5', color: '#263746' };
             // الأخضر للزيادة، والمطابق درجتان أغمق من نفس عائلة اللون.
-            if (isZeroInventoryDifference(difference)) return { background: '#0B6A31', color: '#FFFFFF' };
+            if (isZeroInventoryDifference(difference)) return { background: '#123B75', color: '#FFFFFF' };
             if (difference < 0) return { background: '#A8323D', color: '#FFFFFF' };
             return { background: '#169B45', color: '#FFFFFF' };
         }
@@ -3083,10 +3117,9 @@
                             const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
                             const diffClass = !simHasActual ? '' : diff < 0 ? 'difference-negative' : diff > 0 ?
                                 'difference-positive' : '';
-                            const diffText = diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict[
-                                'surplus'] || 'زيادة') : '';
+                            const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                             row.innerHTML =
-                                `<td>${rowIndex + 1}</td><td style="text-align:right;">${sim.name}</td><td>${sim.vendorUOM}</td><td>${sim.stockQty}</td><td class="count-cell">${formatNumberSmart(sim.smallestUnitQty)}</td><td><input type="number" class="actual-count-input" data-code="${sim.code}" value="${simHasActual ? sim.actualCount : ''}" placeholder="0"></td><td class="difference-cell ${diffClass}" data-code="${sim.code}" style="font-size: 18px; font-weight: bold;">${simHasActual ? `${formatNumberSmart(diff)} ${diffText ? `<span class="difference-text" style="color: ${diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${diffText})</span>` : ''}` : ''}</td>`;
+                                `<td>${rowIndex + 1}</td><td style="text-align:right;">${sim.name}</td><td>${sim.vendorUOM}</td><td>${sim.stockQty}</td><td class="count-cell">${formatNumberSmart(sim.smallestUnitQty)}</td><td><input type="number" class="actual-count-input" data-code="${sim.code}" value="${simHasActual ? sim.actualCount : ''}" placeholder="0"></td><td class="difference-cell ${diffClass}" data-code="${sim.code}" style="font-size: 18px; font-weight: bold;">${simHasActual ? `${formatNumberSmart(diff)} ${diffText ? `<span class="difference-text" style="color: ${diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : '#169B45'};">(${diffText})</span>` : ''}` : ''}</td>`;
                             if (simHasActual) applyRowColoring(row, diff);
                             if (si === 0) {
                                 const combinedDiff = sumEnteredDifferences(similarItems);
@@ -3121,8 +3154,8 @@
                                         const actual = Number(rawValue);
                                         if (!Number.isFinite(actual)) return;
                                         const newDiff = actual - sItem.smallestUnitQty;
-                                        const newDiffText = newDiff < 0 ? (dict['shortage'] || 'عجز') : newDiff > 0 ? (dict['surplus'] || 'زيادة') : '';
-                                        diffCell.innerHTML = `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${newDiffText})</span>` : ''}`;
+                                        const newDiffText = newDiff < 0 ? (dict['shortage'] || 'عجز') : newDiff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
+                                        diffCell.innerHTML = `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : '#169B45'};">(${newDiffText})</span>` : ''}`;
                                         diffCell.className = `difference-cell ${newDiff < 0 ? 'difference-negative' : newDiff > 0 ? 'difference-positive' : ''}`;
                                         sItem.actualCount = actual;
                                         sItem.actualCountEntered = true;
@@ -3139,10 +3172,9 @@
                         const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
                         const diffClass = !itemHasActual ? '' : diff < 0 ? 'difference-negative' : diff > 0 ? 'difference-positive' :
                             '';
-                        const diffText = diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict[
-                            'surplus'] || 'زيادة') : '';
+                        const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                         row.innerHTML =
-                            `<td>${rowIndex + 1}</td><td style="text-align:right;">${item.name}</td><td>${item.vendorUOM}</td><td>${item.stockQty}</td><td class="count-cell">${formatNumberSmart(item.smallestUnitQty)}</td><td><input type="number" class="actual-count-input" data-code="${item.code}" value="${itemHasActual ? item.actualCount : ''}" placeholder="0"></td><td class="difference-cell ${diffClass}" data-code="${item.code}" style="font-size: 18px; font-weight: bold;">${itemHasActual ? `${formatNumberSmart(diff)} ${diffText ? `<span class="difference-text" style="color: ${diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${diffText})</span>` : ''}` : ''}</td><td class="combined-difference-cell" data-code="${item.code}"></td>`;
+                            `<td>${rowIndex + 1}</td><td style="text-align:right;">${item.name}</td><td>${item.vendorUOM}</td><td>${item.stockQty}</td><td class="count-cell">${formatNumberSmart(item.smallestUnitQty)}</td><td><input type="number" class="actual-count-input" data-code="${item.code}" value="${itemHasActual ? item.actualCount : ''}" placeholder="0"></td><td class="difference-cell ${diffClass}" data-code="${item.code}" style="font-size: 18px; font-weight: bold;">${itemHasActual ? `${formatNumberSmart(diff)} ${diffText ? `<span class="difference-text" style="color: ${diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : '#169B45'};">(${diffText})</span>` : ''}` : ''}</td><td class="combined-difference-cell" data-code="${item.code}"></td>`;
                         if (itemHasActual) applyRowColoring(row, diff);
                         tbody.appendChild(row);
                         processedItems.add(item.code);
@@ -3164,8 +3196,8 @@
                                     const actual = Number(rawValue);
                                     if (!Number.isFinite(actual)) return;
                                     const newDiff = actual - it.smallestUnitQty;
-                                    const newDiffText = newDiff < 0 ? (dict['shortage'] || 'عجز') : newDiff > 0 ? (dict['surplus'] || 'زيادة') : '';
-                                    diffCell.innerHTML = `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : 'var(--primary)'};">(${newDiffText})</span>` : ''}`;
+                                    const newDiffText = newDiff < 0 ? (dict['shortage'] || 'عجز') : newDiff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
+                                    diffCell.innerHTML = `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : '#169B45'};">(${newDiffText})</span>` : ''}`;
                                     diffCell.className = `difference-cell ${newDiff < 0 ? 'difference-negative' : newDiff > 0 ? 'difference-positive' : ''}`;
                                     it.actualCount = actual;
                                     it.actualCountEntered = true;
@@ -3208,7 +3240,7 @@
             const groupedItems = {};
             meatItems.forEach(item => {
                 let subGroup = 'أخرى';
-                if (item.code === 'K1035' || item.code === 'K1036' || item.code === 'K1059' || item.code === 'K1060') {
+                if (item.code === 'K1035' || item.code === 'K1036') {
                     subGroup = 'بيج فيليه / ديلوكس فيليه';
                 } else if (item.code === 'K1076' || item.code === 'K1055') {
                     subGroup = 'فرايد';
@@ -3577,7 +3609,7 @@
                             if (processedItems.has(sim.code)) continue;
                             const simHasActual = hasActualInventoryEntry(sim);
                             const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
-                            const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                            const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                             const lightBg = !simHasActual ? 'transparent' : diff < 0 ? '#F3BFC3' : diff > 0 ? '#BFE2C9' : 'transparent';
                             const isFirstGroupRow = si === 0;
                             const isLastGroupRow = si === similarItems.length - 1;
@@ -3598,7 +3630,7 @@
                             contentHTML +=
                                 `<td style="${regularCellBorder} padding:1px; text-align:center; font-size:12px; font-weight:bold; vertical-align:middle; background-color:${lightBg}; font-family:'Times New Roman', Times, serif;">${simHasActual ? formatNumberSmart(sim.actualCount) : ''}</td>`;
                             contentHTML +=
-                                `<td style="${regularCellBorder} padding:1px; text-align:center; font-size:10.8px; font-weight:bold; color:${!simHasActual ? '#333' : diff<0?'red':diff>0?'green':'#333'}; vertical-align:middle; background-color:${lightBg};">${simHasActual ? `<span style="display:block; margin-bottom:1px; font-family:'Times New Roman', Times, serif; font-size:10.8px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:9.6px; opacity:0.9;">${diffText}</span>` : ''}</td>`;
+                                `<td style="${regularCellBorder} padding:1px; text-align:center; font-size:10.8px; font-weight:bold; color:${!simHasActual ? '#333' : diff<0?'red':diff>0?'green':'#169B45'}; vertical-align:middle; background-color:${lightBg};">${simHasActual ? `<span style="display:block; margin-bottom:1px; font-family:'Times New Roman', Times, serif; font-size:10.8px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:9.6px; opacity:0.9;">${diffText}</span>` : ''}</td>`;
                             if (si === 0) {
                                 const enteredGroupItems = similarItems.filter(hasActualInventoryEntry);
                                 const combinedDiff = sumEnteredDifferences(enteredGroupItems);
@@ -3622,7 +3654,7 @@
                     } else {
                         const itemHasActual = hasActualInventoryEntry(item);
                         const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
-                        const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                        const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                         const lightBg = !itemHasActual ? 'transparent' : diff < 0 ? '#F3BFC3' : diff > 0 ? '#BFE2C9' : 'transparent';
                         contentHTML += `<tr style="height:1cm; max-height:1cm; line-height:1.05;">`;
                         contentHTML +=
@@ -3638,7 +3670,7 @@
                         contentHTML +=
                             `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:12px; font-weight:bold; vertical-align:middle; background-color:${lightBg}; font-family:'Times New Roman', Times, serif;">${itemHasActual ? formatNumberSmart(item.actualCount) : ''}</td>`;
                         contentHTML +=
-                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:10.8px; font-weight:bold; color:${!itemHasActual ? '#333' : diff<0?'red':diff>0?'green':'#333'}; vertical-align:middle; background-color:${lightBg};">${itemHasActual ? `<span style="display:block; margin-bottom:1px; font-family:'Times New Roman', Times, serif; font-size:10.8px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:9.6px; opacity:0.9;">${diffText}</span>` : ''}</td>`;
+                            `<td style="border:1px solid #ddd; padding:1px; text-align:center; font-size:10.8px; font-weight:bold; color:${!itemHasActual ? '#333' : diff<0?'red':diff>0?'green':'#169B45'}; vertical-align:middle; background-color:${lightBg};">${itemHasActual ? `<span style="display:block; margin-bottom:1px; font-family:'Times New Roman', Times, serif; font-size:10.8px;">${formatNumberSmart(diff)}</span><span style="display:block; font-size:9.6px; opacity:0.9;">${diffText}</span>` : ''}</td>`;
                         const cText = !itemHasActual ? '' : isZeroInventoryDifference(diff) ? (dict['matched'] || 'الجرد مطابق') : diff < 0 ? (dict['shortage'] || 'عجز') : (dict['surplus'] || 'زيادة');
                         const resultPalette = getCombinedResultPalette(itemHasActual, diff);
                         const combinedStatus = itemHasActual ? cText : (dict['not inventoried'] || 'لم يتم جرد الصنف');
@@ -3956,7 +3988,7 @@
                         if (processedItems.has(sim.code)) continue;
                         const simHasActual = hasActualInventoryEntry(sim);
                         const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
-                        const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                        const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                         const combinedRow = [
                             rowIndex,
                             sim.name,
@@ -3979,7 +4011,7 @@
                 } else {
                     const itemHasActual = hasActualInventoryEntry(item);
                     const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
-                    const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : '';
+                    const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                     let combinedText = '';
                     if (itemHasActual) {
                         if (isZeroInventoryDifference(diff)) combinedText = dict['matched'] || 'الجرد مطابق';
@@ -4346,6 +4378,7 @@
             });
             setDefaultDateTime();
             setupInventoryTakerInputs();
+            setupSharedInventoryFields();
             updateStats();
             updateRestaurantsTable();
             setupRestaurantAutocomplete('meat-restaurant-search', 'meat-restaurant-suggestions', { restaurantName: 'meat-restaurant-name',
