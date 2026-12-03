@@ -1303,6 +1303,8 @@
             padding: 0;
             border: 2px solid currentColor;
             border-radius: 50%;
+            transform: scale(1.20); /* تكبير الدائرة 20% في صفحات الجرد باستثناء الأوزان */
+            transform-origin: center center;
             font-family: 'Times New Roman', Times, serif !important;
             font-size: 15px;
             font-weight: 900;
@@ -1341,6 +1343,29 @@
             }
             .combined-result-status { font-size: 11px; }
         }
+
+        /* في جرد الأوزان يظهر الرقم والحالة بدون دائرة؛ بقية الصفحات تحتفظ بالدائرة */
+        #weights-section .combined-result-number {
+            display: inline-block !important;
+            flex: 0 0 auto !important;
+            width: auto !important;
+            height: auto !important;
+            min-width: 0 !important;
+            padding: 0 2px !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            transform: none !important;
+            font-size: 16px !important;
+            letter-spacing: 0 !important;
+            line-height: 1.1 !important;
+        }
+        #weights-section .combined-result-display { min-height: 0; gap: 4px; }
+        #meat-section .combined-result-number,
+        #store-section .combined-result-number,
+        #appetizers-section .combined-result-number,
+        #bread-section .combined-result-number,
+        #vegetables-section .combined-result-number,
+        #misc-section .combined-result-number { transform: scale(1.20); }
 
     </style>
 </head>
@@ -3728,16 +3753,40 @@
                         const statusFont = Math.max(5, Math.min(11, resultHeight * 0.30));
                         const number = result.querySelector('.pdf-combined-number');
                         const status = result.querySelector('.pdf-combined-status');
+                        const circleScale = 1.20; // تكبير 20% في صفحات الجرد التي تعرض الدائرة
+                        if (resultCell) {
+                            // السماح للدائرة بالبروز البصري فقط؛ لا يتغير ارتفاع الصف أو أبعاد الخلية.
+                            resultCell.style.overflow = 'visible';
+                            resultCell.style.position = 'relative';
+                            resultCell.style.zIndex = '2';
+                        }
                         if (number) {
-                            number.style.width = `${circleSize}px`;
-                            number.style.height = `${circleSize}px`;
-                            number.style.minWidth = `${circleSize}px`;
-                            number.style.fontSize = `${numberFont}px`;
-                            number.style.borderWidth = resultHeight < 18 ? '1px' : '2px';
                             number.style.boxSizing = 'border-box';
-                            number.style.padding = '0';
-                            number.style.letterSpacing = '-0.7px';
                             number.style.flexShrink = '0';
+                            if (sectionType === 'weights') {
+                                // الأوزان: احتفظ بالرقم بجوار الحالة لكن بدون إطار أو دائرة.
+                                number.style.display = 'inline-block';
+                                number.style.width = 'auto';
+                                number.style.height = 'auto';
+                                number.style.minWidth = '0';
+                                number.style.fontSize = `${Math.max(8, Math.min(14, resultHeight * 0.42))}px`;
+                                number.style.border = '0';
+                                number.style.borderRadius = '0';
+                                number.style.padding = '0 2px';
+                                number.style.letterSpacing = '0';
+                                number.style.lineHeight = '1.1';
+                                number.style.transform = 'none';
+                            } else {
+                                number.style.width = `${circleSize}px`;
+                                number.style.height = `${circleSize}px`;
+                                number.style.minWidth = `${circleSize}px`;
+                                number.style.fontSize = `${numberFont}px`;
+                                number.style.borderWidth = resultHeight < 18 ? '1px' : '2px';
+                                number.style.padding = '0';
+                                number.style.letterSpacing = '-0.7px';
+                                number.style.transform = `scale(${circleScale})`;
+                                number.style.transformOrigin = 'center center';
+                            }
                         }
                         if (status) status.style.fontSize = `${statusFont}px`;
                         result.style.gap = `${Math.max(1, Math.min(5, resultHeight * 0.12))}px`;
