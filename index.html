@@ -1319,15 +1319,16 @@
             line-height: 1.15;
             white-space: nowrap;
         }
+        /* تم تبديل اللونين: الزيادة أزرق غامق، والمطابق أخضر */
         .combined-difference-positive {
-            background-color: #169B45 !important;
-            color: #FFFFFF !important;
-            box-shadow: inset 0 0 0 1px #0D7432 !important;
-        }
-        .combined-difference-matched {
             background-color: #123B75 !important;
             color: #FFFFFF !important;
             box-shadow: inset 0 0 0 1px #0B2852 !important;
+        }
+        .combined-difference-matched {
+            background-color: #169B45 !important;
+            color: #FFFFFF !important;
+            box-shadow: inset 0 0 0 1px #0D7432 !important;
         }
         .difference-text.difference-matched { color: #169B45 !important; font-weight: 800; }
         .combined-difference-no-count {
@@ -1345,8 +1346,86 @@
             .combined-result-status { font-size: 11px; }
         }
 
+        .cupcan-maintenance-notice {
+            margin: 0 0 14px;
+            padding: 10px 14px;
+            border: 1px solid #E8C77A;
+            border-radius: 10px;
+            background: #FFF8E7;
+            color: #805B12;
+            font-weight: 800;
+            text-align: center;
+        }
+        .cupcan-conversion-inline {
+            display: block;
+            margin-top: 2px;
+            color: #245B78;
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+        .access-password-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(23, 63, 89, .22);
+            backdrop-filter: blur(3px);
+        }
+        .access-password-card {
+            width: min(420px, 100%);
+            padding: 22px;
+            border: 1px solid #C7DDE9;
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 16px 48px rgba(23, 63, 89, .20);
+            color: #20313D;
+            text-align: right;
+        }
+        .access-password-card h3 {
+            margin-bottom: 8px;
+            color: #173F59 !important;
+            font-size: 19px;
+        }
+        .access-password-card p {
+            margin-bottom: 14px;
+            color: #526675;
+            line-height: 1.6;
+        }
+        .access-password-card input {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            border: 2px solid #A9C9DA;
+            border-radius: 9px;
+            background: #F7FBFD;
+            color: #173F59;
+            font-size: 17px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        .access-password-error {
+            min-height: 20px;
+            margin-top: 7px;
+            color: #B8323B;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .access-password-actions {
+            display: flex;
+            gap: 9px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .access-password-actions .btn { flex: 1; }
+
         /* في جرد الأوزان يظهر الرقم والحالة بدون دائرة؛ بقية الصفحات تحتفظ بالدائرة */
-        #weights-section .combined-result-number {
+        #weights-section .combined-result-number,
+        #cupcan-section .combined-result-number {
             display: inline-block !important;
             flex: 0 0 auto !important;
             width: auto !important;
@@ -1360,7 +1439,8 @@
             letter-spacing: 0 !important;
             line-height: 1.1 !important;
         }
-        #weights-section .combined-result-display { min-height: 0; gap: 4px; }
+        #weights-section .combined-result-display,
+        #cupcan-section .combined-result-display { min-height: 0; gap: 4px; }
         #meat-section .combined-result-number,
         #store-section .combined-result-number,
         #appetizers-section .combined-result-number,
@@ -1398,6 +1478,7 @@
             <div class="nav-tab" data-target="meat-section" data-translate="tabMeat">جرد اللحوم 👍</div>
             <div class="nav-tab weight-tab" data-target="weights-section"><span class="weight-tab-icon">⚖️</span><span data-translate="tabWeights">جرد الأوزان</span></div>
             <div class="nav-tab" data-target="store-section" data-translate="tabStore">جرد أصناف المرطبات و cheesecake 🧺</div>
+            <div class="nav-tab" data-target="cupcan-section" data-translate="tabCupsCans">🥤 جرد البيبسي</div>
             <div class="nav-tab" data-target="appetizers-section" data-translate="tabAppetizers">جرد المقبلات</div>
             <div class="nav-tab" data-target="bread-section" data-translate="tabBread">جرد الخبز 🍞</div>
             <div class="nav-tab" data-target="vegetables-section" data-translate="tabVegetables">جرد الخضار 🥬</div>
@@ -1560,6 +1641,38 @@
             </div>
         </section>
 
+        <section id="cupcan-section" class="section">
+            <div class="cupcan-maintenance-notice" data-translate="cupCanMaintenanceNotice">جاري عمل تعديلات على هذه الصفحة</div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="cupsCansTitle">جرد البيبسي</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-cupcan-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-cupcan-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="restaurant-info">
+                <div class="info-row-compact">
+                    <div class="info-item">
+                        <div class="info-label" data-translate="restaurantName">اسم المطعم:</div>
+                        <div class="info-value">
+                            <div class="restaurant-autocomplete">
+                                <input type="text" class="restaurant-search-input" id="cupcan-restaurant-search" placeholder="اكتب اسم المطعم..." data-translate="restaurantSearchPlaceholder">
+                                <div class="restaurant-suggestions" id="cupcan-restaurant-suggestions"></div>
+                            </div>
+                            <input type="hidden" id="cupcan-restaurant-name">
+                        </div>
+                    </div>
+                    <div class="info-item"><div class="info-label" data-translate="responsible">مسئول المطعم:</div><div class="info-value"><input type="text" id="cupcan-responsible" placeholder="اسم المسئول" data-translate="responsiblePlaceholder"></div></div>
+                    <div class="info-item inventory-taker-item"><div class="info-label" data-translate="inventoryTaker">القائم بعملية الجرد:</div><div class="info-value"><input type="text" class="inventory-taker-input" id="cupcan-inventory-taker" placeholder="اكتب اسم القائم بالجرد" data-translate="inventoryTakerPlaceholder" list="inventory-taker-options" autocomplete="off"></div></div>
+                    <div class="info-item"><div class="info-label" data-translate="datetime">تاريخ ووقت الجرد:</div><div class="info-value"><input type="datetime-local" id="cupcan-datetime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></div></div>
+                </div>
+                <div class="manager-info">
+                    <div class="manager-box"><div class="manager-label" data-translate="areaManager">مدير المنطقة</div><div class="manager-name" id="cupcan-area-manager">-</div></div>
+                    <div class="manager-box"><div class="manager-label" data-translate="opsManager">مدير التشغيل</div><div class="manager-name" id="cupcan-operations-manager">-</div></div>
+                </div>
+            </div>
+            <div id="cupcan-inventory-container"></div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="generate-cupcan-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-primary" id="generate-cupcan-excel" data-translate="exportExcel">تصدير إلى Excel</button>
+                <button class="btn btn-secondary" id="send-cupcan-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
+            </div>
+        </section>
+
         <section id="appetizers-section" class="section">
             <div class="report-heading-row"><h2 class="report-title" data-translate="appetizersTitle">جرد أصناف المقبلات</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-appetizers-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-appetizers-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
@@ -1688,6 +1801,18 @@
 
         <section id="settings-section" class="section">
             <h2 style="color: var(--primary); margin-bottom: 20px;" data-translate="settingsTitle">إعدادات النظام</h2>
+            <div class="restaurant-info" id="cupcan-conversion-settings">
+                <h3 style="color:var(--primary); margin-bottom:10px;" data-translate="cupCanConversionSettingsTitle">إعدادات معادلة تحويل البيبسي</h3>
+                <p style="font-size:14px; line-height:1.7; margin-bottom:10px;" data-translate="cupCanConversionSettingsDescription">يتم حساب مكافئ C1002 بضرب عدد الأكواب الناتجة من C1001 في معامل التحويل أدناه.</p>
+                <div class="info-row-compact" style="align-items:flex-end;">
+                    <div class="info-item" style="max-width:300px;">
+                        <div class="info-label" data-translate="cupCanConversionFactorLabel">معامل التحويل</div>
+                        <div class="info-value"><input type="number" id="cupcan-conversion-factor" min="0" step="0.01" value="1" inputmode="decimal"></div>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="save-cupcan-conversion-factor" data-translate="saveCupCanConversionFactor">حفظ معامل التحويل</button>
+                </div>
+                <div id="cupcan-conversion-settings-preview" style="font-weight:bold; color:#245B78; margin-top:8px;">C1002 المكافئ = أكواب C1001 × 1</div>
+            </div>
             <div class="restaurant-info">
                 <h3 style="color: var(--primary); margin-bottom: 15px;" data-translate="manageRestaurants">إدارة المطاعم والمدراء</h3>
                 <div class="info-row">
@@ -1713,6 +1838,19 @@
                 </table>
             </div>
         </section>
+
+        <div class="access-password-modal" id="access-password-modal" role="dialog" aria-modal="true" aria-labelledby="access-password-title">
+            <div class="access-password-card">
+                <h3 id="access-password-title">تأكيد الدخول</h3>
+                <p id="access-password-message">أدخل كلمة المرور للمتابعة.</p>
+                <input type="password" id="access-password-input" autocomplete="off" inputmode="numeric" aria-label="كلمة المرور">
+                <div class="access-password-error" id="access-password-error" aria-live="polite"></div>
+                <div class="access-password-actions">
+                    <button type="button" class="btn btn-primary" id="access-password-confirm">دخول</button>
+                    <button type="button" class="btn btn-secondary" id="access-password-cancel">إلغاء</button>
+                </div>
+            </div>
+        </div>
 
         <div class="movement-modal" id="movement-modal">
             <div class="modal-content">
@@ -1818,6 +1956,11 @@
         }
 
         function getStoreSmallestUnitQty(item, stockQty) {
+            const itemCode = String(item && item.code || '').trim();
+            // C1001: الجرد بالوحدة الصغرى يساوي رصيد البرنامج دون تحويل 18.
+            if (itemCode === 'C1001') return Number(stockQty) || 0;
+            // C1002: عدد صحيح دائماً عند تحويل رصيد البرنامج إلى العلب (×30).
+            if (itemCode === 'C1002') return Math.round((Number(stockQty) || 0) * 30);
             const name = item.name;
             for (let [key, factor] of Object.entries(storeConversionMap)) {
                 if (name.includes(key) || key.includes(name) || name === key) {
@@ -1836,7 +1979,7 @@
             if (code === 'A1003') return Math.round(stockQty * 168);
             if (code === 'B1002') return Math.round(stockQty * 1600);
             if (code === 'B2054') return Math.round(stockQty * 0.900 * 100) / 100;
-            if (code === 'C1001') return Math.round(stockQty * 18);
+            if (code === 'C1001') return Number(stockQty) || 0; // C1001: الوحدة الصغرى تساوي كمية جرد البرنامج
             if (code === 'C1003') return Math.round(stockQty * 6);
             if (code === 'C1004') return Math.round(stockQty * 6);
             if (code === 'C1002') return Math.round(stockQty * 30);
@@ -1979,6 +2122,133 @@
         let whatsappAttachmentFile = null;
         let currentLang = 'ar';
 
+        // معامل تحويل أكواب C1001 إلى مكافئ C1002، ويمكن تغييره من الإعدادات.
+        const cupCanConversionStorageKey = 'naifCupCanConversionFactor';
+        const cupCanAccessStorageKey = 'naifCupCanLastSuccessfulLoginAt';
+        const CUPCAN_ACCESS_WINDOW_MS = 5 * 60 * 1000;
+        let cupCanConversionFactor = 1;
+        const SETTINGS_ACCESS_PASSWORD = '555';
+
+        // السماح بفتح تبويب البيبسي على الجهاز نفسه لمدة 5 دقائق من آخر دخول ناجح.
+        function hasRecentCupCanAccess() {
+            try {
+                const lastSuccessfulLogin = Number(localStorage.getItem(cupCanAccessStorageKey));
+                const elapsed = Date.now() - lastSuccessfulLogin;
+                return Number.isFinite(lastSuccessfulLogin) && lastSuccessfulLogin > 0 && elapsed >= 0 && elapsed < CUPCAN_ACCESS_WINDOW_MS;
+            } catch (error) {
+                console.warn('تعذر التحقق من مدة السماح لجرد البيبسي:', error);
+                return false;
+            }
+        }
+
+        function rememberCupCanAccess() {
+            try {
+                localStorage.setItem(cupCanAccessStorageKey, String(Date.now()));
+            } catch (error) {
+                console.warn('تعذر حفظ وقت الدخول لجرد البيبسي:', error);
+            }
+        }
+
+        function loadCupCanConversionFactor() {
+            try {
+                const saved = localStorage.getItem(cupCanConversionStorageKey);
+                const parsed = saved === null ? 1 : Number(saved);
+                return Number.isFinite(parsed) && parsed >= 0 ? parsed : 1;
+            } catch (error) {
+                console.warn('تعذر قراءة معامل تحويل البيبسي:', error);
+                return 1;
+            }
+        }
+
+        function getCupCanConversionDetails() {
+            const sourceItem = selectedItems.find(item => String(item.code) === 'C1001');
+            const hasSourceCount = !!sourceItem && hasActualInventoryEntry(sourceItem);
+            const cupsCount = hasSourceCount ? Number(sourceItem.actualCount) : null;
+            const convertedCount = hasSourceCount ? cupsCount * cupCanConversionFactor : null;
+            return { cupsCount, convertedCount, hasSourceCount, factor: cupCanConversionFactor };
+        }
+
+        function refreshCupCanC1002Difference() {
+            const canItem = selectedItems.find(item => String(item.code) === 'C1002');
+            if (!canItem) return;
+
+            const diffCell = document.querySelector('#cupcan-section .difference-cell[data-code="C1002"]');
+            const row = diffCell ? diffCell.closest('tr') : null;
+            if (hasActualInventoryEntry(canItem)) {
+                const diff = getInventoryDifference(canItem);
+                canItem.difference = diff;
+                if (diffCell) {
+                    const dict = translations[currentLang] || translations.ar;
+                    const status = diff < 0 ? (dict.shortage || 'عجز') : diff > 0 ? (dict.surplus || 'زيادة') : (dict.matched || 'الجرد مطابق');
+                    const statusColor = diff < 0 ? 'var(--accent-red)' : diff > 0 ? 'var(--accent-green)' : '#169B45';
+                    diffCell.innerHTML = `${formatNumberSmart(diff)} <span class="difference-text" style="color:${statusColor};">(${status})</span>`;
+                    diffCell.className = `difference-cell ${diff < 0 ? 'difference-negative' : diff > 0 ? 'difference-positive' : ''}`;
+                }
+                if (row) applyRowColoring(row, diff);
+                const combinedCell = row ? row.querySelector('.combined-difference-cell') : null;
+                if (combinedCell) updateSingleCombinedCell(canItem, combinedCell);
+            } else {
+                canItem.difference = null;
+                if (diffCell) {
+                    diffCell.innerHTML = '';
+                    diffCell.className = 'difference-cell';
+                }
+                if (row) row.classList.remove('row-difference-negative', 'row-difference-positive');
+                const combinedCell = row ? row.querySelector('.combined-difference-cell') : null;
+                if (combinedCell) updateSingleCombinedCell(canItem, combinedCell);
+            }
+
+            const totalCell = document.querySelector('#cupcan-section .group-total-cell');
+            if (totalCell) {
+                const cupCanItems = selectedItems.filter(item => ['C1001', 'C1002'].includes(String(item.code)) || item.group === 'cupcan');
+                const enteredItems = cupCanItems.filter(hasActualInventoryEntry);
+                const total = sumEnteredDifferences(enteredItems);
+                if (!enteredItems.length) {
+                    totalCell.innerHTML = '';
+                    totalCell.className = 'group-total-cell';
+                } else {
+                    const dict = translations[currentLang] || translations.ar;
+                    const status = total < 0 ? (dict.shortage || 'عجز') : total > 0 ? (dict.surplus || 'زيادة') : (dict.matched || 'الجرد مطابق');
+                    totalCell.innerHTML = `${formatNumberSmart(total)} <span class="difference-text">(${status})</span>`;
+                    totalCell.className = `group-total-cell ${total < 0 ? 'difference-negative' : total > 0 ? 'combined-difference-positive' : 'combined-difference-matched'}`;
+                }
+            }
+        }
+
+        function updateCupCanConversionDisplay() {
+            const settingsPreview = document.getElementById('cupcan-conversion-settings-preview');
+            const factorInput = document.getElementById('cupcan-conversion-factor');
+            const factorText = formatNumberSmart(cupCanConversionFactor);
+            if (settingsPreview) {
+                settingsPreview.textContent = currentLang === 'en'
+                    ? `C1002 expected count = C1001 actual count × ${factorText}`
+                    : `الكمية المرجعية لـ C1002 = الجرد الفعلي للصنف C1001 × ${factorText}`;
+            }
+            if (factorInput && document.activeElement !== factorInput) factorInput.value = factorText;
+
+            // لا نعرض معادلة مكافئ C1002؛ نستخدم الناتج مباشرة لحساب العجز أو الزيادة في صف C1002.
+            refreshCupCanC1002Difference();
+        }
+
+        function saveCupCanConversionFactor() {
+            const input = document.getElementById('cupcan-conversion-factor');
+            const value = Number(input?.value);
+            const dict = translations[currentLang] || translations.ar;
+            if (!input || input.value.trim() === '' || !Number.isFinite(value) || value < 0) {
+                showNotification(dict.cupCanConversionInvalid || 'أدخل معامل تحويل صحيحاً (صفر أو أكبر)');
+                if (input) input.value = formatNumberSmart(cupCanConversionFactor);
+                return;
+            }
+            cupCanConversionFactor = value;
+            try {
+                localStorage.setItem(cupCanConversionStorageKey, String(value));
+            } catch (error) {
+                console.warn('تعذر حفظ معامل تحويل البيبسي:', error);
+            }
+            updateCupCanConversionDisplay();
+            showNotification(dict.cupCanConversionSaved || 'تم حفظ معامل التحويل بنجاح');
+        }
+
         // قائمة القائمين بالجرد: يمكن الاختيار منها أو كتابة اسم جديد وحفظه تلقائياً.
         const defaultInventoryTakerNames = [
             'أحمد عبدالكريم',
@@ -2120,6 +2390,7 @@
                 tabMeat: 'جرد اللحوم 👍',
                 tabWeights: 'جرد الأوزان',
                 tabStore: 'جرد أصناف المرطبات و cheesecake 🧺',
+                tabCupsCans: '🥤 جرد البيبسي',
                 tabAppetizers: 'جرد المقبلات',
                 tabBread: 'جرد الخبز 🍞',
                 tabVegetables: 'جرد الخضار 🥬',
@@ -2148,6 +2419,18 @@
                 meatTitle: 'جرد أصناف اللحوم',
                 weightsTitle: 'جرد الأوزان',
                 storeTitle: 'جرد أصناف المرطبات و cheesecake',
+                cupsCansTitle: 'جرد البيبسي',
+                cupCanMaintenanceNotice: 'جاري عمل تعديلات على هذه الصفحة',
+                cupCanConversionTitle: 'معادلة تحويل أكواب ماكينة البيبسي إلى مكافئ الكانز',
+                cupCanConversionNoCount: 'أدخل عدد أكواب C1001 لعرض الناتج',
+                cupCanConversionSettingsTitle: 'إعدادات معادلة تحويل البيبسي',
+                cupCanConversionSettingsDescription: 'يتم حساب مكافئ C1002 بضرب عدد الأكواب الناتجة من C1001 في معامل التحويل أدناه.',
+                cupCanConversionFactorLabel: 'معامل التحويل',
+                saveCupCanConversionFactor: 'حفظ معامل التحويل',
+                cupCanConversionSaved: 'تم حفظ معامل التحويل بنجاح',
+                cupCanConversionInvalid: 'أدخل معامل تحويل صحيحاً (صفر أو أكبر)',
+                settingsPasswordPrompt: 'أدخل كلمة مرور الإعدادات:',
+                settingsPasswordWrong: 'كلمة المرور غير صحيحة',
                 appetizersTitle: 'جرد أصناف المقبلات',
                 breadTitle: 'جرد أصناف الخبز',
                 vegetablesTitle: 'جرد أصناف الخضار',
@@ -2235,6 +2518,7 @@
                 tabMeat: 'Meat Inventory 👍',
                 tabWeights: 'Weight Inventory',
                 tabStore: 'Store Items Inventory 🧺',
+                tabCupsCans: '🥤 Pepsi Inventory',
                 tabAppetizers: 'Appetizers Inventory',
                 tabBread: 'Bread Inventory 🍞',
                 tabVegetables: 'Vegetables Inventory 🥬',
@@ -2263,6 +2547,18 @@
                 meatTitle: 'Meat Inventory',
                 weightsTitle: 'Weight Inventory',
                 storeTitle: 'Store Items Inventory',
+                cupsCansTitle: 'Pepsi Inventory',
+                cupCanMaintenanceNotice: 'This page is currently being updated',
+                cupCanConversionTitle: 'Convert Pepsi machine cups to C1002 equivalent',
+                cupCanConversionNoCount: 'Enter the C1001 cup count to show the result',
+                cupCanConversionSettingsTitle: 'Pepsi Conversion Formula Settings',
+                cupCanConversionSettingsDescription: 'C1002 equivalent is calculated by multiplying the number of cups produced from C1001 by the conversion factor below.',
+                cupCanConversionFactorLabel: 'Conversion factor',
+                saveCupCanConversionFactor: 'Save conversion factor',
+                cupCanConversionSaved: 'Conversion factor saved successfully',
+                cupCanConversionInvalid: 'Enter a valid conversion factor (zero or greater)',
+                settingsPasswordPrompt: 'Enter settings password:',
+                settingsPasswordWrong: 'Incorrect password',
                 appetizersTitle: 'Appetizers Inventory',
                 breadTitle: 'Bread Items Inventory',
                 vegetablesTitle: 'Vegetables Items Inventory',
@@ -2457,10 +2753,11 @@
             refreshActiveInventory();
             updateInventoryTable();
             updateRestaurantSearchFields();
+            updateCupCanConversionDisplay();
         }
 
         function updateRestaurantSearchFields() {
-            const fields = ['meat-restaurant-search', 'store-restaurant-search', 'appetizers-restaurant-search',
+            const fields = ['meat-restaurant-search', 'store-restaurant-search', 'cupcan-restaurant-search', 'appetizers-restaurant-search',
                 'bread-restaurant-search', 'vegetables-restaurant-search', 'misc-restaurant-search', 'weights-restaurant-search'
             ];
             fields.forEach(id => {
@@ -2585,8 +2882,8 @@
             { code: "C1005", name: "Aquafina Water 600ml ( مياة أكوافينا صغير)", group: "store", vendorUOM: "زجاجة", stockQty: 0, uuom: "زجاجة", smallestUnitQty: 0 },
             { code: "C1003", name: "Pepsi 1.25 Ltr ( بيبسى عائلى)", group: "store", vendorUOM: "زجاجة", stockQty: 0, uuom: "زجاجة", smallestUnitQty: 0 },
             { code: "C1004", name: "Pepsi 2.25 Ltr ( بيبسى عائلى)", group: "store", vendorUOM: "زجاجة", stockQty: 0, uuom: "زجاجة", smallestUnitQty: 0 },
-            { code: "C1001", name: "Pepsi BIB Syrup ( بيبسي ماكينة)", group: "store", vendorUOM: "علبة", stockQty: 0, uuom: "لتر", smallestUnitQty: 0 },
-            { code: "C1002", name: "Pepsi Can 250ml (بيبسى علب250 م)", group: "store", vendorUOM: "علبة", stockQty: 0, uuom: "علبة", smallestUnitQty: 0 },
+            { code: "C1001", name: "Pepsi BIB Syrup ( بيبسي ماكينة)", group: "cupcan", vendorUOM: "علبة", stockQty: 0, uuom: "لتر", smallestUnitQty: 0 },
+            { code: "C1002", name: "Pepsi Can 250ml (بيبسى علب250 م)", group: "cupcan", vendorUOM: "علبة", stockQty: 0, uuom: "علبة", smallestUnitQty: 0 },
             { code: "C1006", name: "Shireen Juice (عصيرشيرين)", group: "store", vendorUOM: "زجاجة", stockQty: 0, uuom: "زجاجة", smallestUnitQty: 0 },
             // ===== الخبز =====
             { code: "E1001", name: "Arabic Bread (خبز عربى شد3)", group: "bread", vendorUOM: "Packet (3 Pcs)", stockQty: 0, uuom: "قطعة", smallestUnitQty: 0 },
@@ -2629,6 +2926,8 @@
         const vegetableCodesList = ['K3002', 'K3003', 'K3005', 'K3009', 'K3011', 'K3012', 'K3017'];
 
         function getItemGroup(item) {
+            // صنفا ماكينة البيبسي والكانز في تبويب مستقل عن مجموعة المشروبات.
+            if (item.code && ['C1001', 'C1002'].includes(String(item.code).trim())) return 'cupcan';
             if (item.code && breadCodesList.includes(item.code)) return 'bread';
             if (item.code && vegetableCodesList.includes(item.code)) return 'vegetables';
             if (item.group && item.group.toLowerCase() === 'bread') return 'bread';
@@ -2665,7 +2964,7 @@
                 let uuom = item.UUom || '';
                 const group = getItemGroup({ group: item.Group, name: item.RMName, code: code });
                 let smallestUnitQty;
-                if (group === 'store') {
+                if (group === 'store' || group === 'cupcan') {
                     smallestUnitQty = getStoreSmallestUnitQty({ name: item.RMName || '', vendorUOM, uuom, code },
                         stockQty);
                 } else {
@@ -2731,6 +3030,11 @@
                 }
             });
             inventoryData = Array.from(combinedMap.values()).filter(item => !isExcludedInventoryItemCode(item.code));
+            inventoryData.forEach(item => {
+                if (String(item.code) === 'C1002') {
+                    item.smallestUnitQty = Math.round((Number(item.stockQty) || 0) * 30);
+                }
+            });
             ensureWeightItemsPresent();
             selectedItems = inventoryData.filter(item => item.selected);
             updateInventoryTable();
@@ -2791,7 +3095,7 @@
                 const idx = inventoryData.findIndex(item => item.code === defaultItem.code);
                 if (idx === -1) {
                     let smallest;
-                    if (defaultItem.group === 'store') {
+                    if (defaultItem.group === 'store' || defaultItem.group === 'cupcan') {
                         smallest = getStoreSmallestUnitQty(defaultItem, defaultItem.stockQty);
                     } else {
                         smallest = convertToSmallestUnitGeneral(defaultItem, defaultItem.stockQty);
@@ -2802,6 +3106,12 @@
                 } else {
                     inventoryData[idx].selected = true;
                     inventoryData[idx].group = defaultItem.group;
+                    // إعادة تثبيت قاعدة C1001 حتى لو كان الصنف موجوداً مسبقاً من ملف مستورد.
+                    if (String(inventoryData[idx].code) === 'C1001') {
+                        inventoryData[idx].smallestUnitQty = Number(inventoryData[idx].stockQty) || 0;
+                    } else if (String(inventoryData[idx].code) === 'C1002') {
+                        inventoryData[idx].smallestUnitQty = Math.round((Number(inventoryData[idx].stockQty) || 0) * 30);
+                    }
                 }
             });
             ensureWeightItemsPresent();
@@ -2853,6 +3163,7 @@
             if (document.getElementById('meat-section').classList.contains('active')) updateMeatInventory();
             else if (document.getElementById('weights-section').classList.contains('active')) updateWeightsInventory();
             else if (document.getElementById('store-section').classList.contains('active')) updateStoreInventory();
+            else if (document.getElementById('cupcan-section').classList.contains('active')) updateCupCanInventory();
             else if (document.getElementById('appetizers-section').classList.contains('active')) updateAppetizersInventory();
             else if (document.getElementById('bread-section').classList.contains('active')) updateBreadInventory();
             else if (document.getElementById('vegetables-section').classList.contains('active')) updateVegetablesInventory();
@@ -2897,7 +3208,9 @@
                 K2020: '__USER_HUMMUS_MUTABBAL__',
                 K2022: '__USER_HUMMUS_MUTABBAL__',
                 K1071: '__USER_SMALL_WINGS__',
-                K1072: '__USER_SMALL_WINGS__'
+                K1072: '__USER_SMALL_WINGS__',
+                L1043: '__USER_L1043_A1016_COMBINED__',
+                A1016: '__USER_L1043_A1016_COMBINED__'
             };
             
             items.forEach(item => {
@@ -2974,8 +3287,29 @@
                 Number.isFinite(Number(item.actualCount)) && Number(item.actualCount) !== 0;
         }
 
+        // الكمية المرجعية لصنف C1002: جرد C1001 الفعلي × معامل التحويل.
+        // عند عدم إدخال جرد C1001 نستخدم رصيد C1002 المحول من البرنامج (×30).
+        function getCupCanExpectedC1002Count() {
+            const sourceItem = selectedItems.find(item => String(item.code) === 'C1001');
+            if (sourceItem && hasActualInventoryEntry(sourceItem)) {
+                return Math.round((Number(sourceItem.actualCount) || 0) * (Number(cupCanConversionFactor) || 0));
+            }
+            const canItem = selectedItems.find(item => String(item.code) === 'C1002');
+            return Math.round(Number(canItem && canItem.smallestUnitQty) || 0);
+        }
+
+        // الفرق = الجرد الفعلي - الكمية المرجعية. الاستثناء خاص بـ C1002 فقط.
+        function getInventoryDifference(item) {
+            if (!item) return 0;
+            const actual = Number(item.actualCount) || 0;
+            const expected = String(item.code) === 'C1002'
+                ? getCupCanExpectedC1002Count()
+                : (Number(item.smallestUnitQty) || 0);
+            return parseFloat((actual - expected).toFixed(3));
+        }
+
         function getEnteredDifference(item) {
-            return hasActualInventoryEntry(item) ? (Number(item.difference) || 0) : 0;
+            return hasActualInventoryEntry(item) ? getInventoryDifference(item) : 0;
         }
 
         function sumEnteredDifferences(items) {
@@ -3003,7 +3337,7 @@
                 totalCell.innerHTML =
                     `${formatNumberSmart(total)} <span class="difference-text">(${totalText})</span>`;
                 totalCell.className =
-                    `group-total-cell ${total < 0 ? 'difference-negative' : total > 0 ? 'difference-positive' : 'combined-difference-matched'}`;
+                    `group-total-cell ${total < 0 ? 'difference-negative' : total > 0 ? 'combined-difference-positive' : 'combined-difference-matched'}`;
             }
         }
 
@@ -3029,10 +3363,10 @@
 
         function getCombinedResultPalette(hasActualCount, difference) {
             if (!hasActualCount) return { background: '#D7E0E5', color: '#263746' };
-            // الأخضر للزيادة، والمطابق درجتان أغمق من نفس عائلة اللون.
-            if (isZeroInventoryDifference(difference)) return { background: '#123B75', color: '#FFFFFF' };
+            // بعد تبديل اللونين: المطابق أخضر، والزيادة أزرق غامق.
+            if (isZeroInventoryDifference(difference)) return { background: '#169B45', color: '#FFFFFF' };
             if (difference < 0) return { background: '#A8323D', color: '#FFFFFF' };
-            return { background: '#169B45', color: '#FFFFFF' };
+            return { background: '#123B75', color: '#FFFFFF' };
         }
 
         function updateCombinedDifferenceCell(similarItems) {
@@ -3059,7 +3393,7 @@
                 );
                 return;
             }
-            const diff = Number(item.difference) || 0;
+            const diff = getInventoryDifference(item);
             let text = '', statusClass = '';
             if (isZeroInventoryDifference(diff)) { text = translations[currentLang]['matched'] || 'الجرد مطابق';
                 statusClass = 'combined-difference-matched'; }
@@ -3114,7 +3448,7 @@
                             if (processedItems.has(sim.code)) continue;
                             const row = document.createElement('tr');
                             const simHasActual = hasActualInventoryEntry(sim);
-                            const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
+                            const diff = simHasActual ? getInventoryDifference(sim) : 0;
                             const diffClass = !simHasActual ? '' : diff < 0 ? 'difference-negative' : diff > 0 ?
                                 'difference-positive' : '';
                             const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
@@ -3153,23 +3487,24 @@
                                     } else {
                                         const actual = Number(rawValue);
                                         if (!Number.isFinite(actual)) return;
-                                        const newDiff = actual - sItem.smallestUnitQty;
+                                        sItem.actualCount = actual;
+                                        sItem.actualCountEntered = true;
+                                        const newDiff = getInventoryDifference(sItem);
                                         const newDiffText = newDiff < 0 ? (dict['shortage'] || 'عجز') : newDiff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                                         diffCell.innerHTML = `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : '#169B45'};">(${newDiffText})</span>` : ''}`;
                                         diffCell.className = `difference-cell ${newDiff < 0 ? 'difference-negative' : newDiff > 0 ? 'difference-positive' : ''}`;
-                                        sItem.actualCount = actual;
-                                        sItem.actualCountEntered = true;
-                                        sItem.difference = parseFloat(newDiff.toFixed(3));
+                                        sItem.difference = newDiff;
                                         applyRowColoring(r, newDiff);
                                     }
                                     updateCombinedDifferenceCell(sItems);
+                                    if (['C1001', 'C1002'].includes(String(sItem.code))) updateCupCanConversionDisplay();
                                     updateGroupTotal(group, groupedItems[group]);
                                 }; })(sim, similarItems, row));
                         }
                     } else {
                         const row = document.createElement('tr');
                         const itemHasActual = hasActualInventoryEntry(item);
-                        const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
+                        const diff = itemHasActual ? getInventoryDifference(item) : 0;
                         const diffClass = !itemHasActual ? '' : diff < 0 ? 'difference-negative' : diff > 0 ? 'difference-positive' :
                             '';
                         const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
@@ -3195,16 +3530,17 @@
                                 } else {
                                     const actual = Number(rawValue);
                                     if (!Number.isFinite(actual)) return;
-                                    const newDiff = actual - it.smallestUnitQty;
+                                    it.actualCount = actual;
+                                    it.actualCountEntered = true;
+                                    const newDiff = getInventoryDifference(it);
                                     const newDiffText = newDiff < 0 ? (dict['shortage'] || 'عجز') : newDiff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                                     diffCell.innerHTML = `${formatNumberSmart(newDiff)} ${newDiffText ? `<span class="difference-text" style="color: ${newDiff < 0 ? 'var(--accent-red)' : newDiff > 0 ? 'var(--accent-green)' : '#169B45'};">(${newDiffText})</span>` : ''}`;
                                     diffCell.className = `difference-cell ${newDiff < 0 ? 'difference-negative' : newDiff > 0 ? 'difference-positive' : ''}`;
-                                    it.actualCount = actual;
-                                    it.actualCountEntered = true;
-                                    it.difference = parseFloat(newDiff.toFixed(3));
+                                    it.difference = newDiff;
                                     applyRowColoring(rw, newDiff);
                                 }
                                 updateSingleCombinedCell(it, combCell);
+                                if (['C1001', 'C1002'].includes(String(it.code))) updateCupCanConversionDisplay();
                                 updateGroupTotal(group, groupedItems[group]);
                             }; })(item, row, combinedCell));
                     }
@@ -3215,7 +3551,7 @@
                 const groupEnteredItems = groupedItems[group].filter(hasActualInventoryEntry);
                 const groupTotalValue = sumEnteredDifferences(groupEnteredItems);
                 const groupTotalClass = groupTotalValue < 0 ? 'difference-negative' : groupTotalValue > 0 ?
-                    'difference-positive' : groupEnteredItems.length ? 'combined-difference-matched' : '';
+                    'combined-difference-positive' : groupEnteredItems.length ? 'combined-difference-matched' : '';
                 const groupTotalText = groupTotalValue < 0 ? (dict['shortage'] || 'عجز') : groupTotalValue >
                     0 ? (dict['surplus'] || 'زيادة') : (groupEnteredItems.length ? (dict['matched'] || 'الجرد مطابق') : '');
                 totalRow.innerHTML =
@@ -3295,7 +3631,7 @@
         function updateStoreInventory() {
             const container = document.getElementById('store-inventory-container');
             container.innerHTML = '';
-            let storeItems = selectedItems.filter(item => item.group === 'store');
+            let storeItems = selectedItems.filter(item => item.group === 'store' && !['C1001', 'C1002'].includes(item.code));
             if (storeItems.length === 0) {
                 container.innerHTML =
                     `<p style="text-align: center; padding: 20px; color: var(--primary); font-weight: bold;">${translations[currentLang]['no items selected'] || 'لم يتم اختيار أي أصناف مخازن للجرد'}</p>`;
@@ -3326,6 +3662,24 @@
             for (const [cat, items] of Object.entries(groupedItems))
                 if (items.length > 0) finalGroups[cat] = items;
             renderGroupedItems(container, finalGroups, similarGroups);
+        }
+
+        // تبويب مستقل لصنفي البيبسي ماكينة والكانز.
+        function updateCupCanInventory() {
+            const container = document.getElementById('cupcan-inventory-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const cupCanCodes = ['C1001', 'C1002'];
+            const cupCanItems = selectedItems.filter(item => cupCanCodes.includes(item.code) || item.group === 'cupcan');
+            if (cupCanItems.length === 0) {
+                container.innerHTML = `<p style="text-align:center;padding:20px;color:var(--primary);font-weight:bold;">${translations[currentLang]['no items selected'] || 'لا توجد أصناف محددة للجرد'}</p>`;
+                return;
+            }
+            cupCanItems.forEach(item => { item.group = 'cupcan'; });
+            cupCanItems.sort((a, b) => a.name.localeCompare(b.name));
+            const groupTitle = currentLang === 'en' ? 'Pepsi Inventory' : 'جرد البيبسي';
+            renderGroupedItems(container, { [groupTitle]: cupCanItems }, findSimilarItems(cupCanItems));
+            updateCupCanConversionDisplay();
         }
 
         function updateAppetizersInventory() {
@@ -3461,6 +3815,7 @@
             if (sectionType === 'meat') restaurantInput = document.getElementById('meat-restaurant-search').value;
             else if (sectionType === 'weights') restaurantInput = document.getElementById('weights-restaurant-search').value;
             else if (sectionType === 'store') restaurantInput = document.getElementById('store-restaurant-search').value;
+            else if (sectionType === 'cupcan') restaurantInput = document.getElementById('cupcan-restaurant-search').value;
             else if (sectionType === 'appetizers') restaurantInput = document.getElementById('appetizers-restaurant-search').value;
             else if (sectionType === 'bread') restaurantInput = document.getElementById('bread-restaurant-search').value;
             else if (sectionType === 'vegetables') restaurantInput = document.getElementById('vegetables-restaurant-search').value;
@@ -3498,12 +3853,19 @@
                     dateTimeValue = document.getElementById('meat-datetime').value;
                     title = translations[currentLang]['meatTitle'] || 'جرد أصناف اللحوم';
                 } else if (sectionType === 'store') {
-                    items = selectedItems.filter(item => item.group === 'store');
+                    items = selectedItems.filter(item => item.group === 'store' && !['C1001', 'C1002'].includes(item.code));
                     responsibleName = document.getElementById('store-responsible').value;
                     areaManager = document.getElementById('store-area-manager').textContent;
                     operationsManager = document.getElementById('store-operations-manager').textContent;
                     dateTimeValue = document.getElementById('store-datetime').value;
                     title = translations[currentLang]['storeTitle'] || 'جرد أصناف المرطبات و cheesecake';
+                } else if (sectionType === 'cupcan') {
+                    items = selectedItems.filter(item => ['C1001', 'C1002'].includes(item.code) || item.group === 'cupcan');
+                    responsibleName = document.getElementById('cupcan-responsible').value;
+                    areaManager = document.getElementById('cupcan-area-manager').textContent;
+                    operationsManager = document.getElementById('cupcan-operations-manager').textContent;
+                    dateTimeValue = document.getElementById('cupcan-datetime').value;
+                    title = translations[currentLang]['cupsCansTitle'] || 'جرد البيبسي';
                 } else if (sectionType === 'appetizers') {
                     items = selectedItems.filter(item => item.group === 'appetizers');
                     responsibleName = document.getElementById('appetizers-responsible').value;
@@ -3608,7 +3970,7 @@
                             const sim = similarItems[si];
                             if (processedItems.has(sim.code)) continue;
                             const simHasActual = hasActualInventoryEntry(sim);
-                            const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
+                            const diff = simHasActual ? getInventoryDifference(sim) : 0;
                             const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                             const lightBg = !simHasActual ? 'transparent' : diff < 0 ? '#F3BFC3' : diff > 0 ? '#BFE2C9' : 'transparent';
                             const isFirstGroupRow = si === 0;
@@ -3653,7 +4015,7 @@
                         }
                     } else {
                         const itemHasActual = hasActualInventoryEntry(item);
-                        const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
+                        const diff = itemHasActual ? getInventoryDifference(item) : 0;
                         const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                         const lightBg = !itemHasActual ? 'transparent' : diff < 0 ? '#F3BFC3' : diff > 0 ? '#BFE2C9' : 'transparent';
                         contentHTML += `<tr style="height:1cm; max-height:1cm; line-height:1.05;">`;
@@ -3795,8 +4157,8 @@
                         if (number) {
                             number.style.boxSizing = 'border-box';
                             number.style.flexShrink = '0';
-                            if (sectionType === 'weights') {
-                                // الأوزان: احتفظ بالرقم بجوار الحالة لكن بدون إطار أو دائرة.
+                            if (sectionType === 'weights' || sectionType === 'cupcan') {
+                                // الأوزان والبيبسي: احتفظ بالرقم بجوار الحالة لكن بدون إطار أو دائرة.
                                 number.style.display = 'inline-block';
                                 number.style.width = 'auto';
                                 number.style.height = 'auto';
@@ -3856,7 +4218,7 @@
                 pdf.addImage(imgData, 'JPEG', pageMarginMm, pageMarginMm, printableWidthMm, printableHeightMm);
 
                 const fileName =
-                    `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'weights' ? 'الأوزان' : sectionType === 'store' ? 'المخازن' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.pdf`;
+                    `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'weights' ? 'الأوزان' : sectionType === 'store' ? 'المخازن' : sectionType === 'cupcan' ? 'البيبسي' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.pdf`;
                 pdf.save(fileName);
                 showNotification(dict['pdf created'] || 'تم إنشاء PDF بنجاح');
                 if (clone && clone.parentNode) clone.parentNode.removeChild(clone);
@@ -3897,8 +4259,16 @@
                 areaManager = document.getElementById('store-area-manager').textContent;
                 operationsManager = document.getElementById('store-operations-manager').textContent;
                 dateTimeValue = document.getElementById('store-datetime').value;
-                items = selectedItems.filter(item => item.group === 'store');
+                items = selectedItems.filter(item => item.group === 'store' && !['C1001', 'C1002'].includes(item.code));
                 sectionTitle = dict['storeTitle'] || 'جرد أصناف المرطبات و cheesecake';
+            } else if (sectionType === 'cupcan') {
+                inputRestaurant = document.getElementById('cupcan-restaurant-search').value;
+                responsibleName = document.getElementById('cupcan-responsible').value;
+                areaManager = document.getElementById('cupcan-area-manager').textContent;
+                operationsManager = document.getElementById('cupcan-operations-manager').textContent;
+                dateTimeValue = document.getElementById('cupcan-datetime').value;
+                items = selectedItems.filter(item => ['C1001', 'C1002'].includes(item.code) || item.group === 'cupcan');
+                sectionTitle = dict['cupsCansTitle'] || 'جرد البيبسي';
             } else if (sectionType === 'appetizers') {
                 inputRestaurant = document.getElementById('appetizers-restaurant-search').value;
                 responsibleName = document.getElementById('appetizers-responsible').value;
@@ -3987,7 +4357,7 @@
                     for (const sim of similarItems) {
                         if (processedItems.has(sim.code)) continue;
                         const simHasActual = hasActualInventoryEntry(sim);
-                        const diff = simHasActual ? (Number(sim.difference) || 0) : 0;
+                        const diff = simHasActual ? getInventoryDifference(sim) : 0;
                         const diffText = !simHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                         const combinedRow = [
                             rowIndex,
@@ -3996,7 +4366,7 @@
                             sim.stockQty,
                             formatNumberSmart(sim.smallestUnitQty),
                             simHasActual ? formatNumberSmart(sim.actualCount) : '',
-                            simHasActual ? `${formatNumberSmart(diff)} ${diffText}`.trim() : ''
+                            simHasActual ? `${formatNumberSmart(diff)} ${diffText}` : ''
                         ];
                         if (sim.code === enteredGroupItems[0]?.code) {
                             combinedRow.push(`${formatNumberSmart(combinedDiff)} (${combinedText})`);
@@ -4010,7 +4380,7 @@
                     }
                 } else {
                     const itemHasActual = hasActualInventoryEntry(item);
-                    const diff = itemHasActual ? (Number(item.difference) || 0) : 0;
+                    const diff = itemHasActual ? getInventoryDifference(item) : 0;
                     const diffText = !itemHasActual ? '' : diff < 0 ? (dict['shortage'] || 'عجز') : diff > 0 ? (dict['surplus'] || 'زيادة') : (dict['matched'] || 'الجرد مطابق');
                     let combinedText = '';
                     if (itemHasActual) {
@@ -4024,7 +4394,7 @@
                         item.stockQty,
                         formatNumberSmart(item.smallestUnitQty),
                         itemHasActual ? formatNumberSmart(item.actualCount) : '',
-                        itemHasActual ? `${formatNumberSmart(diff)} ${diffText}`.trim() : '',
+                        itemHasActual ? `${formatNumberSmart(diff)} ${diffText}` : '',
                         itemHasActual ? `${formatNumberSmart(diff)} (${combinedText})` : ''
                     ]);
                     processedItems.add(item.code);
@@ -4049,7 +4419,7 @@
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, sectionTitle);
             const fileName =
-                `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'weights' ? 'الأوزان' : sectionType === 'store' ? 'المخازن' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.xlsx`;
+                `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'weights' ? 'الأوزان' : sectionType === 'store' ? 'المخازن' : sectionType === 'cupcan' ? 'البيبسي' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.xlsx`;
             XLSX.writeFile(wb, fileName);
             showNotification(dict['excel created'] || 'تم تصدير Excel بنجاح');
         }
@@ -4059,6 +4429,7 @@
             if (type === 'meat') restaurantInput = document.getElementById('meat-restaurant-search').value;
             else if (type === 'weights') restaurantInput = document.getElementById('weights-restaurant-search').value;
             else if (type === 'store') restaurantInput = document.getElementById('store-restaurant-search').value;
+            else if (type === 'cupcan') restaurantInput = document.getElementById('cupcan-restaurant-search').value;
             else if (type === 'appetizers') restaurantInput = document.getElementById('appetizers-restaurant-search').value;
             else if (type === 'bread') restaurantInput = document.getElementById('bread-restaurant-search').value;
             else if (type === 'vegetables') restaurantInput = document.getElementById('vegetables-restaurant-search').value;
@@ -4078,6 +4449,7 @@
         document.getElementById('generate-meat-pdf').addEventListener('click', () => generatePDF('meat'));
         document.getElementById('generate-weights-pdf').addEventListener('click', () => generatePDF('weights'));
         document.getElementById('generate-store-pdf').addEventListener('click', () => generatePDF('store'));
+        document.getElementById('generate-cupcan-pdf').addEventListener('click', () => generatePDF('cupcan'));
         document.getElementById('generate-appetizers-pdf').addEventListener('click', () => generatePDF('appetizers'));
         document.getElementById('generate-bread-pdf').addEventListener('click', () => generatePDF('bread'));
         document.getElementById('generate-vegetables-pdf').addEventListener('click', () => generatePDF('vegetables'));
@@ -4085,6 +4457,7 @@
         document.getElementById('generate-meat-excel').addEventListener('click', () => generateExcel('meat'));
         document.getElementById('generate-weights-excel').addEventListener('click', () => generateExcel('weights'));
         document.getElementById('generate-store-excel').addEventListener('click', () => generateExcel('store'));
+        document.getElementById('generate-cupcan-excel').addEventListener('click', () => generateExcel('cupcan'));
         document.getElementById('generate-appetizers-excel').addEventListener('click', () => generateExcel('appetizers'));
         document.getElementById('generate-bread-excel').addEventListener('click', () => generateExcel('bread'));
         document.getElementById('generate-vegetables-excel').addEventListener('click', () => generateExcel('vegetables'));
@@ -4095,6 +4468,8 @@
         document.getElementById('generate-weights-excel-top').addEventListener('click', () => generateExcel('weights'));
         document.getElementById('generate-store-pdf-top').addEventListener('click', () => generatePDF('store'));
         document.getElementById('generate-store-excel-top').addEventListener('click', () => generateExcel('store'));
+        document.getElementById('generate-cupcan-pdf-top').addEventListener('click', () => generatePDF('cupcan'));
+        document.getElementById('generate-cupcan-excel-top').addEventListener('click', () => generateExcel('cupcan'));
         document.getElementById('generate-appetizers-pdf-top').addEventListener('click', () => generatePDF('appetizers'));
         document.getElementById('generate-appetizers-excel-top').addEventListener('click', () => generateExcel('appetizers'));
         document.getElementById('generate-bread-pdf-top').addEventListener('click', () => generatePDF('bread'));
@@ -4106,6 +4481,7 @@
         document.getElementById('send-meat-whatsapp').addEventListener('click', () => sendWhatsapp('meat'));
         document.getElementById('send-weights-whatsapp').addEventListener('click', () => sendWhatsapp('weights'));
         document.getElementById('send-store-whatsapp').addEventListener('click', () => sendWhatsapp('store'));
+        document.getElementById('send-cupcan-whatsapp').addEventListener('click', () => sendWhatsapp('cupcan'));
         document.getElementById('send-appetizers-whatsapp').addEventListener('click', () => sendWhatsapp('appetizers'));
         document.getElementById('send-bread-whatsapp').addEventListener('click', () => sendWhatsapp('bread'));
         document.getElementById('send-vegetables-whatsapp').addEventListener('click', () => sendWhatsapp('vegetables'));
@@ -4166,10 +4542,17 @@
             } else if (activeSection.id === 'store-section') {
                 sectionType = dict['storeTitle'] || 'المخازن';
                 domSectionType = 'store';
-                items = selectedItems.filter(item => item.group === 'store');
+                items = selectedItems.filter(item => item.group === 'store' && !['C1001', 'C1002'].includes(item.code));
                 restaurantName = document.getElementById('store-restaurant-search').value;
                 responsibleName = document.getElementById('store-responsible').value;
                 dateTimeValue = document.getElementById('store-datetime').value;
+            } else if (activeSection.id === 'cupcan-section') {
+                sectionType = dict['cupsCansTitle'] || 'البيبسي';
+                domSectionType = 'cupcan';
+                items = selectedItems.filter(item => ['C1001', 'C1002'].includes(item.code) || item.group === 'cupcan');
+                restaurantName = document.getElementById('cupcan-restaurant-search').value;
+                responsibleName = document.getElementById('cupcan-responsible').value;
+                dateTimeValue = document.getElementById('cupcan-datetime').value;
             } else if (activeSection.id === 'appetizers-section') {
                 sectionType = dict['appetizersTitle'] || 'المقبلات';
                 domSectionType = 'appetizers';
@@ -4244,6 +4627,7 @@
             document.getElementById('meat-datetime').value = defaultValue;
             document.getElementById('weights-datetime').value = defaultValue;
             document.getElementById('store-datetime').value = defaultValue;
+            document.getElementById('cupcan-datetime').value = defaultValue;
             document.getElementById('appetizers-datetime').value = defaultValue;
             document.getElementById('bread-datetime').value = defaultValue;
             document.getElementById('vegetables-datetime').value = defaultValue;
@@ -4262,7 +4646,7 @@
             });
         }
 
-        const inventoryRestaurantSectionTypes = ['meat', 'weights', 'store', 'appetizers', 'bread', 'vegetables', 'misc'];
+        const inventoryRestaurantSectionTypes = ['meat', 'weights', 'store', 'cupcan', 'appetizers', 'bread', 'vegetables', 'misc'];
 
         function applyRestaurantSelectionToAllSections(rest) {
             const displayName = getRestaurantDisplayName(rest, currentLang);
@@ -4333,6 +4717,8 @@
                 'weights-restaurant-search');
             else if (activeSection.id === 'store-section') restaurantInput = document.getElementById(
                 'store-restaurant-search');
+            else if (activeSection.id === 'cupcan-section') restaurantInput = document.getElementById(
+                'cupcan-restaurant-search');
             else if (activeSection.id === 'appetizers-section') restaurantInput = document.getElementById(
                 'appetizers-restaurant-search');
             else if (activeSection.id === 'bread-section') restaurantInput = document.getElementById(
@@ -4349,6 +4735,69 @@
 
         document.getElementById('langToggleBtn').addEventListener('click', toggleLanguage);
 
+        let pendingProtectedTargetId = null;
+        let pendingProtectedTab = null;
+
+        function activateSection(targetId, tabElement) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            if (tabElement) tabElement.classList.add('active');
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) targetSection.classList.add('active');
+            if (targetId === 'meat-section') updateMeatInventory();
+            else if (targetId === 'weights-section') updateWeightsInventory();
+            else if (targetId === 'store-section') updateStoreInventory();
+            else if (targetId === 'cupcan-section') updateCupCanInventory();
+            else if (targetId === 'appetizers-section') updateAppetizersInventory();
+            else if (targetId === 'bread-section') updateBreadInventory();
+            else if (targetId === 'vegetables-section') updateVegetablesInventory();
+            else if (targetId === 'misc-section') updateMiscInventory();
+            if (targetId === 'settings-section') updateCupCanConversionDisplay();
+        }
+
+        function openAccessPasswordModal(targetId, tabElement) {
+            pendingProtectedTargetId = targetId;
+            pendingProtectedTab = tabElement;
+            const modal = document.getElementById('access-password-modal');
+            const input = document.getElementById('access-password-input');
+            const message = document.getElementById('access-password-message');
+            const title = document.getElementById('access-password-title');
+            const error = document.getElementById('access-password-error');
+            const isPepsi = targetId === 'cupcan-section';
+            if (title) title.textContent = currentLang === 'en' ? 'Restricted access' : 'تأكيد الدخول';
+            if (message) message.textContent = isPepsi
+                ? (currentLang === 'en' ? 'This page is currently being updated. Enter the password to continue to Pepsi Inventory.' : 'جاري عمل تعديلات على هذه الصفحة. أدخل كلمة المرور للمتابعة إلى جرد البيبسي.')
+                : (currentLang === 'en' ? 'Enter the password to open Settings.' : 'أدخل كلمة المرور لفتح الإعدادات.');
+            if (error) error.textContent = '';
+            if (input) input.value = '';
+            if (modal) modal.style.display = 'flex';
+            if (input) setTimeout(() => input.focus(), 30);
+        }
+
+        function closeAccessPasswordModal() {
+            const modal = document.getElementById('access-password-modal');
+            if (modal) modal.style.display = 'none';
+            const input = document.getElementById('access-password-input');
+            if (input) input.value = '';
+            pendingProtectedTargetId = null;
+            pendingProtectedTab = null;
+        }
+
+        function confirmAccessPassword() {
+            const input = document.getElementById('access-password-input');
+            const error = document.getElementById('access-password-error');
+            if (!input || input.value !== SETTINGS_ACCESS_PASSWORD) {
+                if (error) error.textContent = translations[currentLang]?.settingsPasswordWrong || 'كلمة المرور غير صحيحة';
+                if (input) { input.value = ''; input.focus(); }
+                return;
+            }
+            const targetId = pendingProtectedTargetId;
+            const tabElement = pendingProtectedTab;
+            if (targetId === 'cupcan-section') rememberCupCanAccess();
+            closeAccessPasswordModal();
+            if (targetId) activateSection(targetId, tabElement);
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
             generateSideArrows();
             let resizeTimer;
@@ -4359,23 +4808,35 @@
 
             document.querySelectorAll('.nav-tab').forEach(tab => {
                 tab.addEventListener('click', function() {
-                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove(
-                        'active'));
-                    document.querySelectorAll('.section').forEach(s => s.classList.remove(
-                        'active'));
-                    this.classList.add('active');
                     const targetId = this.getAttribute('data-target');
-                    const targetSection = document.getElementById(targetId);
-                    if (targetSection) targetSection.classList.add('active');
-                    if (targetId === 'meat-section') updateMeatInventory();
-                    else if (targetId === 'weights-section') updateWeightsInventory();
-                    else if (targetId === 'store-section') updateStoreInventory();
-                    else if (targetId === 'appetizers-section') updateAppetizersInventory();
-                    else if (targetId === 'bread-section') updateBreadInventory();
-                    else if (targetId === 'vegetables-section') updateVegetablesInventory();
-                    else if (targetId === 'misc-section') updateMiscInventory();
+                    if (targetId === 'cupcan-section') {
+                        if (hasRecentCupCanAccess()) {
+                            activateSection(targetId, this);
+                        } else {
+                            openAccessPasswordModal(targetId, this);
+                        }
+                        return;
+                    }
+                    if (targetId === 'settings-section') {
+                        openAccessPasswordModal(targetId, this);
+                        return;
+                    }
+                    activateSection(targetId, this);
                 });
             });
+            document.getElementById('access-password-confirm').addEventListener('click', confirmAccessPassword);
+            document.getElementById('access-password-cancel').addEventListener('click', closeAccessPasswordModal);
+            document.getElementById('access-password-input').addEventListener('keydown', event => {
+                if (event.key === 'Enter') confirmAccessPassword();
+                if (event.key === 'Escape') closeAccessPasswordModal();
+            });
+            document.getElementById('access-password-modal').addEventListener('click', event => {
+                if (event.target.id === 'access-password-modal') closeAccessPasswordModal();
+            });
+            cupCanConversionFactor = loadCupCanConversionFactor();
+            updateCupCanConversionDisplay();
+            const saveCupCanConversionButton = document.getElementById('save-cupcan-conversion-factor');
+            if (saveCupCanConversionButton) saveCupCanConversionButton.addEventListener('click', saveCupCanConversionFactor);
             setDefaultDateTime();
             setupInventoryTakerInputs();
             setupSharedInventoryFields();
@@ -4387,6 +4848,8 @@
                 areaManager: 'weights-area-manager', operationsManager: 'weights-operations-manager' });
             setupRestaurantAutocomplete('store-restaurant-search', 'store-restaurant-suggestions', { restaurantName: 'store-restaurant-name',
                 areaManager: 'store-area-manager', operationsManager: 'store-operations-manager' });
+            setupRestaurantAutocomplete('cupcan-restaurant-search', 'cupcan-restaurant-suggestions', { restaurantName: 'cupcan-restaurant-name',
+                areaManager: 'cupcan-area-manager', operationsManager: 'cupcan-operations-manager' });
             setupRestaurantAutocomplete('appetizers-restaurant-search', 'appetizers-restaurant-suggestions', { restaurantName: 'appetizers-restaurant-name',
                 areaManager: 'appetizers-area-manager', operationsManager: 'appetizers-operations-manager' });
             setupRestaurantAutocomplete('bread-restaurant-search', 'bread-restaurant-suggestions', { restaurantName: 'bread-restaurant-name',
