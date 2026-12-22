@@ -1060,6 +1060,13 @@
             margin-inline-start: 5px;
             font-size: 16px;
         }
+        .print-direct-btn {
+            background: #E4F2EA !important;
+            color: #245B48 !important;
+            border: 1px solid #B9D9C7 !important;
+        }
+        .print-direct-btn:hover { background: #D5EBDD !important; }
+        .print-direct-btn span { margin-inline-start: 0; }
 
         /* أزرار تحميل الملفات في صف واحد */
         .upload-actions {
@@ -1142,6 +1149,7 @@
             .report-title { font-size: 19px; }
             .report-top-actions { margin-inline-start: auto; gap: 6px; }
             .quick-export-btn { min-height: 38px; padding: 6px 9px; font-size: 12px; }
+            .quick-export-btn.print-direct-btn { padding: 6px 7px; font-size: 11px; }
             .quick-export-btn span { font-size: 14px; }
             .restaurant-info { padding: 11px; }
             .info-row-compact { flex-direction: column; gap: 10px; }
@@ -1548,7 +1556,7 @@
 
         <section id="meat-section" class="section">
             <div class="report-heading-row">
-                <h2 class="report-title" data-translate="meatTitle">جرد أصناف اللحوم</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-meat-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-meat-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div>
+                <h2 class="report-title" data-translate="meatTitle">جرد أصناف اللحوم</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-meat-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-secondary quick-export-btn print-direct-btn" id="generate-meat-print-top" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-meat-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div>
             </div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
@@ -1574,13 +1582,14 @@
             <div id="meat-inventory-container"></div>
             <div class="action-buttons">
                 <button class="btn btn-primary" id="generate-meat-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-secondary" id="generate-meat-print" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button>
                 <button class="btn btn-primary" id="generate-meat-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-meat-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
         </section>
 
         <section id="weights-section" class="section">
-            <div class="report-heading-row"><h2 class="report-title" data-translate="weightsTitle">جرد الأوزان</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-weights-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-weights-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="weightsTitle">جرد الأوزان</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-weights-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-secondary quick-export-btn print-direct-btn" id="generate-weights-print-top" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-weights-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1605,13 +1614,14 @@
             <div id="weights-inventory-container"></div>
             <div class="action-buttons">
                 <button class="btn btn-primary" id="generate-weights-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-secondary" id="generate-weights-print" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button>
                 <button class="btn btn-primary" id="generate-weights-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-weights-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
         </section>
 
         <section id="store-section" class="section">
-            <div class="report-heading-row"><h2 class="report-title" data-translate="storeTitle">جرد أصناف المرطبات و cheesecake</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-store-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-store-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="storeTitle">جرد أصناف المرطبات و cheesecake</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-store-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-secondary quick-export-btn print-direct-btn" id="generate-store-print-top" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-store-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1636,6 +1646,7 @@
             <div id="store-inventory-container"></div>
             <div class="action-buttons">
                 <button class="btn btn-primary" id="generate-store-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-secondary" id="generate-store-print" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button>
                 <button class="btn btn-primary" id="generate-store-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-store-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
@@ -1643,7 +1654,7 @@
 
         <section id="cupcan-section" class="section">
             <div class="cupcan-maintenance-notice" data-translate="cupCanMaintenanceNotice">جاري عمل تعديلات على هذه الصفحة</div>
-            <div class="report-heading-row"><h2 class="report-title" data-translate="cupsCansTitle">جرد البيبسي</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-cupcan-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-cupcan-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="cupsCansTitle">جرد البيبسي</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-cupcan-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-secondary quick-export-btn print-direct-btn" id="generate-cupcan-print-top" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-cupcan-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1668,13 +1679,14 @@
             <div id="cupcan-inventory-container"></div>
             <div class="action-buttons">
                 <button class="btn btn-primary" id="generate-cupcan-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-secondary" id="generate-cupcan-print" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button>
                 <button class="btn btn-primary" id="generate-cupcan-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-cupcan-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
         </section>
 
         <section id="appetizers-section" class="section">
-            <div class="report-heading-row"><h2 class="report-title" data-translate="appetizersTitle">جرد أصناف المقبلات</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-appetizers-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-appetizers-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="appetizersTitle">جرد أصناف المقبلات</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-appetizers-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-secondary quick-export-btn print-direct-btn" id="generate-appetizers-print-top" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-appetizers-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1699,6 +1711,7 @@
             <div id="appetizers-inventory-container"></div>
             <div class="action-buttons">
                 <button class="btn btn-primary" id="generate-appetizers-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-secondary" id="generate-appetizers-print" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button>
                 <button class="btn btn-primary" id="generate-appetizers-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-appetizers-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
@@ -1706,7 +1719,7 @@
 
         <!-- قسم جرد الخبز -->
         <section id="bread-section" class="section">
-            <div class="report-heading-row"><h2 class="report-title" data-translate="breadTitle">جرد أصناف الخبز</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-bread-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-bread-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="breadTitle">جرد أصناف الخبز</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-bread-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-secondary quick-export-btn print-direct-btn" id="generate-bread-print-top" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-bread-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1731,6 +1744,7 @@
             <div id="bread-inventory-container"></div>
             <div class="action-buttons">
                 <button class="btn btn-primary" id="generate-bread-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-secondary" id="generate-bread-print" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button>
                 <button class="btn btn-primary" id="generate-bread-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-bread-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
@@ -1738,7 +1752,7 @@
 
         <!-- قسم جرد الخضار الجديد -->
         <section id="vegetables-section" class="section">
-            <div class="report-heading-row"><h2 class="report-title" data-translate="vegetablesTitle">جرد أصناف الخضار</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-vegetables-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-vegetables-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="vegetablesTitle">جرد أصناف الخضار</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-vegetables-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-secondary quick-export-btn print-direct-btn" id="generate-vegetables-print-top" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-vegetables-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1763,13 +1777,14 @@
             <div id="vegetables-inventory-container"></div>
             <div class="action-buttons">
                 <button class="btn btn-primary" id="generate-vegetables-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-secondary" id="generate-vegetables-print" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button>
                 <button class="btn btn-primary" id="generate-vegetables-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-vegetables-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
         </section>
 
         <section id="misc-section" class="section">
-            <div class="report-heading-row"><h2 class="report-title" data-translate="miscTitle">جرد أصناف أخرى متنوعة</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-misc-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-misc-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
+            <div class="report-heading-row"><h2 class="report-title" data-translate="miscTitle">جرد أصناف أخرى متنوعة</h2><div class="report-top-actions"><button type="button" class="btn btn-primary quick-export-btn" id="generate-misc-pdf-top" data-translate="exportPDF"><span aria-hidden="true">📄</span></button><button type="button" class="btn btn-secondary quick-export-btn print-direct-btn" id="generate-misc-print-top" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button><button type="button" class="btn btn-green quick-export-btn" id="generate-misc-excel-top" data-translate="exportExcel"><span aria-hidden="true">📊</span></button></div></div>
             <div class="restaurant-info">
                 <div class="info-row-compact">
                     <div class="info-item">
@@ -1794,6 +1809,7 @@
             <div id="misc-inventory-container"></div>
             <div class="action-buttons">
                 <button class="btn btn-primary" id="generate-misc-pdf" data-translate="exportPDF">تصدير إلى PDF</button>
+                <button class="btn btn-secondary" id="generate-misc-print" data-translate="printDirect"><span aria-hidden="true">🖨️</span></button>
                 <button class="btn btn-primary" id="generate-misc-excel" data-translate="exportExcel">تصدير إلى Excel</button>
                 <button class="btn btn-secondary" id="send-misc-whatsapp" data-translate="sendWhatsapp">إرسال إلى واتساب</button>
             </div>
@@ -2450,6 +2466,8 @@
                 areaManager: 'مدير المنطقة',
                 opsManager: 'مدير التشغيل',
                 exportPDF: 'تصدير إلى PDF',
+                printDirect: 'طباعة مباشرة',
+                printStarted: 'تم تجهيز التقرير وإرساله إلى الطباعة',
                 exportExcel: 'تصدير إلى Excel',
                 sendWhatsapp: 'إرسال إلى واتساب',
                 sendWhatsappTitle: 'إرسال إلى واتساب',
@@ -2578,6 +2596,8 @@
                 areaManager: 'Area Manager',
                 opsManager: 'Operations Manager',
                 exportPDF: 'Export to PDF',
+                printDirect: 'Direct Print',
+                printStarted: 'Report prepared and sent to print',
                 exportExcel: 'Export to Excel',
                 sendWhatsapp: 'Send to WhatsApp',
                 sendWhatsappTitle: 'Send to WhatsApp',
@@ -2858,6 +2878,7 @@
             { code: "A1007", name: "Beef Burger Big(برجر لحم كبير)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "A1008", name: "Beef Burger Small(برجر لحم صغير)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "A1004", name: "Chicken Burger Small  ( برجر دجاج صغير)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
+            { code: "A1005", name: "Burger A1005 (برجر)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1071", name: "Chicken Small Wings Nor  جناح صغير عادي", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1072", name: "Chicken Small Wings Spicy  جناح صغير فلفل", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1010", name: "Chicken Wings  جناح متبل", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
@@ -3810,7 +3831,84 @@
             return orderedItems;
         }
 
-        async function generatePDF(sectionType) {
+        // يفتح نافذة الطباعة فور النقر، ثم يجهز التقرير باستخدام قالب PDF نفسه.
+        // تتم الطباعة من صورة التقرير نفسها التي تدخل إلى ملف PDF لضمان تطابق الشكل وصفحة A4 واحدة.
+        function startDirectPrint(sectionType) {
+            const printWindow = window.open('', '_blank');
+            if (!printWindow) {
+                showNotification(currentLang === 'en'
+                    ? 'Allow pop-ups for this site, then try printing again.'
+                    : 'يرجى السماح بالنوافذ المنبثقة لهذا الموقع ثم إعادة محاولة الطباعة.');
+                return;
+            }
+
+            printWindow.document.open();
+            printWindow.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تجهيز تقرير الجرد للطباعة</title></head><body style="font-family:Tahoma,Arial,sans-serif;text-align:center;padding:40px;color:#173F59"><p>جارٍ تجهيز تقرير الجرد على ورقة A4 واحدة...</p></body></html>`);
+            printWindow.document.close();
+            generatePDF(sectionType, true, printWindow);
+        }
+
+        // يعرض صورة التقرير الناتجة من html2canvas داخل ورقة A4 واحدة.
+        // نفس الصورة والأبعاد والهوامش المستخدمة في تصدير PDF تماماً.
+        function printPdfMatchedImageInWindow(imgData, printWindow) {
+            return new Promise((resolve, reject) => {
+                try {
+                    if (!printWindow || printWindow.closed) {
+                        throw new Error('نافذة الطباعة غير متاحة');
+                    }
+
+                    const pageLang = document.documentElement.lang || 'ar';
+                    const pageDir = document.documentElement.dir || 'rtl';
+                    printWindow.document.open();
+                    printWindow.document.write(`<!DOCTYPE html>
+<html lang="${pageLang}" dir="${pageDir}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory report</title>
+<style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { width: 210mm !important; height: 297mm !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; background: #FFFFFF !important; }
+    body { position: relative !important; }
+    #pdf-print-sheet { position: relative !important; width: 210mm !important; height: 297mm !important; min-width: 210mm !important; min-height: 297mm !important; max-width: 210mm !important; max-height: 297mm !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; break-inside: avoid !important; page-break-inside: avoid !important; break-after: avoid !important; page-break-after: avoid !important; }
+    #pdf-print-image { position: absolute !important; display: block !important; left: 3mm !important; top: 3mm !important; width: 204mm !important; height: 291mm !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; object-fit: fill !important; }
+    @media print {
+        html, body { width: 210mm !important; height: 297mm !important; overflow: hidden !important; }
+        #pdf-print-sheet { width: 210mm !important; height: 297mm !important; overflow: hidden !important; }
+        #pdf-print-image { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+    }
+</style>
+</head>
+<body><main id="pdf-print-sheet"><img id="pdf-print-image" alt="Inventory report"></main></body>
+</html>`);
+                    printWindow.document.close();
+
+                    const image = printWindow.document.getElementById('pdf-print-image');
+                    let finished = false;
+                    const beginPrint = () => {
+                        if (finished) return;
+                        finished = true;
+                        try {
+                            printWindow.focus();
+                            // هذه الورقة هي صورة صفحة PDF نفسها، ومقاسها A4 ثابت، لذلك لا تنقسم على صفحات.
+                            printWindow.print();
+                            resolve(true);
+                        } catch (error) {
+                            reject(error instanceof Error ? error : new Error('تعذر فتح شاشة الطباعة'));
+                        }
+                    };
+                    image.onload = () => setTimeout(beginPrint, 250);
+                    image.onerror = () => reject(new Error('تعذر تحميل صورة تقرير الطباعة'));
+                    image.src = imgData;
+                    if (image.complete && image.naturalWidth > 0) setTimeout(beginPrint, 250);
+                } catch (error) {
+                    reject(error instanceof Error ? error : new Error('تعذر تجهيز التقرير للطباعة'));
+                }
+            });
+        }
+
+        async function generatePDF(sectionType, printDirect = false, printWindow = null) {
             let restaurantInput = '';
             if (sectionType === 'meat') restaurantInput = document.getElementById('meat-restaurant-search').value;
             else if (sectionType === 'weights') restaurantInput = document.getElementById('weights-restaurant-search').value;
@@ -3821,6 +3919,7 @@
             else if (sectionType === 'vegetables') restaurantInput = document.getElementById('vegetables-restaurant-search').value;
             else if (sectionType === 'misc') restaurantInput = document.getElementById('misc-restaurant-search').value;
             if (!restaurantInput.trim()) {
+                if (printWindow && !printWindow.closed) printWindow.close();
                 alert(translations[currentLang]['enter restaurant'] || 'الرجاء إدخال اسم المطعم');
                 focusRestaurantInput();
                 return;
@@ -3898,7 +3997,11 @@
                 const inventoryTakerInput = document.getElementById(`${sectionType}-inventory-taker`);
                 inventoryTakerName = inventoryTakerInput ? inventoryTakerInput.value.trim() : '';
                 items = getOrderedItemsFromDOM(sectionType, items);
-                if (items.length === 0) { showNotification(translations[currentLang]['no items'] || 'لا توجد بيانات'); return; }
+                if (items.length === 0) {
+                    if (printWindow && !printWindow.closed) printWindow.close();
+                    showNotification(translations[currentLang]['no items'] || 'لا توجد بيانات');
+                    return;
+                }
                 const formattedDateTime = formatDateTimeEn(dateTimeValue);
                 const template = document.getElementById('pdf-template');
                 const clone = template.cloneNode(true);
@@ -4217,13 +4320,25 @@
                 const imgData = canvas.toDataURL('image/jpeg', 0.95);
                 pdf.addImage(imgData, 'JPEG', pageMarginMm, pageMarginMm, printableWidthMm, printableHeightMm);
 
+                if (printDirect) {
+                    await printPdfMatchedImageInWindow(imgData, printWindow);
+                    if (clone && clone.parentNode) clone.parentNode.removeChild(clone);
+                    showNotification(dict['printStarted'] || 'تم فتح شاشة الطباعة');
+                    return;
+                }
+
                 const fileName =
                     `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'weights' ? 'الأوزان' : sectionType === 'store' ? 'المخازن' : sectionType === 'cupcan' ? 'البيبسي' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.pdf`;
                 pdf.save(fileName);
                 showNotification(dict['pdf created'] || 'تم إنشاء PDF بنجاح');
                 if (clone && clone.parentNode) clone.parentNode.removeChild(clone);
-            } catch (error) { console.error(error);
-                showNotification(translations[currentLang]['error'] || 'خطأ في PDF'); }
+            } catch (error) { console.error('PDF/Print error:', error);
+                if (printWindow && !printWindow.closed) {
+                    try { printWindow.close(); } catch (closeError) { console.warn(closeError); }
+                }
+                showNotification(printDirect
+                    ? (currentLang === 'en' ? 'Unable to prepare the print report. Check the pop-up permission and try again.' : 'تعذر تجهيز التقرير للطباعة. تحقق من السماح بالنوافذ المنبثقة ثم حاول مرة أخرى.')
+                    : (translations[currentLang]['error'] || 'خطأ في PDF')); }
         }
 
         function generateExcel(sectionType) {
@@ -4447,6 +4562,14 @@
         }
 
         document.getElementById('generate-meat-pdf').addEventListener('click', () => generatePDF('meat'));
+        document.getElementById('generate-meat-print').addEventListener('click', () => startDirectPrint('meat'));
+        document.getElementById('generate-weights-print').addEventListener('click', () => startDirectPrint('weights'));
+        document.getElementById('generate-store-print').addEventListener('click', () => startDirectPrint('store'));
+        document.getElementById('generate-cupcan-print').addEventListener('click', () => startDirectPrint('cupcan'));
+        document.getElementById('generate-appetizers-print').addEventListener('click', () => startDirectPrint('appetizers'));
+        document.getElementById('generate-bread-print').addEventListener('click', () => startDirectPrint('bread'));
+        document.getElementById('generate-vegetables-print').addEventListener('click', () => startDirectPrint('vegetables'));
+        document.getElementById('generate-misc-print').addEventListener('click', () => startDirectPrint('misc'));
         document.getElementById('generate-weights-pdf').addEventListener('click', () => generatePDF('weights'));
         document.getElementById('generate-store-pdf').addEventListener('click', () => generatePDF('store'));
         document.getElementById('generate-cupcan-pdf').addEventListener('click', () => generatePDF('cupcan'));
@@ -4463,6 +4586,14 @@
         document.getElementById('generate-vegetables-excel').addEventListener('click', () => generateExcel('vegetables'));
         document.getElementById('generate-misc-excel').addEventListener('click', () => generateExcel('misc'));
         document.getElementById('generate-meat-pdf-top').addEventListener('click', () => generatePDF('meat'));
+        document.getElementById('generate-meat-print-top').addEventListener('click', () => startDirectPrint('meat'));
+        document.getElementById('generate-weights-print-top').addEventListener('click', () => startDirectPrint('weights'));
+        document.getElementById('generate-store-print-top').addEventListener('click', () => startDirectPrint('store'));
+        document.getElementById('generate-cupcan-print-top').addEventListener('click', () => startDirectPrint('cupcan'));
+        document.getElementById('generate-appetizers-print-top').addEventListener('click', () => startDirectPrint('appetizers'));
+        document.getElementById('generate-bread-print-top').addEventListener('click', () => startDirectPrint('bread'));
+        document.getElementById('generate-vegetables-print-top').addEventListener('click', () => startDirectPrint('vegetables'));
+        document.getElementById('generate-misc-print-top').addEventListener('click', () => startDirectPrint('misc'));
         document.getElementById('generate-meat-excel-top').addEventListener('click', () => generateExcel('meat'));
         document.getElementById('generate-weights-pdf-top').addEventListener('click', () => generatePDF('weights'));
         document.getElementById('generate-weights-excel-top').addEventListener('click', () => generateExcel('weights'));
@@ -4665,7 +4796,38 @@
         function setupRestaurantAutocomplete(inputId, suggestionsId, managerIds) {
             const input = document.getElementById(inputId);
             const suggestions = document.getElementById(suggestionsId);
+            if (!input || !suggestions) return;
+
+            const renderSuggestions = (searchText = '') => {
+                const query = String(searchText || '').trim().toLowerCase();
+                suggestions.innerHTML = '';
+                const filtered = restaurants.filter(rest => {
+                    const nameAr = String(rest.name || '').toLowerCase();
+                    const nameEn = String(rest.nameEn || '').toLowerCase();
+                    return !query || nameAr.includes(query) || nameEn.includes(query);
+                });
+                if (!filtered.length) {
+                    suggestions.style.display = 'none';
+                    return;
+                }
+                filtered.forEach(rest => {
+                    const option = document.createElement('div');
+                    option.className = 'restaurant-suggestion';
+                    option.textContent = getRestaurantDisplayName(rest, currentLang);
+                    option.addEventListener('mousedown', event => event.preventDefault());
+                    option.addEventListener('click', () => {
+                        applyRestaurantSelectionToAllSections(rest);
+                        document.querySelectorAll('.restaurant-suggestions').forEach(list => {
+                            list.style.display = 'none';
+                        });
+                    });
+                    suggestions.appendChild(option);
+                });
+                suggestions.style.display = 'block';
+            };
+
             input.addEventListener('focus', function() {
+                // عند فتح مربع البحث، أفرغ الاختيار السابق في هذا الحقل وأظهر كل المطاعم فوراً.
                 if (this.value.trim()) {
                     this.value = '';
                     const hiddenInput = document.getElementById(managerIds.restaurantName);
@@ -4675,35 +4837,22 @@
                     if (areaManager) areaManager.textContent = '-';
                     if (operationsManager) operationsManager.textContent = '-';
                 }
-                suggestions.style.display = 'none';
+                renderSuggestions('');
             });
+
+            // النقر المتكرر داخل الحقل يعيد فتح القائمة، حتى لو كان الحقل في حالة focus بالفعل.
+            input.addEventListener('click', function() {
+                renderSuggestions(this.value);
+            });
+
             input.addEventListener('input', function() {
-                const query = this.value.trim();
-                suggestions.innerHTML = '';
-                if (query.length === 0) { suggestions.style.display = 'none'; return; }
-                const filtered = restaurants.filter(r => {
-                    const nameAr = r.name.toLowerCase();
-                    const nameEn = r.nameEn ? r.nameEn.toLowerCase() : '';
-                    const q = query.toLowerCase();
-                    return nameAr.includes(q) || nameEn.includes(q);
-                });
-                if (filtered.length === 0) { suggestions.style.display = 'none'; return; }
-                filtered.forEach(rest => {
-                    const div = document.createElement('div');
-                    div.className = 'restaurant-suggestion';
-                    div.textContent = getRestaurantDisplayName(rest, currentLang);
-                    div.addEventListener('click', () => {
-                        const displayName = getRestaurantDisplayName(rest, currentLang);
-                        applyRestaurantSelectionToAllSections(rest);
-                        suggestions.style.display = 'none';
-                    });
-                    suggestions.appendChild(div);
-                });
-                suggestions.style.display = 'block';
+                renderSuggestions(this.value);
             });
-            document.addEventListener('click', function(e) {
-                if (!input.contains(e.target) && !suggestions.contains(e.target)) suggestions.style.display =
-                    'none';
+
+            document.addEventListener('click', function(event) {
+                if (!input.contains(event.target) && !suggestions.contains(event.target)) {
+                    suggestions.style.display = 'none';
+                }
             });
         }
 
