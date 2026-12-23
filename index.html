@@ -2850,14 +2850,52 @@
             leftContainer.appendChild(downLeft);
         }
 
-        // استبعاد أصناف لم تعد ضمن الأصناف الرئيسية أو صفحات الجرد.
+        // استبعاد الأصناف الملغاة نهائياً من كل مصادر البيانات وواجهات العرض.
         const excludedInventoryItemCodes = new Set(['K1059', 'K1060', 'A1005']);
+        function normalizeInventoryItemCode(code) {
+            return String(code == null ? '' : code)
+                .normalize('NFKC')
+                .replace(/[\u200B-\u200D\uFEFF]/g, '')
+                .trim()
+                .toUpperCase()
+                .replace(/\.0$/, '')
+                .replace(/[\s_-]+/g, '');
+        }
         function isExcludedInventoryItemCode(code) {
-            return excludedInventoryItemCodes.has(String(code || '').trim().toUpperCase());
+            return excludedInventoryItemCodes.has(normalizeInventoryItemCode(code));
+        }
+        function getRawInventoryItemCode(row) {
+            if (!row || typeof row !== 'object') return row;
+            const preferredKeys = ['code', 'RM Code', 'RM CODE', 'RMCode', 'rmCode', 'itemCode', 'Item Code', 'Code'];
+            for (const key of preferredKeys) {
+                const value = row[key];
+                if (value !== undefined && value !== null && String(value).trim() !== '') return value;
+            }
+            // يدعم اختلاف تنسيق عنوان العمود في ملفات Excel مثل RM Code أو RMCode أو RM Code مع مسافات زائدة.
+            for (const [key, value] of Object.entries(row)) {
+                const normalizedKey = String(key).normalize('NFKC').replace(/[^a-z0-9]/gi, '').toLowerCase();
+                if (['rmcode', 'itemcode', 'code'].includes(normalizedKey) && value !== undefined && value !== null && String(value).trim() !== '') {
+                    return value;
+                }
+            }
+            return '';
+        }
+        function isExcludedInventoryItem(item) {
+            if (!item) return false;
+            if (isExcludedInventoryItemCode(getRawInventoryItemCode(item))) return true;
+            // فحص جميع حقول السطر يمنع تسرب الصنف إذا كان عنوان عمود الكود مختلفاً في ملف Excel.
+            const allValues = typeof item === 'object' ? Object.values(item).join(' ') : String(item);
+            return /(?:^|[^A-Z0-9])A1005(?:$|[^A-Z0-9])/i.test(allValues);
+        }
+        function purgeExcludedInventoryItems() {
+            inventoryDataMain = inventoryDataMain.filter(item => !isExcludedInventoryItem(item));
+            inventoryDataSpot = inventoryDataSpot.filter(item => !isExcludedInventoryItem(item));
+            inventoryData = inventoryData.filter(item => !isExcludedInventoryItem(item));
+            selectedItems = selectedItems.filter(item => !isExcludedInventoryItem(item));
         }
 
         // ------------------- الأصناف الأساسية -------------------
-        const defaultItems = [
+        const defaultItems = ([
             // ===== اللحوم =====
             { code: "K1035", name: "Chicken Big Fillet  ( بيج فيلية)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1036", name: "Chicken Big Fillet Spicy  ( بيج فيلية فلفل)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
@@ -2926,7 +2964,7 @@
             { code: "K3011", name: "Carrots (جزر)", group: "vegetables", vendorUOM: "كيلو", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K3012", name: "Cucumber (خيار)", group: "vegetables", vendorUOM: "كيلو", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K3017", name: "Onion (بصل)", group: "vegetables", vendorUOM: "كيلو", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 }
-        ];
+        ]).filter(item => !isExcludedInventoryItem(item));
 
         function formatDateTimeEn(dateTimeValue) {
             if (!dateTimeValue) return 'غير محدد';
@@ -2975,9 +3013,9 @@
 
         function processExcelData(jsonData) {
             return jsonData
-                .filter(item => !isExcludedInventoryItemCode(item['RM Code']))
+                .filter(item => !isExcludedInventoryItem(item))
                 .map(item => {
-                const code = item['RM Code'] || '';
+                const code = getRawInventoryItemCode(item) || '';
                 let stockQty = item.StockQty || 0;
                 stockQty = Math.round(stockQty * 1000) / 1000;
                 const vendorUOM = item.VendorUOM || '';
@@ -2992,7 +3030,7 @@
                 }
                 return {
                     code,
-                    name: item.RMName || '',
+                    name: item.RMName || item['RM Name'] || item.name || '',
                     vendorUOM,
                     stockQty,
                     uuom,
@@ -3021,8 +3059,8 @@
 
         function combineInventoryData() {
             const combinedMap = new Map();
-            inventoryDataMain = inventoryDataMain.filter(item => !isExcludedInventoryItemCode(item.code));
-            inventoryDataSpot = inventoryDataSpot.filter(item => !isExcludedInventoryItemCode(item.code));
+            inventoryDataMain = inventoryDataMain.filter(item => !isExcludedInventoryItem(item));
+            inventoryDataSpot = inventoryDataSpot.filter(item => !isExcludedInventoryItem(item));
             inventoryDataMain.forEach(item => combinedMap.set(item.code, { ...item }));
             inventoryDataSpot.forEach(item => {
                 if (combinedMap.has(item.code)) {
@@ -3049,7 +3087,7 @@
                     combinedMap.set(item.code, { ...item });
                 }
             });
-            inventoryData = Array.from(combinedMap.values()).filter(item => !isExcludedInventoryItemCode(item.code));
+            inventoryData = Array.from(combinedMap.values()).filter(item => !isExcludedInventoryItem(item));
             inventoryData.forEach(item => {
                 if (String(item.code) === 'C1002') {
                     item.smallestUnitQty = Math.round((Number(item.stockQty) || 0) * 30);
@@ -3109,9 +3147,9 @@
         }
 
         function addDefaultItemsToInventory() {
-            inventoryData = inventoryData.filter(item => !isExcludedInventoryItemCode(item.code));
-            selectedItems = selectedItems.filter(item => !isExcludedInventoryItemCode(item.code));
-            defaultItems.forEach(defaultItem => {
+            inventoryData = inventoryData.filter(item => !isExcludedInventoryItem(item));
+            selectedItems = selectedItems.filter(item => !isExcludedInventoryItem(item));
+            defaultItems.filter(defaultItem => !isExcludedInventoryItem(defaultItem)).forEach(defaultItem => {
                 const idx = inventoryData.findIndex(item => item.code === defaultItem.code);
                 if (idx === -1) {
                     let smallest;
@@ -3144,11 +3182,12 @@
         });
 
         function updateInventoryTable() {
+            purgeExcludedInventoryItems();
             const tableBody = document.getElementById('items-table-body');
             tableBody.innerHTML = '';
             const searchTerm = document.getElementById('search-items').value.toLowerCase();
-            let filteredData = inventoryData;
-            if (searchTerm) filteredData = inventoryData.filter(item => (item.name && item.name.toLowerCase().includes(
+            let filteredData = inventoryData.filter(item => !isExcludedInventoryItem(item));
+            if (searchTerm) filteredData = filteredData.filter(item => (item.name && item.name.toLowerCase().includes(
                 searchTerm)) || (item.code && item.code.toLowerCase().includes(searchTerm)));
             const movementText = translations[currentLang]['item movement'] || 'عرض الحركة';
             filteredData.forEach((item) => {
@@ -3191,6 +3230,7 @@
         }
 
         function updateStats() {
+            purgeExcludedInventoryItems();
             document.getElementById('total-items').textContent = inventoryData.length;
             document.getElementById('low-stock-items').textContent = inventoryData.filter(item => item.stockQty < 5).length;
             document.getElementById('selected-items').textContent = selectedItems.length;
@@ -3433,6 +3473,18 @@
 
         function renderGroupedItems(container, groupedItems, similarGroups) {
             const dict = translations[currentLang];
+            const safeGroupedItems = {};
+            for (const [groupName, groupItems] of Object.entries(groupedItems || {})) {
+                const visibleItems = (groupItems || []).filter(item => !isExcludedInventoryItem(item));
+                if (visibleItems.length) safeGroupedItems[groupName] = visibleItems;
+            }
+            groupedItems = safeGroupedItems;
+            const safeSimilarGroups = {};
+            for (const [groupName, groupItems] of Object.entries(similarGroups || {})) {
+                const visibleItems = (groupItems || []).filter(item => !isExcludedInventoryItem(item));
+                if (visibleItems.length > 1) safeSimilarGroups[groupName] = visibleItems;
+            }
+            similarGroups = safeSimilarGroups;
             for (const group in groupedItems) {
                 const categoryDiv = document.createElement('div');
                 categoryDiv.className = 'inventory-category';
@@ -3583,9 +3635,10 @@
         }
 
         function updateMeatInventory() {
+            purgeExcludedInventoryItems();
             const container = document.getElementById('meat-inventory-container');
             container.innerHTML = '';
-            let meatItems = selectedItems.filter(item => item.group === 'meat' && !isExcludedInventoryItemCode(item.code));
+            let meatItems = selectedItems.filter(item => item.group === 'meat' && !isExcludedInventoryItem(item));
             if (meatItems.length === 0) {
                 container.innerHTML =
                     `<p style="text-align: center; padding: 20px; color: var(--primary); font-weight: bold;">${translations[currentLang]['no items selected'] || 'لم يتم اختيار أي أصناف لحوم للجرد'}</p>`;
@@ -3919,6 +3972,7 @@
         }
 
         async function generatePDF(sectionType, printDirect = false, printWindow = null) {
+            purgeExcludedInventoryItems();
             let restaurantInput = '';
             if (sectionType === 'meat') restaurantInput = document.getElementById('meat-restaurant-search').value;
             else if (sectionType === 'weights') restaurantInput = document.getElementById('weights-restaurant-search').value;
