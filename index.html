@@ -2851,7 +2851,7 @@
         }
 
         // استبعاد أصناف لم تعد ضمن الأصناف الرئيسية أو صفحات الجرد.
-        const excludedInventoryItemCodes = new Set(['K1059', 'K1060']);
+        const excludedInventoryItemCodes = new Set(['K1059', 'K1060', 'A1005']);
         function isExcludedInventoryItemCode(code) {
             return excludedInventoryItemCodes.has(String(code || '').trim().toUpperCase());
         }
@@ -2878,7 +2878,6 @@
             { code: "A1007", name: "Beef Burger Big(برجر لحم كبير)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "A1008", name: "Beef Burger Small(برجر لحم صغير)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "A1004", name: "Chicken Burger Small  ( برجر دجاج صغير)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
-            { code: "A1005", name: "Burger A1005 (برجر)", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1071", name: "Chicken Small Wings Nor  جناح صغير عادي", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1072", name: "Chicken Small Wings Spicy  جناح صغير فلفل", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
             { code: "K1010", name: "Chicken Wings  جناح متبل", group: "meat", vendorUOM: "KG", stockQty: 0, uuom: "جرام", smallestUnitQty: 0 },
@@ -3586,7 +3585,7 @@
         function updateMeatInventory() {
             const container = document.getElementById('meat-inventory-container');
             container.innerHTML = '';
-            let meatItems = selectedItems.filter(item => item.group === 'meat');
+            let meatItems = selectedItems.filter(item => item.group === 'meat' && !isExcludedInventoryItemCode(item.code));
             if (meatItems.length === 0) {
                 container.innerHTML =
                     `<p style="text-align: center; padding: 20px; color: var(--primary); font-weight: bold;">${translations[currentLang]['no items selected'] || 'لم يتم اختيار أي أصناف لحوم للجرد'}</p>`;
@@ -3850,7 +3849,7 @@
 
         // يعرض صورة التقرير الناتجة من html2canvas داخل ورقة A4 واحدة.
         // نفس الصورة والأبعاد والهوامش المستخدمة في تصدير PDF تماماً.
-        function printPdfMatchedImageInWindow(imgData, printWindow) {
+        function printPdfMatchedImageInWindow(imageUrl, printWindow) {
             return new Promise((resolve, reject) => {
                 try {
                     if (!printWindow || printWindow.closed) {
@@ -3886,22 +3885,33 @@
 
                     const image = printWindow.document.getElementById('pdf-print-image');
                     let finished = false;
+                    const revokeImageUrl = () => {
+                        if (typeof imageUrl === 'string' && imageUrl.startsWith('blob:')) {
+                            try { URL.revokeObjectURL(imageUrl); } catch (_) {}
+                        }
+                    };
+                    printWindow.addEventListener('afterprint', revokeImageUrl, { once: true });
+                    printWindow.addEventListener('beforeunload', revokeImageUrl, { once: true });
                     const beginPrint = () => {
                         if (finished) return;
                         finished = true;
                         try {
                             printWindow.focus();
-                            // هذه الورقة هي صورة صفحة PDF نفسها، ومقاسها A4 ثابت، لذلك لا تنقسم على صفحات.
+                            // نفس صورة التقرير، على ورقة A4 ثابتة واحدة.
                             printWindow.print();
                             resolve(true);
                         } catch (error) {
+                            revokeImageUrl();
                             reject(error instanceof Error ? error : new Error('تعذر فتح شاشة الطباعة'));
                         }
                     };
-                    image.onload = () => setTimeout(beginPrint, 250);
-                    image.onerror = () => reject(new Error('تعذر تحميل صورة تقرير الطباعة'));
-                    image.src = imgData;
-                    if (image.complete && image.naturalWidth > 0) setTimeout(beginPrint, 250);
+                    image.onload = () => requestAnimationFrame(beginPrint);
+                    image.onerror = () => {
+                        revokeImageUrl();
+                        reject(new Error('تعذر تحميل صورة تقرير الطباعة'));
+                    };
+                    image.src = imageUrl;
+                    if (image.complete && image.naturalWidth > 0) requestAnimationFrame(beginPrint);
                 } catch (error) {
                     reject(error instanceof Error ? error : new Error('تعذر تجهيز التقرير للطباعة'));
                 }
@@ -4303,29 +4313,42 @@
                     }
                 }
 
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-                const pageMarginMm = 3;
-                const printableWidthMm = 210 - (pageMarginMm * 2);
-                const printableHeightMm = 297 - (pageMarginMm * 2);
-
                 const canvas = await html2canvas(clone, {
-                    scale: 2,
+                    // دقة طباعة مباشرة مناسبة لورقة A4، مع تخفيف زمن إنشاء الصورة.
+                    // تصدير PDF يحافظ على دقته الأصلية scale=2 دون أي تغيير.
+                    scale: printDirect ? 1.5 : 2,
                     useCORS: true,
                     logging: false,
                     backgroundColor: '#FFFFFF',
                     windowWidth: pdfPageWidthPx,
                     windowHeight: pdfPageHeightPx
                 });
-                const imgData = canvas.toDataURL('image/jpeg', 0.95);
-                pdf.addImage(imgData, 'JPEG', pageMarginMm, pageMarginMm, printableWidthMm, printableHeightMm);
 
                 if (printDirect) {
-                    await printPdfMatchedImageInWindow(imgData, printWindow);
+                    // تجنب بناء PDF وضغط صورته مرة ثانية عند الطباعة؛ استخدم Blob مباشرة لتقليل الذاكرة والانتظار.
+                    const printBlob = await new Promise((resolve, reject) => {
+                        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('تعذر تجهيز صورة الطباعة')), 'image/jpeg', 0.92);
+                    });
+                    const printImageUrl = URL.createObjectURL(printBlob);
+                    try {
+                        await printPdfMatchedImageInWindow(printImageUrl, printWindow);
+                    } catch (printError) {
+                        URL.revokeObjectURL(printImageUrl);
+                        throw printError;
+                    }
                     if (clone && clone.parentNode) clone.parentNode.removeChild(clone);
                     showNotification(dict['printStarted'] || 'تم فتح شاشة الطباعة');
                     return;
                 }
+
+                // مسار تصدير PDF الأصلي بدون تغيير في الدقة أو الجودة.
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const pageMarginMm = 3;
+                const printableWidthMm = 210 - (pageMarginMm * 2);
+                const printableHeightMm = 297 - (pageMarginMm * 2);
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                pdf.addImage(imgData, 'JPEG', pageMarginMm, pageMarginMm, printableWidthMm, printableHeightMm);
 
                 const fileName =
                     `جرد_${sectionType === 'meat' ? 'اللحوم' : sectionType === 'weights' ? 'الأوزان' : sectionType === 'store' ? 'المخازن' : sectionType === 'cupcan' ? 'البيبسي' : sectionType === 'appetizers' ? 'المقبلات' : sectionType === 'bread' ? 'الخبز' : sectionType === 'vegetables' ? 'الخضار' : 'أخرى'}_${restaurantName.replace(/[^\w\u0600-\u06FF\s]/g, '')}.pdf`;
